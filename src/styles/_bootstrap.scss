@@ -1,5 +1,3 @@
-// Bootstrap theo theme Vivu Stay.
-// Thứ tự là quan trọng nhất: biến của Bootstrap khai báo bằng !default
-// ("chỉ dùng nếu chưa ai đặt"), nên biến của mình phải đứng TRƯỚC Bootstrap.
+// Biến phải đứng trước Bootstrap vì biến của Bootstrap khai báo !default
 @import "variables";
-@import "bootstrap/scss/bootstrap"; // không có dấu ~ : Turbopack không hỗ trợ cú pháp đó
+@import "bootstrap/scss/bootstrap";

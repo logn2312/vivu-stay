@@ -4,18 +4,16 @@ import { Toaster } from "sonner";
 import "bootstrap-icons/font/bootstrap-icons.css";
 import "@/styles/globals.scss";
 
-// Be Vietnam Pro không phải variable font, nên phải liệt kê từng độ đậm thiết kế dùng.
-// next/font tải font lúc build và phục vụ từ chính website: trình duyệt không gọi Google Fonts.
 const beVietnam = Be_Vietnam_Pro({
   subsets: ["latin", "vietnamese"],
-  weight: ["400", "500", "600", "700", "800"],
-  variable: "--font-be-vietnam", // khớp $font-family-sans-serif trong _variables.scss
+  weight: ["400", "500", "600", "700", "800"], // không phải variable font
+  variable: "--font-be-vietnam",
   display: "swap",
 });
 
 export const metadata: Metadata = {
   title: {
-    template: "%s | Vivu Stay", // trang con chỉ cần đặt title: "Chuyến đi của tôi"
+    template: "%s | Vivu Stay",
     default: "Vivu Stay: đặt phòng khách sạn khắp Việt Nam",
   },
   description:
@@ -23,7 +21,6 @@ export const metadata: Metadata = {
   applicationName: "Vivu Stay",
 };
 
-// Màu thanh địa chỉ trên trình duyệt điện thoại, trùng nền trang
 export const viewport: Viewport = {
   themeColor: "#e8f0f9",
 };

@@ -1,5 +1,4 @@
-// Trang thử theme (thẻ "SCSS theme + Bootstrap").
-// Thẻ "Trang chủ" sẽ thay toàn bộ nội dung này.
+// Trang thử theme, thẻ "Trang chủ" sẽ thay
 export default function Home() {
   return (
     <main className="container py-5">
