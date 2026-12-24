@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Báo cáo Vivu Stay</title>
+<meta name="claude:search" content="Báo cáo phân tích và thiết kế dự án cuối khoá front-end: website đặt phòng khách sạn Vivu Stay dùng LiteAPI và Mock API. Trang dài một cột với bảng màu bản đồ du lịch, biểu đồ số khách sạn theo thành phố, sơ đồ kiến trúc, luồng đặt phòng, bảng đặc tả API, kế hoạch và câu hỏi thường gặp. Giống một tài liệu thiết kế phần mềm hoặc báo cáo đồ án.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--sea:light-dark(#bfe3ee,#163845);--land:light-dark(#fbfbf2,#0d1c24);--panel:light-dark(#ffffff,#132a34);
+--ink:light-dark(#13242e,#e6f0f3);--mute:light-dark(#4a5d68,#a3b7c0);--line:light-dark(#dcdfd2,#28434f);
+--brown:light-dark(#a8551b,#e39d63);--mag:light-dark(#d6127e,#ff62ad);--ok:light-dark(#1e7a4f,#5fd39a);--warn:light-dark(#9a5b00,#f0b050)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--land);color:var(--ink);font:16px/1.6 Overpass,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin-inline:auto}
+h1,h2,h3{line-height:1.08;margin:0 0 .5em;font-weight:800}
+h1{font-size:clamp(34px,5vw,52px)}
+h2{font-size:clamp(28px,3.6vw,40px);max-width:24ch}
+h3{font-size:20px;margin-top:1.4em}
+p{max-width:70ch;margin:0 0 1em}
+.lead{font-size:18px;color:var(--mute)}
+.mute{color:var(--mute)}
+.small{font-size:14px;color:var(--mute)}
+a{color:var(--mag)}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere;font-size:.92em}
+.sea{background:var(--sea)}
+.alt{background:var(--panel);border-block:1px solid var(--line)}
+
+nav.links{position:sticky;top:0;z-index:5;background:var(--ink);color:var(--land)}
+nav.links .row{display:flex;gap:4px;white-space:nowrap;max-width:1240px;margin-inline:auto;padding:0 max(5vw,16px)}
+nav.links a{color:inherit;text-decoration:none;padding:12px 10px;font-size:14px;font-weight:600;border-bottom:3px solid transparent}
+nav.links a:hover,nav.links a:focus-visible{border-bottom-color:var(--mag);outline:none}
+
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);min-height:72vh}
+.legend{padding:clamp(28px,4vw,56px) max(5vw,16px);display:flex;flex-direction:column;justify-content:center;gap:12px}
+.legend .meta{font-size:14px;color:var(--mute);border-top:1px solid var(--line);padding-top:12px;margin-top:8px}
+.ask{background:var(--panel);border:2px solid var(--mag);border-radius:10px;padding:14px 16px;max-width:60ch}
+.ask strong{color:var(--mag)}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:6px}
+.figs div{border-left:3px solid var(--brown);padding-left:10px}
+.figs b{display:block;font-size:30px;line-height:1;font-weight:800}
+.figs span{font-size:13px;color:var(--mute)}
+.route{background:var(--sea);padding:clamp(28px,4vw,56px) max(5vw,16px);display:flex;flex-direction:column;justify-content:center}
+.route h3{margin:0 0 4px}
+.stops{position:relative;margin-top:18px}
+.stops::before{content:"";position:absolute;left:7px;top:10px;bottom:10px;border-left:3px dashed var(--mag)}
+.stop{display:grid;grid-template-columns:18px 7.5em minmax(0,1fr) 4.2em;align-items:center;gap:10px;padding:5px 0}
+.stop i{width:17px;height:17px;border-radius:50%;background:var(--land);border:3px solid var(--mag);position:relative;z-index:1}
+.stop span{font-weight:600}
+.stop .bar{height:16px;background:var(--brown);border-radius:0 4px 4px 0}
+.stop b{text-align:right;font-variant-numeric:tabular-nums}
+
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px}
+.card h3{margin-top:0}
+.card ul{margin:0;padding-left:1.1em}
+.role b{display:block;font-size:20px}
+
+table{width:100%;border-collapse:collapse;margin:8px 0 18px}
+th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line)}
+th{font-size:14px;color:var(--mute);font-weight:600;border-bottom:2px solid var(--ink)}
+td code{white-space:nowrap}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:1px 8px;border-radius:99px;border:1.5px solid var(--mag);color:var(--mag);white-space:nowrap}
+.tag.b{border-color:var(--brown);color:var(--brown)}
+.tag.g{border-color:var(--ok);color:var(--ok)}
+.yes{color:var(--ok);font-weight:800}
+.warn{color:var(--warn);font-weight:800}
+
+.tech{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.tech div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.tech b{font-size:17px}
+.tech p{font-size:14px;color:var(--mute);margin:4px 0 0}
+
+figure{margin:12px 0 0}
+figure svg{width:100%;max-width:980px;height:auto;display:block}
+figcaption{font-size:14px;color:var(--mute);margin-top:8px;max-width:70ch}
+svg text{font-family:Overpass,system-ui,sans-serif;fill:currentColor}
+.s-box{fill:var(--panel);stroke:currentColor;stroke-width:1.5}
+.s-frame{fill:none;stroke:currentColor;stroke-width:1.2;stroke-dasharray:5 4;opacity:.55}
+.s-hot{fill:var(--panel);stroke:var(--mag);stroke-width:2.5}
+.s-line{stroke:currentColor;stroke-width:1.6;fill:none}
+.s-mag{stroke:var(--mag);stroke-width:2.5;fill:none}
+.s-head{fill:currentColor}.s-headm{fill:var(--mag)}
+.s-cap{font-size:12px}.s-lbl{font-size:13px;font-weight:600}.s-ttl{font-size:12px;opacity:.7}
+
+.steps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;margin:14px 0 8px;counter-reset:s}
+.steps div{position:relative;padding:14px 12px 12px;border-top:4px solid var(--brown);font-size:14px}
+.steps div.api{border-top-color:var(--mag)}
+.steps b{display:block;font-size:16px;margin-bottom:4px}
+.steps small{display:block;color:var(--mute);margin-top:6px;font-size:13px}
+
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.sw div{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel)}
+.sw i{display:block;height:54px}
+.sw p{margin:0;padding:8px 10px;font-size:13px}
+.sw b{display:block;font-size:14px}
+
+.gantt{display:grid;gap:6px;margin-top:10px}
+.g{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:12px;align-items:center;font-size:14px}
+.g .t{position:relative;height:26px;background:var(--panel);border:1px solid var(--line);border-radius:4px}
+.g .t i{position:absolute;top:3px;bottom:3px;background:var(--brown);border-radius:3px;color:#fff;font-style:normal;font-size:12px;font-weight:600;display:flex;align-items:center;padding-left:6px;white-space:nowrap}
+.g.hl .t i{background:var(--mag)}
+
+.dev{display:grid;gap:10px}
+.dev div{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:12px;align-items:start}
+.dev .w{height:14px;background:var(--sea);border:1.5px solid var(--ink);border-radius:3px;margin-top:5px}
+.dev p{margin:4px 0 0;font-size:14px;color:var(--mute)}
+
+.check{list-style:none;padding:0;margin:0}
+.check li{padding:6px 0 6px 30px;position:relative}
+.check li::before{content:"";position:absolute;left:0;top:9px;width:16px;height:16px;border:2px solid var(--ink);border-radius:3px}
+
+ol.demo{padding-left:1.4em;margin:0}ol.demo li{padding:3px 0}
+
+.codehead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:10px}
+button{font:inherit;font-size:14px;font-weight:600;min-height:44px;padding:0 16px;border-radius:8px;border:2px solid var(--ink);background:var(--panel);color:var(--ink);cursor:pointer}
+button:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
+pre{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;font-size:13.5px;line-height:1.5}
+
+details{border-bottom:1px solid var(--line);padding:12px 0}
+summary{cursor:pointer;font-weight:600;font-size:17px;min-height:28px}
+details p{margin:8px 0 0}
+
+footer{background:var(--ink);color:var(--land);font-size:14px}
+footer p{margin:0}
+
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}.grid3{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){.grid2{grid-template-columns:minmax(0,1fr)}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.g{grid-template-columns:minmax(0,1fr)}.dev div{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font-size:12px}.stack td:empty{display:none}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.stop{grid-template-columns:18px 6.5em minmax(0,1fr) 3.8em}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="hero" id="tom-tat">
+  <div class="legend">
+    <p class="small">Dự án cuối khoá Front-end · Cybersoft Bootcamp 96 · Báo cáo phân tích &amp; thiết kế, 23/12/2026</p>
+    <h1>Vivu Stay: website đặt phòng khách sạn dùng dữ liệu thật</h1>
+    <p class="lead">Tìm khách sạn theo điểm đến, ngày và số khách; so sánh giá, hạng sao, chính sách huỷ; đặt phòng và quản lý chuyến đi. Dữ liệu khách sạn lấy từ LiteAPI, phần tài khoản và quản trị do Mock API đảm nhận.</p>
+    <div class="ask"><strong>Đề xuất cần duyệt:</strong> đổi từ đề tài gợi ý AirBnb sang website đặt phòng khách sạn theo mô hình các nền tảng đặt phòng trực tuyến, chỉ làm Front-end, không phụ thuộc TokenCybersoft.</div>
+    <div class="figs">
+      <div><b>18</b><span>màn hình</span></div>
+      <div><b>36</b><span>endpoint: 12 LiteAPI + 24 Mock API</span></div>
+      <div><b>~21</b><span>ngày triển khai</span></div>
+      <div><b>3</b><span>vai trò: Khách, USER, ADMIN</span></div>
+    </div>
+    <p class="meta">Học viên thực hiện: ……………………………… · Tên sản phẩm Vivu Stay là nhận diện riêng, không dùng thương hiệu của nền tảng khác.</p>
+  </div>
+  <div class="route" aria-label="Số khách sạn LiteAPI theo thành phố, từ Bắc vào Nam">
+    <h3>31.572 khách sạn tại Việt Nam sẵn sàng để tìm và đặt</h3>
+    <p class="small" style="margin:0">Số khách sạn trên LiteAPI theo thành phố, xếp từ Bắc vào Nam. Kiểm tra bằng sandbox key ngày 23/12/2026.</p>
+    <div class="stops">
+      <div class="stop"><i></i><span>Hà Nội</span><div class="bar" style="width:86.6%"></div><b>4.192</b></div>
+      <div class="stop"><i></i><span>Huế</span><div class="bar" style="width:12.2%"></div><b>591</b></div>
+      <div class="stop"><i></i><span>Đà Nẵng</span><div class="bar" style="width:38.7%"></div><b>1.874</b></div>
+      <div class="stop"><i></i><span>Hội An</span><div class="bar" style="width:23.7%"></div><b>1.147</b></div>
+      <div class="stop"><i></i><span>Nha Trang</span><div class="bar" style="width:21.5%"></div><b>1.043</b></div>
+      <div class="stop"><i></i><span>Đà Lạt</span><div class="bar" style="width:35.7%"></div><b>1.728</b></div>
+      <div class="stop"><i></i><span>Vũng Tàu</span><div class="bar" style="width:29.1%"></div><b>1.411</b></div>
+      <div class="stop"><i></i><span>TP. Hồ Chí Minh</span><div class="bar" style="width:100%"></div><b>4.843</b></div>
+      <div class="stop"><i></i><span>Phú Quốc</span><div class="bar" style="width:26.2%"></div><b>1.270</b></div>
+    </div>
+  </div>
+</header>
+
+<nav class="links" aria-label="Mục lục"><div class="row scroll">
+  <a href="#de-tai">Đề tài</a><a href="#tieu-chi">Tiêu chí</a><a href="#cong-nghe">Công nghệ</a><a href="#du-lieu">Dữ liệu</a><a href="#phan-quyen">Phân quyền</a><a href="#man-hinh">Màn hình</a><a href="#dat-phong">Đặt phòng</a><a href="#api">API</a><a href="#validation">Validation</a><a href="#cau-truc">Cấu trúc code</a><a href="#giao-dien">Giao diện</a><a href="ui-ux.html">Tổng quan UI/UX →</a><a href="#mo-rong">Mở rộng</a><a href="#ke-hoach">Kế hoạch</a><a href="#rui-ro">Rủi ro</a><a href="#demo">Demo</a><a href="#hoi-dap">Hỏi đáp</a>
+</div></nav>
+
+<section class="band" id="de-tai"><div class="wrap">
+  <h2>Bài toán quen thuộc, dữ liệu thật, nhiều thử thách Front-end</h2>
+  <div class="grid2">
+    <div>
+      <p>Người đi du lịch cần tìm khách sạn theo <b>điểm đến, ngày nhận/trả phòng, số phòng và số khách</b>, so sánh giá, hạng sao, điểm đánh giá, tiện nghi và chính sách huỷ, rồi đặt phòng và theo dõi chuyến đi. Phía vận hành cần trang quản trị cho người dùng, đơn đặt, đánh giá và nội dung trang chủ.</p>
+      <p>Luồng sản phẩm: <b>Tìm kiếm → Lọc/Sắp xếp → Chi tiết khách sạn → Chọn phòng → Nhập thông tin → Xác nhận → Quản lý đơn</b>.</p>
+      <p class="small">Đề tài thay cho ba đề tài gợi ý của Cybersoft (eLearning, Fiverr, AirBnb) và cần giảng viên đồng ý. Giao diện tham khảo luồng trải nghiệm của các nền tảng đặt phòng như Booking.com nhưng không sao chép logo, tên, hình ảnh hay nhận diện.</p>
+    </div>
+    <table>
+      <thead><tr><th>Lý do chọn</th><th>Giải thích</th></tr></thead>
+      <tbody>
+        <tr><td><b>Quen thuộc</b></td><td>Ai cũng từng đặt phòng online, hội đồng dễ đánh giá trải nghiệm</td></tr>
+        <tr><td><b>Dữ liệu thật</b></td><td>LiteAPI có khách sạn, giá và đặt phòng thật trong môi trường thử nghiệm</td></tr>
+        <tr><td><b>Nhiều bài toán Front-end</b></td><td>Tìm kiếm nhiều điều kiện, lọc, đặt phòng nhiều bước, giá thay đổi, chính sách huỷ, phân quyền</td></tr>
+        <tr><td><b>Không cần TokenCybersoft</b></td><td>Tránh rủi ro token hết hạn trước buổi báo cáo</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div></section>
+
+<section class="band alt" id="tieu-chi"><div class="wrap">
+  <h2>Mọi tiêu chí chấm của đề bài đều có chỗ đáp ứng</h2>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Tiêu chí đề bài</th><th>Cách đáp ứng</th></tr></thead>
+    <tbody>
+      <tr><td>Link GitHub, link online, video YouTube</td><td>GitHub (nhánh <code>main</code> ổn định), deploy Vercel, video theo kịch bản demo</td></tr>
+      <tr><td>Wireframe đầy đủ màn hình (Balsamiq/Figma)</td><td>18 màn hình vẽ trên Figma: Desktop + iPhone, thêm iPad cho 4 màn hình chính</td></tr>
+      <tr><td>UI/UX: màu, font, bố cục, animation</td><td>Bảng màu riêng, font Be Vietnam Pro, lưới Bootstrap, hover, skeleton, toast, thanh tiến trình đặt phòng</td></tr>
+      <tr><td>UI/UX: validation, search</td><td>React Hook Form + Zod; tìm điểm đến có gợi ý và gõ không dấu, lọc, sắp xếp lưu trên URL</td></tr>
+      <tr><td>Responsive iPhone, iPad</td><td>Breakpoint Bootstrap, kiểm thử trên 5 kích thước thiết bị</td></tr>
+      <tr><td>Clean code</td><td>Quy ước đặt tên, chia thư mục, hàm nhỏ, ESLint, TypeScript strict</td></tr>
+      <tr><td>Đầy đủ chức năng theo mô tả, đặc tả API</td><td>Đặc tả 12 endpoint LiteAPI và 24 endpoint Mock API</td></tr>
+      <tr><td>Quản lý code &amp; task, deploy</td><td>GitHub Flow, Conventional Commits, Trello, Vercel</td></tr>
+      <tr><td>Kiến thức mở rộng</td><td>Next.js, TypeScript, Route Handler proxy, RTK Query, Zod, Mock API, bản đồ; 12 tính năng ngoài yêu cầu</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<section class="band" id="cong-nghe"><div class="wrap">
+  <h2>Chỉ công nghệ Front-end, phần lớn mở rộng so với các bài trước</h2>
+  <p class="mute">Nhãn <span class="tag">mở rộng</span> đánh dấu công nghệ chưa dùng ở các dự án trước (Capstone 2: React + Vite + Redux + Bootstrap, JavaScript).</p>
+  <div class="tech">
+    <div><b>Next.js 16</b> <span class="tag">mở rộng</span><p>App Router, layout lồng nhau, metadata SEO, Route Handler giấu API key, deploy Vercel một bước</p></div>
+    <div><b>TypeScript strict</b> <span class="tag">mở rộng</span><p>Response LiteAPI nhiều trường lồng nhau; có kiểu thì không đọc sai trường</p></div>
+    <div><b>React 19</b><p>Nền tảng giao diện của Next.js</p></div>
+    <div><b>SASS (SCSS)</b><p>Biến, mixin, partial, CSS Modules theo từng component</p></div>
+    <div><b>Bootstrap 5 từ SCSS</b> <span class="tag">mở rộng</span><p>Ghi đè biến SASS để tạo theme riêng thay vì giao diện mặc định</p></div>
+    <div><b>React-Bootstrap</b> <span class="tag">mở rộng</span><p>Modal, Dropdown, Offcanvas, Accordion dạng component React</p></div>
+    <div><b>Redux Toolkit</b><p>Đăng nhập, điều kiện tìm kiếm, đơn đang đặt</p></div>
+    <div><b>RTK Query</b> <span class="tag">mở rộng</span><p>Cache và tự làm mới dữ liệu; giảm số lần gọi LiteAPI (giới hạn 5 request/giây)</p></div>
+    <div><b>Axios</b><p>Một nơi xử lý header, lỗi, chuyển request sang Mock API</p></div>
+    <div><b>React Hook Form + Zod</b> <span class="tag">mở rộng</span><p>Luật validation khai báo một lần, sinh kiểu TypeScript từ schema</p></div>
+    <div><b>Day.js</b> <span class="tag">mở rộng</span><p>Tính số đêm, so sánh ngày, định dạng tiếng Việt</p></div>
+    <div><b>Leaflet + OpenStreetMap</b> <span class="tag">mở rộng</span><p>Bản đồ vị trí khách sạn, miễn phí, không cần key</p></div>
+    <div><b>Sonner</b> <span class="tag">mở rộng</span><p>Toast thông báo nhất quán</p></div>
+    <div><b>Bootstrap Icons · ESLint · Vercel</b><p>Icon đồng bộ, kiểm tra chất lượng code, hosting tự deploy khi push</p></div>
+  </div>
+</div></section>
+
+<section class="band sea" id="du-lieu"><div class="wrap">
+  <h2>LiteAPI lo dữ liệu khách sạn, Mock API lo phần còn lại</h2>
+  <figure>
+    <svg viewBox="0 0 780 290" role="img" aria-label="Kiến trúc: trình duyệt gọi Mock API trong localStorage cho tài khoản, còn yêu cầu khách sạn đi qua Route Handler trên server để gắn API key rồi mới tới LiteAPI">
+      <defs>
+        <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="s-head"/></marker>
+        <marker id="ahm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="s-headm"/></marker>
+      </defs>
+      <rect x="10" y="14" width="440" height="262" rx="10" class="s-frame"/>
+      <text x="22" y="34" class="s-ttl">Trình duyệt của người dùng</text>
+      <rect x="474" y="14" width="168" height="262" rx="10" class="s-frame"/>
+      <text x="486" y="34" class="s-ttl">Server Next.js (Vercel)</text>
+      <text x="668" y="34" class="s-ttl">Internet</text>
+
+      <rect x="30" y="50" width="190" height="46" rx="8" class="s-box"/>
+      <text x="125" y="78" text-anchor="middle" class="s-lbl">Màn hình React</text>
+      <rect x="30" y="130" width="190" height="46" rx="8" class="s-box"/>
+      <text x="125" y="158" text-anchor="middle" class="s-lbl">RTK Query + Axios</text>
+      <rect x="30" y="214" width="190" height="46" rx="8" class="s-box"/>
+      <text x="125" y="242" text-anchor="middle" class="s-lbl">Mock API</text>
+      <rect x="262" y="214" width="170" height="46" rx="8" class="s-box"/>
+      <text x="347" y="242" text-anchor="middle" class="s-lbl">localStorage</text>
+      <rect x="490" y="122" width="136" height="62" rx="8" class="s-hot"/>
+      <text x="558" y="148" text-anchor="middle" class="s-lbl">Route Handler</text>
+      <text x="558" y="168" text-anchor="middle" class="s-cap">/api/lite</text>
+      <rect x="664" y="130" width="104" height="46" rx="8" class="s-box"/>
+      <text x="716" y="158" text-anchor="middle" class="s-lbl">LiteAPI</text>
+
+      <line x1="125" y1="96" x2="125" y2="128" class="s-line" marker-end="url(#ah)"/>
+      <text x="134" y="117" class="s-cap">hook có kiểu</text>
+      <line x1="125" y1="176" x2="125" y2="212" class="s-line" marker-end="url(#ah)"/>
+      <text x="134" y="198" class="s-cap">tài khoản, đánh giá, yêu thích</text>
+      <line x1="220" y1="237" x2="260" y2="237" class="s-line" marker-end="url(#ah)"/>
+      <text x="240" y="229" text-anchor="middle" class="s-cap">lưu</text>
+      <line x1="220" y1="153" x2="488" y2="153" class="s-mag" marker-end="url(#ahm)"/>
+      <text x="352" y="143" text-anchor="middle" class="s-cap">khách sạn, giá, đặt phòng</text>
+      <line x1="626" y1="153" x2="662" y2="153" class="s-mag" marker-end="url(#ahm)"/>
+      <text x="645" y="200" text-anchor="middle" class="s-cap">+ X-API-Key</text>
+      <line x1="645" y1="190" x2="645" y2="160" class="s-line" stroke-dasharray="2 3"/>
+    </svg>
+    <figcaption>Đường màu hồng là quyết định quan trọng: yêu cầu tới LiteAPI đi qua Route Handler để gắn API key phía server, nên key không bao giờ nằm trong code trình duyệt. Mock API chạy ngay trong trình duyệt và lưu dữ liệu vào localStorage.</figcaption>
+  </figure>
+
+  <div class="grid2" style="margin-top:28px">
+    <div class="card">
+      <h3>LiteAPI (Nuitée Connect) — API thật</h3>
+      <p>Danh sách và chi tiết khách sạn, ảnh, tiện nghi, đánh giá của khách, giá phòng, giữ giá (prebook), đặt phòng, xem, sửa và huỷ đơn. Sandbox miễn phí, không cần thẻ tín dụng; đặt phòng ở sandbox là <b>giả lập, không trừ tiền</b>.</p>
+      <p class="small" style="margin:0">Tài liệu LiteAPI yêu cầu không đặt key trong code trình duyệt, nên cần Route Handler chỉ làm việc chuyển tiếp, không chứa nghiệp vụ.</p>
+    </div>
+    <div class="card">
+      <h3>Mock API — tự xây dựng</h3>
+      <p>Tài khoản, phân quyền, đánh giá của người dùng Vivu Stay, yêu thích, liên kết đơn với tài khoản, điểm đến nổi bật. Có endpoint, mã lỗi và định dạng phản hồi như REST API thật, dữ liệu lưu ở localStorage.</p>
+      <p class="small" style="margin:0">Component gọi Mock API giống hệt gọi API thật: muốn nối back-end thật (Supabase, Node.js…) chỉ cần thay tầng <code>services/</code>.</p>
+    </div>
+  </div>
+
+  <h3>Vì sao chọn LiteAPI</h3>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Phương án</th><th>Kết quả</th></tr></thead>
+    <tbody>
+      <tr><td>API AirBnb/Fiverr/eLearning của Cybersoft</td><td>Cần TokenCybersoft; không phải đề tài đã chọn</td></tr>
+      <tr><td>Amadeus Self-Service</td><td>Đã ngừng gói miễn phí từ 17/07/2026</td></tr>
+      <tr><td>API "Booking.com" trên RapidAPI</td><td>Không chính thức (thu thập dữ liệu từ trang khác), lượt gọi miễn phí rất ít</td></tr>
+      <tr><td>MockAPI.io</td><td>Gói miễn phí giới hạn số resource, không đủ cho đề tài</td></tr>
+      <tr><td><b>LiteAPI</b></td><td><span class="yes">Chọn.</span> Đăng ký miễn phí, đủ luồng tìm → giữ giá → đặt → huỷ, có 31.572 khách sạn Việt Nam</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<section class="band" id="phan-quyen"><div class="wrap">
+  <h2>Ba vai trò, mỗi vai trò mở thêm quyền</h2>
+  <div class="grid3">
+    <div class="card role"><b>Khách</b><span class="small">Chưa đăng nhập</span><p style="margin-top:8px">Trang chủ, tìm kiếm, chi tiết khách sạn, giá phòng và đánh giá; đăng ký, đăng nhập.</p></div>
+    <div class="card role"><b>USER</b><span class="small">role = "USER"</span><p style="margin-top:8px">Quyền của Khách + đặt phòng, xem/huỷ đơn của mình, viết đánh giá, yêu thích, sửa hồ sơ, đổi mật khẩu, đổi avatar.</p></div>
+    <div class="card role"><b>ADMIN</b><span class="small">role = "ADMIN"</span><p style="margin-top:8px">Quyền của USER + trang <code>/admin</code>: dashboard, người dùng, đơn đặt phòng, đánh giá, điểm đến nổi bật.</p></div>
+  </div>
+  <ul style="margin-top:18px">
+    <li><code>/checkout</code>, <code>/trips</code>, <code>/wishlist</code>, <code>/account</code> cần đăng nhập. Chưa đăng nhập thì chuyển <code>/login</code>, đăng nhập xong <b>quay lại đúng trang</b>, giữ nguyên phòng đã chọn.</li>
+    <li><code>/admin/*</code> cần ADMIN; USER bị chuyển về trang chủ kèm thông báo.</li>
+    <li>Mock API cũng kiểm tra quyền: gọi endpoint admin bằng tài khoản USER nhận lỗi <code>403</code>.</li>
+  </ul>
+</div></section>
+
+<section class="band alt" id="man-hinh"><div class="wrap">
+  <h2>18 màn hình, đi theo đúng hành trình của người đặt phòng</h2>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Màn hình</th><th>Route</th><th>Quyền</th><th>Nội dung chính</th></tr></thead>
+    <tbody>
+      <tr><td><b>Trang chủ</b></td><td><code>/</code></td><td>Tất cả</td><td>Thanh tìm kiếm (điểm đến có gợi ý, ngày, phòng, người lớn, trẻ em + tuổi), điểm đến nổi bật, khách sạn đánh giá cao, đã xem gần đây</td></tr>
+      <tr><td><b>Kết quả tìm kiếm</b></td><td><code>/search?city=&amp;checkin=…</code></td><td>Tất cả</td><td>Lọc giá, hạng sao, điểm, tiện nghi, bữa ăn, huỷ miễn phí; sắp xếp; giá cho số đêm đã chọn; xem dạng bản đồ; phân trang</td></tr>
+      <tr><td><b>Chi tiết khách sạn</b></td><td><code>/hotels/[id]</code></td><td>Tất cả</td><td>Thư viện ảnh, tổng quan, tiện nghi, bảng phòng trống kèm chính sách huỷ, đánh giá, chính sách, bản đồ, yêu thích</td></tr>
+      <tr><td><b>Đặt phòng: nhập thông tin</b></td><td><code>/checkout?prebookId=</code></td><td>USER</td><td>Người đặt (tự điền từ hồ sơ), tên khách từng phòng, yêu cầu đặc biệt</td></tr>
+      <tr><td><b>Đặt phòng: xác nhận</b></td><td><code>/checkout</code> bước 2</td><td>USER</td><td>Tóm tắt khách sạn, ngày, phòng, chính sách huỷ, tổng tiền</td></tr>
+      <tr><td><b>Đặt thành công / chi tiết đơn</b></td><td><code>/trips/[bookingId]</code></td><td>Chủ đơn, ADMIN</td><td>Mã đặt phòng, hạn huỷ miễn phí, huỷ đơn kèm phí dự kiến, sửa thông tin khách, viết đánh giá</td></tr>
+      <tr><td><b>Chuyến đi của tôi</b></td><td><code>/trips</code></td><td>USER</td><td>Tab Sắp tới / Đã hoàn thành / Đã huỷ</td></tr>
+      <tr><td><b>Yêu thích</b></td><td><code>/wishlist</code></td><td>USER</td><td>Khách sạn đã bấm tim</td></tr>
+      <tr><td><b>Tài khoản</b></td><td><code>/account</code></td><td>USER</td><td>Hồ sơ, quốc tịch (dùng khi tìm giá), avatar, đổi mật khẩu</td></tr>
+      <tr><td><b>Đăng nhập · Đăng ký</b></td><td><code>/login</code> · <code>/register</code></td><td>Khách</td><td>Có sẵn tài khoản demo USER và ADMIN để hội đồng thử nhanh</td></tr>
+      <tr><td><b>Admin: Dashboard</b></td><td><code>/admin</code></td><td>ADMIN</td><td>Tổng người dùng, tổng đơn, đơn huỷ, doanh thu giả lập, biểu đồ đơn theo ngày</td></tr>
+      <tr><td><b>Admin: Người dùng</b></td><td><code>/admin/users</code></td><td>ADMIN</td><td>Tìm, phân trang, thêm, sửa, khoá/mở khoá, xoá, đổi vai trò</td></tr>
+      <tr><td><b>Admin: Đơn đặt phòng</b></td><td><code>/admin/bookings</code></td><td>ADMIN</td><td>Mọi đơn, lọc trạng thái và ngày, xem, huỷ</td></tr>
+      <tr><td><b>Admin: Đánh giá</b></td><td><code>/admin/reviews</code></td><td>ADMIN</td><td>Ẩn/hiện, xoá đánh giá của người dùng Vivu Stay</td></tr>
+      <tr><td><b>Admin: Điểm đến nổi bật</b></td><td><code>/admin/destinations</code></td><td>ADMIN</td><td>Thêm, sửa, xoá, sắp xếp thành phố ở trang chủ</td></tr>
+      <tr><td><b>404 · Lỗi chung</b></td><td>—</td><td>Tất cả</td><td>Trang không tồn tại, mất kết nối, API lỗi</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small">Bảng gộp Đăng nhập/Đăng ký và 404/Lỗi chung thành một dòng mỗi cặp, tổng cộng 18 màn hình. Mỗi trang quản trị có tìm kiếm, bộ lọc, bảng, phân trang, form trong Modal, hộp thoại xác nhận, toast; trên điện thoại bảng chuyển thành dạng thẻ.</p>
+</div></section>
+
+<section class="band" id="dat-phong"><div class="wrap">
+  <h2>Đặt phòng qua bước giữ giá để không có bất ngờ về tiền</h2>
+  <div class="steps">
+    <div class="api"><b>Tìm giá</b>Chọn phòng trong bảng phòng trống<small>LiteAPI · POST /hotels/rates</small></div>
+    <div><b>Đăng nhập</b>Nếu chưa, đăng nhập rồi quay lại đúng phòng<small>Mock API</small></div>
+    <div class="api"><b>Giữ giá</b>Nhận giá cuối cùng và chính sách huỷ<small>LiteAPI · POST /rates/prebook</small></div>
+    <div><b>Nhập thông tin</b>Người đặt, khách từng phòng, yêu cầu<small>Zod kiểm tra form</small></div>
+    <div class="api"><b>Xác nhận</b>Tạo đơn, trạng thái CONFIRMED<small>LiteAPI · POST /rates/book</small></div>
+    <div><b>Lưu & hoàn tất</b>Gắn đơn với tài khoản, hiện trang xác nhận<small>Mock API · POST /my-bookings</small></div>
+  </div>
+  <p class="small">Viền hồng: gọi LiteAPI qua proxy. Viền nâu: xử lý trong trình duyệt hoặc Mock API.</p>
+  <div class="grid3" style="margin-top:16px">
+    <div class="card"><h3>Giá thay đổi</h3><p style="margin:0">Nếu giá, chính sách huỷ hoặc bữa ăn lúc giữ giá khác lúc tìm kiếm, hộp thoại so sánh cũ/mới hiện ra để người dùng đồng ý trước khi đặt.</p></div>
+    <div class="card"><h3>Chống đặt trùng</h3><p style="margin:0">Mỗi lần đặt gửi kèm <code>clientReference</code> duy nhất và khoá nút khi đang gửi, bấm hai lần không tạo hai đơn.</p></div>
+    <div class="card"><h3>Thanh toán thử nghiệm</h3><p style="margin:0">Sandbox dùng phương thức <code>ACC_CREDIT_CARD</code>, giả lập không trừ tiền. Giao diện ghi rõ "Môi trường thử nghiệm — không phát sinh thanh toán thật".</p></div>
+  </div>
+  <h3>Sau khi đặt</h3>
+  <ul>
+    <li><b>Chuyến đi:</b> danh sách mã đơn lấy từ Mock API, chi tiết lấy từ LiteAPI <code>GET /bookings/{bookingId}</code>.</li>
+    <li><b>Huỷ đơn</b> (chỉ đơn sắp tới): hiện phí huỷ dự kiến → <code>PUT /bookings/{bookingId}</code> → "Đã huỷ" hoặc "Đã huỷ có tính phí" kèm số tiền hoàn.</li>
+    <li><b>Sửa thông tin khách</b> (tên, email, số điện thoại): <code>PUT /bookings/{bookingId}/amend</code>.</li>
+    <li><b>Đánh giá:</b> chỉ người đã có đơn thành công tại khách sạn, mỗi đơn một lần, chấm 1–10 điểm kèm tiêu đề, điểm hài lòng và chưa hài lòng. Đánh giá bị admin ẩn thì không hiện.</li>
+  </ul>
+</div></section>
+
+<section class="band alt" id="api"><div class="wrap">
+  <h2>36 endpoint được đặc tả: 12 của LiteAPI, 24 của Mock API</h2>
+  <div class="grid2">
+    <div>
+      <h3 style="margin-top:0">LiteAPI</h3>
+      <div class="scroll"><table>
+        <thead><tr><th>Endpoint</th><th>Dùng ở</th></tr></thead>
+        <tbody>
+          <tr><td><code>GET /data/cities</code></td><td>Gợi ý điểm đến; admin chọn thành phố</td></tr>
+          <tr><td><code>GET /data/hotels</code></td><td>Khách sạn đánh giá cao; Yêu thích</td></tr>
+          <tr><td><code>GET /data/hotel</code></td><td>Chi tiết khách sạn</td></tr>
+          <tr><td><code>GET /data/reviews</code></td><td>Đánh giá của khách thực tế</td></tr>
+          <tr><td><code>GET /data/facilities</code></td><td>Bộ lọc tiện nghi</td></tr>
+          <tr><td><code>POST /hotels/rates</code></td><td>Kết quả tìm kiếm; bảng phòng trống</td></tr>
+          <tr><td><code>POST /rates/prebook</code></td><td>Giữ giá</td></tr>
+          <tr><td><code>POST /rates/book</code></td><td>Tạo đơn</td></tr>
+          <tr><td><code>GET /bookings/{id}</code></td><td>Chuyến đi; chi tiết đơn</td></tr>
+          <tr><td><code>GET /bookings</code></td><td>Admin đơn đặt; dashboard</td></tr>
+          <tr><td><code>PUT /bookings/{id}</code></td><td>Huỷ đơn</td></tr>
+          <tr><td><code>PUT /bookings/{id}/amend</code></td><td>Sửa thông tin khách</td></tr>
+        </tbody>
+      </table></div>
+      <p class="small">Host dữ liệu &amp; tìm giá <code>api.liteapi.travel/v3.0</code>; host đặt phòng <code>book.liteapi.travel/v3.0</code>. Xác thực bằng header <code>X-API-Key</code> (key sandbox bắt đầu bằng <code>sand_</code>). Sandbox giới hạn 5 request/giây, vượt quá trả <code>429</code>. Lỗi dạng <code>{ "error": { "code", "message" } }</code>.</p>
+    </div>
+    <div>
+      <h3 style="margin-top:0">Mock API</h3>
+      <div class="scroll"><table>
+        <thead><tr><th>Nhóm</th><th>Endpoint</th><th>Quyền</th></tr></thead>
+        <tbody>
+          <tr><td>Auth (4)</td><td><code>POST /auth/register</code> · <code>POST /auth/login</code> · <code>POST /auth/logout</code> · <code>GET /auth/me</code></td><td>Khách / USER</td></tr>
+          <tr><td>Tài khoản (3)</td><td><code>PUT /me</code> · <code>PUT /me/password</code> · <code>POST /me/avatar</code></td><td>USER</td></tr>
+          <tr><td>Người dùng (5)</td><td><code>GET /users</code> · <code>POST /users</code> · <code>PUT /users/:id</code> · <code>PATCH /users/:id/status</code> · <code>DELETE /users/:id</code></td><td>ADMIN</td></tr>
+          <tr><td>Đánh giá (6)</td><td><code>GET /reviews?hotelId=</code> · <code>GET /reviews/admin</code> · <code>POST /reviews</code> · <code>PUT /reviews/:id</code> · <code>PATCH /reviews/:id/visibility</code> · <code>DELETE /reviews/:id</code></td><td>Tất cả / USER / ADMIN</td></tr>
+          <tr><td>Yêu thích (3)</td><td><code>GET /wishlist</code> · <code>POST /wishlist</code> · <code>DELETE /wishlist/:hotelId</code></td><td>USER</td></tr>
+          <tr><td>Đơn của tôi (1)</td><td><code>GET</code> / <code>POST /my-bookings</code></td><td>USER</td></tr>
+          <tr><td>Điểm đến (2)</td><td><code>GET /destinations</code> · <code>POST/PUT/DELETE /destinations</code></td><td>Tất cả / ADMIN</td></tr>
+        </tbody>
+      </table></div>
+      <p class="small">Phản hồi <code>{ statusCode, message, content }</code>; phân trang <code>{ items, page, pageSize, total }</code>; token <code>Authorization: Bearer</code> hạn 7 ngày; độ trễ giả lập 300–600 ms. Mã lỗi: <b>400</b> dữ liệu sai · <b>401</b> chưa đăng nhập/hết hạn · <b>403</b> không đủ quyền, bị khoá, chưa đặt mà đánh giá · <b>404</b> không tìm thấy · <b>409</b> email trùng, đã đánh giá.</p>
+    </div>
+  </div>
+
+  <h3>Bảng dữ liệu của Mock API</h3>
+  <div class="tech">
+    <div><b>users</b><p>id, fullName, email, passwordHash, phone, nationality, avatar, role, status, createdAt</p></div>
+    <div><b>sessions</b><p>token, userId, expiresAt</p></div>
+    <div><b>bookingLinks</b><p>bookingId (mã LiteAPI), userId, hotelId, hotelName, checkin, checkout, createdAt</p></div>
+    <div><b>reviews</b><p>id, userId, hotelId, bookingId, score 1–10, headline, pros, cons, hidden, createdAt</p></div>
+    <div><b>wishlists</b><p>userId, hotelId, createdAt</p></div>
+    <div><b>destinations</b><p>id, cityName, countryCode, image, description, order</p></div>
+  </div>
+  <p class="small" style="margin-top:12px"><code>hotelId</code> và <code>bookingId</code> là mã của LiteAPI, điểm nối giữa hai nguồn dữ liệu. Mật khẩu băm SHA-256 (Web Crypto) trước khi lưu; token phiên là chuỗi ngẫu nhiên <code>crypto.randomUUID()</code> có hạn dùng; mỗi endpoint kiểm tra token và vai trò.</p>
+</div></section>
+
+<section class="band" id="validation"><div class="wrap">
+  <h2>Lỗi nhập liệu hiện ngay dưới ô, trước khi gửi</h2>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Form</th><th>Trường</th><th>Luật</th></tr></thead>
+    <tbody>
+      <tr><td>Tìm kiếm</td><td>Điểm đến</td><td>Bắt buộc, chọn từ danh sách gợi ý</td></tr>
+      <tr><td></td><td>Ngày nhận · ngày trả</td><td>Từ hôm nay · sau ngày nhận, tối đa 30 đêm</td></tr>
+      <tr><td></td><td>Phòng · người lớn · trẻ em</td><td>1–5 phòng · 1–6 người lớn/phòng · 0–4 trẻ/phòng, bắt buộc tuổi 0–17</td></tr>
+      <tr><td>Đăng nhập</td><td>Email, mật khẩu</td><td>Bắt buộc, email đúng định dạng</td></tr>
+      <tr><td>Đăng ký / Hồ sơ</td><td>Họ tên</td><td>2–50 ký tự, chỉ chữ cái và khoảng trắng</td></tr>
+      <tr><td></td><td>Email</td><td>Đúng định dạng, chưa tồn tại</td></tr>
+      <tr><td></td><td>Mật khẩu · xác nhận</td><td>8–32 ký tự, có chữ hoa, chữ thường và số · trùng mật khẩu</td></tr>
+      <tr><td></td><td>Số điện thoại</td><td><code>0</code> hoặc <code>+84</code> + 9 chữ số</td></tr>
+      <tr><td>Đặt phòng</td><td>Họ, tên người đặt và khách</td><td>Bắt buộc, 1–50 ký tự, chữ cái (khuyến nghị không dấu như trên giấy tờ)</td></tr>
+      <tr><td></td><td>Email, điện thoại người đặt</td><td>Bắt buộc, đúng định dạng</td></tr>
+      <tr><td></td><td>Yêu cầu đặc biệt · điều khoản</td><td>Tối đa 500 ký tự · bắt buộc tích đồng ý</td></tr>
+      <tr><td>Đánh giá</td><td>Điểm · tiêu đề</td><td>1–10 · 5–100 ký tự</td></tr>
+      <tr><td></td><td>Hài lòng / chưa hài lòng</td><td>Ít nhất một ô, mỗi ô tối đa 500 ký tự</td></tr>
+      <tr><td>Admin: Điểm đến</td><td>Thành phố, mã quốc gia</td><td>Bắt buộc; mã quốc gia 2 chữ cái (VN)</td></tr>
+      <tr><td>Ảnh tải lên</td><td>File</td><td>JPG/PNG/WEBP, tối đa 2 MB</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small">Lỗi hiện khi rời ô hoặc khi gửi; ô lỗi viền đỏ; nút gửi có trạng thái đang xử lý và chặn bấm hai lần.</p>
+</div></section>
+
+<section class="band alt" id="cau-truc"><div class="wrap">
+  <h2>Thư mục chia theo vai trò: định tuyến, nghiệp vụ, dùng chung, dữ liệu</h2>
+  <div class="grid2">
+    <div>
+      <div class="codehead"><b>Cấu trúc dự án</b><button type="button" id="copyTree">Copy</button></div>
+<pre id="tree">vivu-stay/
+├── docs/                      # Báo cáo
+├── public/                    # Logo, ảnh mặc định
+├── src/
+│   ├── app/                   # ROUTING + metadata
+│   │   ├── api/lite/[...path]/route.ts   # Proxy LiteAPI
+│   │   ├── (site)/            # Có Header + Footer
+│   │   │   ├── page.tsx · search/ · hotels/[id]/
+│   │   │   ├── checkout/ · trips/ · trips/[bookingId]/
+│   │   │   └── wishlist/ · account/
+│   │   ├── (auth)/login/ · (auth)/register/
+│   │   └── admin/             # Layout sidebar
+│   ├── features/              # Màn hình theo nghiệp vụ
+│   ├── components/            # Dùng chung: layout, common, hotel, search
+│   ├── store/                 # Redux: auth, search, checkout
+│   ├── services/              # http.ts, liteApi.ts, appApi.ts, mock/
+│   ├── hooks/ · lib/ · schemas/ · types/
+│   └── styles/                # _variables, _mixins, _bootstrap, globals
+└── .env.example</pre>
+      <p class="small" id="copyMsg" aria-live="polite"></p>
+    </div>
+    <div>
+      <h3 style="margin-top:10px">Quy tắc Clean code</h3>
+      <table>
+        <tbody>
+          <tr><td><b>Đặt tên</b></td><td>camelCase cho biến/hàm (<code>calculateNights()</code>); PascalCase cho component/type (<code>HotelCard</code>); UPPER_SNAKE_CASE cho hằng (<code>MAX_NIGHTS</code>); hook bắt đầu bằng <code>use</code></td></tr>
+          <tr><td><b>Thư mục</b></td><td><code>app/</code> chỉ định tuyến; nghiệp vụ ở <code>features/</code>; dùng từ hai nơi mới vào <code>components/</code>; <code>lib/</code> là hàm thuần; CSS Module đặt cạnh component</td></tr>
+          <tr><td><b>Hàm</b></td><td>Nhỏ, một việc, ít tham số: <code>isFreeCancellation(policy, now)</code>; nhiều tham số thì nhận một object có kiểu</td></tr>
+          <tr><td><b>Tách code dài</b></td><td>Trang khách sạn tách <code>HotelGallery</code>, <code>RoomRateTable</code>, <code>ReviewSection</code>, <code>HotelMap</code>…</td></tr>
+          <tr><td><b>Comment</b></td><td>Chỉ cho logic phức tạp; không comment điều hiển nhiên, khi đóng thẻ, hay code chết</td></tr>
+          <tr><td><b>Không thừa, không lặp</b></td><td>ESLint + TypeScript strict; <code>FormField</code>, <code>Pagination</code>, <code>ConfirmDialog</code> dùng chung; một Axios instance; luật Zod dùng chung</td></tr>
+          <tr><td><b>Kiểm tra</b></td><td><code>npm run lint</code> và <code>tsc --noEmit</code> trước khi merge</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <h3>Xử lý lỗi và hiệu năng</h3>
+  <div class="grid2">
+    <ul style="margin:0">
+      <li><b>401</b> từ Mock API: đăng xuất, chuyển <code>/login</code>.</li>
+      <li><b>429</b> từ LiteAPI: tự thử lại với thời gian chờ tăng dần, tối đa 3 lần.</li>
+      <li>Tìm giá lâu: "Đang tải lâu hơn bình thường" + nút thử lại. Mất mạng: thông báo + nút thử lại.</li>
+    </ul>
+    <ul style="margin:0">
+      <li>Trang <code>page.tsx</code> là Server Component khai báo metadata; màn hình nghiệp vụ là Client Component trong <code>&lt;Suspense&gt;</code>, chỉ render trên trình duyệt vì phiên đăng nhập nằm ở localStorage.</li>
+      <li>RTK Query cache theo tham số; ô gợi ý debounce 300 ms; dữ liệu tĩnh khách sạn cache ở Route Handler; danh sách thành phố tải một lần.</li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="band" id="giao-dien"><div class="wrap">
+  <h2>Giao diện tin cậy, giá luôn rõ ràng, chạy tốt trên iPhone và iPad</h2>
+  <div class="sw">
+    <div><i style="background:#E8F0F9;border-bottom:1px solid #ccd"></i><p><b>Nền trang #E8F0F9</b>Xanh rất nhạt; thẻ trắng #FFFFFF đặt trên</p></div>
+    <div><i style="background:#1C1C1E"></i><p><b>Chính #1C1C1E</b>Nút hành động chính dạng viên thuốc, tab đang chọn, footer</p></div>
+    <div><i style="background:#4A78AD"></i><p><b>Nhấn #4A78AD</b>Nút Tìm, ô điểm, ô chọn; chữ nhấn #3A6496</p></div>
+    <div><i style="background:#187549"></i><p><b>Success #187549</b>Đặt thành công, đã xác nhận</p></div>
+    <div><i style="background:#B83232"></i><p><b>Danger #B83232</b>Lỗi, huỷ đơn, không hoàn tiền</p></div>
+    <div><i style="background:#4B5563"></i><p><b>Chữ #1C1C1E</b>Thân #4B5563, phụ #5F6B7A, viền #DDE3EA</p></div>
+  </div>
+  <p class="small" style="margin-top:10px">Tone xanh nhạt, sáng và thoáng. Khai báo bằng biến SASS ghi đè biến Bootstrap, và là bộ biến "Màu Vivu Stay" trên Figma; mọi cặp chữ/nền đạt WCAG AA (từ 4.5:1).</p>
+  <p style="margin-top:14px"><a href="ui-ux.html"><b>Xem trang Tổng quan UI/UX</b></a>: nguyên tắc trải nghiệm, hành trình đặt phòng, thành phần giao diện mẫu, 33 wireframe và độ tương phản từng cặp màu.</p>
+  <div class="grid3" style="margin-top:12px">
+    <div class="card"><h3>Font và bố cục</h3><p style="margin:0"><b>Be Vietnam Pro</b> qua <code>next/font</code>, thiết kế cho tiếng Việt. Nội dung 16px, tiêu đề 28–32px. Lưới 12 cột, tối đa 1200px, thẻ trắng bo góc 16px, nút và chip bo tròn. Giá luôn ở góc phải thẻ, ghi rõ "cho N đêm, M khách".</p></div>
+    <div class="card"><h3>Animation</h3><p style="margin:0">Thẻ nâng nhẹ khi hover, nút tim nảy, skeleton khi tải, thanh tiến trình đặt phòng, Modal/Offcanvas trượt, toast. Tắt khi người dùng bật giảm chuyển động.</p></div>
+    <div class="card"><h3>Trạng thái và trợ năng</h3><p style="margin:0">Mọi màn hình có đủ đang tải, có dữ liệu, trống, lỗi. Ảnh có alt, nút icon có aria-label, label gắn ô nhập, dùng được bằng bàn phím.</p></div>
+  </div>
+  <h3>Responsive</h3>
+  <div class="dev">
+    <div><span><b>iPhone</b><br><span class="small">375–430px · xs</span></span><span><span class="w" style="display:block;width:31%"></span><p>1 cột; menu Offcanvas; tìm kiếm xếp dọc; bộ lọc mở bằng nút; giá + nút Đặt cố định ở đáy; bảng admin thành thẻ</p></span></div>
+    <div><span><b>iPad dọc</b><br><span class="small">768–834px · md</span></span><span><span class="w" style="display:block;width:62%"></span><p>Thẻ khách sạn ngang; bộ lọc mở bằng nút; sidebar admin thu gọn</p></span></div>
+    <div><span><b>iPad ngang / Pro</b><br><span class="small">1024–1180px · lg</span></span><span><span class="w" style="display:block;width:85%"></span><p>Bộ lọc cột trái; tóm tắt đặt phòng dính bên phải</p></span></div>
+    <div><span><b>Desktop</b><br><span class="small">≥ 1200px · xl</span></span><span><span class="w" style="display:block;width:100%"></span><p>Bố cục đầy đủ. Kiểm thử trên iPhone SE, iPhone 14 Pro Max, iPad Mini, iPad Air, iPad Pro</p></span></div>
+  </div>
+  <h3>Wireframe trên Figma</h3>
+  <p>Mỗi màn hình có khung Desktop 1440px và iPhone 390px; Trang chủ, Kết quả tìm kiếm, Chi tiết khách sạn và Nhập thông tin đặt phòng có thêm iPad 820px. Kèm các trạng thái: bộ lọc Offcanvas, chế độ bản đồ, hộp thoại đổi giá, hộp thoại huỷ, lỗi validation, Modal thêm/sửa của admin.</p>
+</div></section>
+
+<section class="band sea" id="mo-rong"><div class="wrap">
+  <h2>12 tính năng ngoài yêu cầu, đều phục vụ nghiệp vụ đặt phòng</h2>
+  <div class="tech">
+    <div><b>Cảnh báo đổi giá</b><p>So giá lúc tìm và lúc giữ giá, kể cả chính sách huỷ và bữa ăn</p></div>
+    <div><b>Chính sách huỷ dễ hiểu</b><p>"Huỷ miễn phí trước 18:00 ngày 20/01/2027", tính phí huỷ dự kiến</p></div>
+    <div><b>Chống đặt trùng</b><p>Mã tham chiếu duy nhất, khoá nút khi đang gửi</p></div>
+    <div><b>Bộ lọc trên URL</b><p>Chia sẻ link kết quả, tải lại không mất</p></div>
+    <div><b>Tìm không dấu</b><p>"da nang" ra "Đà Nẵng"</p></div>
+    <div><b>Bản đồ</b><p>Khách sạn trên Leaflet + OpenStreetMap</p></div>
+    <div><b>Yêu thích, đã xem gần đây</b><p>Lưu để so sánh sau</p></div>
+    <div><b>Đánh giá có xác thực</b><p>Chỉ người đã đặt phòng mới được đánh giá</p></div>
+    <div><b>Dashboard thống kê</b><p>Số liệu và biểu đồ cho admin</p></div>
+    <div><b>Proxy giấu API key</b><p>Route Handler, key không lộ trong trình duyệt</p></div>
+    <div><b>Mock API thay thế được</b><p>Nối back-end thật mà không sửa giao diện</p></div>
+    <div><b>SEO cơ bản</b><p>Tiêu đề, mô tả riêng cho từng trang</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="ke-hoach"><div class="wrap">
+  <h2>Khoảng 21 ngày, phần đặt phòng chiếm nhiều nhất</h2>
+  <div class="gantt" aria-label="Kế hoạch 9 giai đoạn, tổng 21 ngày">
+    <div class="g"><span>Phân tích &amp; thiết kế</span><div class="t"><i style="left:0;width:9.5%">2 ngày</i></div></div>
+    <div class="g"><span>Nền tảng: theme, proxy, Mock API</span><div class="t"><i style="left:9.5%;width:14.3%">3 ngày</i></div></div>
+    <div class="g"><span>Xác thực</span><div class="t"><i style="left:23.8%;width:4.8%">1</i></div></div>
+    <div class="g"><span>Tìm kiếm, lọc, bản đồ</span><div class="t"><i style="left:28.6%;width:14.3%">3 ngày</i></div></div>
+    <div class="g hl"><span>Khách sạn &amp; đặt phòng</span><div class="t"><i style="left:42.9%;width:19%">4 ngày</i></div></div>
+    <div class="g"><span>Chuyến đi, đánh giá, tài khoản</span><div class="t"><i style="left:61.9%;width:9.5%">2 ngày</i></div></div>
+    <div class="g"><span>Quản trị</span><div class="t"><i style="left:71.4%;width:14.3%">3 ngày</i></div></div>
+    <div class="g"><span>Hoàn thiện, responsive</span><div class="t"><i style="left:85.7%;width:9.5%">2 ngày</i></div></div>
+    <div class="g"><span>Deploy, video, báo cáo</span><div class="t"><i style="left:95.2%;width:4.8%">1</i></div></div>
+  </div>
+  <div class="grid2" style="margin-top:24px">
+    <div>
+      <h3 style="margin-top:0">GitHub</h3>
+      <p>Nhánh <code>main</code> (ổn định, tự deploy), <code>develop</code> (tích hợp), <code>feature/&lt;tên&gt;</code>. Pull Request vào <code>develop</code>, chạy lint + build rồi mới merge. Commit theo Conventional Commits: <code>feat:</code>, <code>fix:</code>, <code>style:</code>, <code>refactor:</code>, <code>docs:</code>.</p>
+      <p><code>LITEAPI_KEY</code> chỉ nằm trong <code>.env.local</code> (đã gitignore) và cài đặt Vercel; repository chỉ có <code>.env.example</code>.</p>
+    </div>
+    <div>
+      <h3 style="margin-top:0">Trello và deploy</h3>
+      <p>Cột Backlog → To do → In progress → Review → Done; thẻ có checklist, nhãn UI / API / Mock / Bug / Docs và hạn chót.</p>
+      <p>Deploy: đẩy code lên GitHub → Vercel Add New Project → thêm biến <code>LITEAPI_KEY</code> → Deploy. Mỗi lần push lên <code>main</code>, Vercel tự build lại.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band alt" id="rui-ro"><div class="wrap">
+  <h2>Dữ liệu Việt Nam đã kiểm tra đủ dùng; rủi ro chính là giới hạn sandbox</h2>
+  <h3 style="margin-top:0">Kết quả kiểm tra với sandbox key, 23/12/2026</h3>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Điểm kiểm tra</th><th>Kết quả</th><th>Ghi chú cho thiết kế</th></tr></thead>
+    <tbody>
+      <tr><td>Khách sạn tại Việt Nam</td><td><span class="yes">31.572</span></td><td>Có ảnh, hạng sao, điểm và số lượt đánh giá</td></tr>
+      <tr><td>Danh sách thành phố</td><td><span class="yes">1.215 địa danh</span></td><td>Tên không dấu ("Da Nang"); hiển thị tên có dấu qua bảng ánh xạ, ưu tiên điểm đến nổi bật</td></tr>
+      <tr><td>Tên thành phố phải khớp</td><td><span class="warn">"Sapa" chỉ 5 kết quả</span></td><td>Dùng tên chuẩn của LiteAPI (ví dụ "Sa Pa"); điểm đến nổi bật lưu sẵn tên chuẩn</td></tr>
+      <tr><td>Danh mục tiện nghi</td><td><span class="yes">820 tiện nghi</span></td><td>Bộ lọc chỉ hiện nhóm phổ biến</td></tr>
+      <tr><td>Tìm giá bằng VND</td><td><span class="yes">Có</span></td><td>Đà Nẵng, 3 đêm, 2 người lớn: 5.638.515₫ – 33.473.809₫; không cần tự quy đổi</td></tr>
+      <tr><td>Bữa ăn, chính sách huỷ</td><td><span class="yes">Có</span></td><td><code>boardName</code> và <code>refundableTag</code> (RFN/NRFN) đủ cho bộ lọc</td></tr>
+      <tr><td>Thanh toán <code>ACC_CREDIT_CARD</code></td><td><span class="warn">Chưa thử</span></td><td>Kiểm tra khi làm luồng đặt phòng; dự phòng: Payment SDK chế độ thử nghiệm</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Rủi ro và hạn chế</h3>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Rủi ro</th><th>Ảnh hưởng</th><th>Cách xử lý</th></tr></thead>
+    <tbody>
+      <tr><td>Sandbox 5 request/giây</td><td>Có thể lỗi 429 khi đông người</td><td>Cache RTK Query, cache proxy, debounce, tự thử lại</td></tr>
+      <tr><td>Tìm giá có thể chậm vài giây</td><td>Người dùng chờ</td><td>Skeleton, "đang tìm giá tốt nhất", cho phép huỷ tìm</td></tr>
+      <tr><td>Mock API nằm trên từng trình duyệt</td><td>Tài khoản máy A không có ở máy B</td><td>Tài khoản demo có sẵn, nút "Khôi phục dữ liệu mẫu", ghi rõ trong README</td></tr>
+      <tr><td>Bảo mật Mock API là mô phỏng</td><td>Có thể sửa localStorage</td><td>Mục đích là thể hiện luồng xác thực; nâng cấp lên back-end thật</td></tr>
+      <tr><td>Proxy không xác thực người dùng</td><td>Người biết đường dẫn có thể gọi proxy</td><td>Chỉ cho phép danh sách đường dẫn cố định; key sandbox không phát sinh tiền</td></tr>
+      <tr><td>Đặt phòng là giả lập</td><td>Không phải đơn thật</td><td>Ghi rõ trên giao diện; chủ đích để demo an toàn</td></tr>
+      <tr><td>Ảnh khách sạn từ nhiều nguồn</td><td>Có ảnh lỗi</td><td><code>SafeImage</code> có ảnh dự phòng</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<section class="band" id="demo"><div class="wrap">
+  <h2>Video demo khoảng 10 phút đi hết hành trình, rồi mở code</h2>
+  <div class="grid2">
+    <ol class="demo">
+      <li><b>Giới thiệu:</b> đề tài, công nghệ, nguồn dữ liệu, link GitHub và web.</li>
+      <li><b>Tìm kiếm:</b> gõ "da nang", chọn ngày, 2 người lớn + 1 trẻ em có tuổi.</li>
+      <li><b>Lọc &amp; sắp xếp:</b> 4 sao, huỷ miễn phí, giá tăng dần; bản đồ; mở link ở tab mới vẫn giữ bộ lọc.</li>
+      <li><b>Chi tiết khách sạn:</b> ảnh, tiện nghi, đánh giá, bản đồ, phòng trống, chính sách huỷ.</li>
+      <li><b>Đặt khi chưa đăng nhập</b> → đăng nhập → quay lại đúng phòng.</li>
+      <li><b>Đăng ký</b> nhập sai để thấy validation, hoặc dùng tài khoản demo.</li>
+      <li><b>Checkout:</b> nhập thông tin → xác nhận → đặt thành công.</li>
+      <li><b>Chuyến đi:</b> xem đơn, sửa tên khách, huỷ đơn với phí dự kiến.</li>
+      <li><b>Đánh giá</b> khách sạn đã đặt; <b>yêu thích</b>.</li>
+      <li><b>Admin:</b> dashboard → khoá người dùng → đơn đặt → ẩn đánh giá → sửa điểm đến.</li>
+      <li><b>Responsive:</b> iPhone, iPad trong DevTools.</li>
+      <li><b>Code:</b> thư mục, proxy giấu key, Mock API, RTK Query, Zod, Trello, lịch sử commit.</li>
+    </ol>
+    <div class="card">
+      <h3>Checklist nộp bài</h3>
+      <ul class="check">
+        <li>Giảng viên đồng ý đề tài</li>
+        <li>Wireframe Figma (link xem)</li>
+        <li>Link GitHub, README đầy đủ, commit rõ ràng</li>
+        <li>Link web Vercel hoạt động</li>
+        <li>Link video YouTube</li>
+        <li>Link Trello</li>
+        <li>Báo cáo này</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section class="band alt" id="hoi-dap"><div class="wrap">
+  <h2>Câu hỏi hội đồng có thể đặt ra</h2>
+  <details><summary>Dự án chỉ làm Front-end, vì sao có Route Handler chạy trên server?</summary><p>LiteAPI yêu cầu không để API key trong code trình duyệt. Route Handler của Next.js chỉ chuyển tiếp request và gắn key, không chứa logic nghiệp vụ hay database. Đây là cách làm tiêu chuẩn khi Front-end cần gọi API có key bí mật.</p></details>
+  <details><summary>Vì sao cần Mock API?</summary><p>LiteAPI không có tài khoản người dùng, đánh giá nội bộ, yêu thích hay quản trị nội dung. Mock API mô phỏng một back-end REST với endpoint, mã lỗi và phân quyền như thật, nên có thể nối back-end thật sau này mà không sửa giao diện.</p></details>
+  <details><summary>Đặt phòng có mất tiền không?</summary><p>Không. Môi trường sandbox của LiteAPI giả lập toàn bộ đơn đặt phòng, không phát sinh thanh toán.</p></details>
+  <details><summary>Vì sao cần bước giữ giá (prebook)?</summary><p>Giá phòng thay đổi liên tục. Bước giữ giá xác nhận giá cuối cùng và chính sách huỷ trước khi đặt; nếu khác lúc tìm kiếm, người dùng được báo trước. Đây là luồng chuẩn của các hệ thống đặt phòng.</p></details>
+  <details><summary>RTK Query khác gì createAsyncThunk?</summary><p>RTK Query tự sinh hook gọi API, tự cache và tự gọi lại khi dữ liệu liên quan thay đổi. Với giới hạn 5 request/giây của sandbox, cache giúp giảm đáng kể số lần gọi.</p></details>
+  <details><summary>Vì sao dùng Zod?</summary><p>Luật validation khai báo một lần, sinh kiểu TypeScript cho form và dùng chung giữa nhiều form (email, số điện thoại, họ tên).</p></details>
+  <details><summary>Mật khẩu trong Mock API có an toàn không?</summary><p>Mật khẩu được băm SHA-256 trước khi lưu, không bao giờ lưu dạng chữ thường. Nhưng dữ liệu nằm trên trình duyệt nên đây chỉ là mô phỏng quy trình xác thực; sản phẩm thật cần back-end với bcrypt/argon2 và cookie httpOnly.</p></details>
+  <details><summary>Nếu LiteAPI lỗi trong buổi báo cáo?</summary><p>Phần dùng Mock API (tài khoản, yêu thích, đánh giá, quản trị) vẫn chạy. Phần khách sạn hiện thông báo lỗi kèm nút thử lại. Video demo quay trước là phương án dự phòng.</p></details>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <p>Vivu Stay · Báo cáo phân tích &amp; thiết kế · Dự án cuối khoá Front-end, Cybersoft Bootcamp 96 · Bản thiết kế trước khi triển khai, cập nhật 23/12/2026.</p>
+</div></footer>
+
+<script>
+{
+  const btn = document.getElementById('copyTree');
+  const msg = document.getElementById('copyMsg');
+  btn.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(document.getElementById('tree').textContent);
+      msg.textContent = 'Đã sao chép cấu trúc thư mục.';
+    } catch {
+      msg.textContent = 'Trình duyệt chặn sao chép, hãy bôi đen và sao chép thủ công.';
+    }
+  });
+}
+</script>
+</body>
+</html>

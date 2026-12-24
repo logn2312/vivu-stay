@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tổng quan UI/UX Vivu Stay</title>
+<meta name="claude:search" content="Trang tổng quan UI/UX của website đặt phòng khách sạn Vivu Stay, đi kèm báo cáo phân tích thiết kế. Trình bày nguyên tắc trải nghiệm, hành trình đặt phòng, bảng màu xanh nhạt, kiểu chữ, các thành phần giao diện mẫu, bộ sưu tập wireframe trên desktop, iPad và iPhone, responsive, trạng thái giao diện và độ tương phản WCAG. Giống một tài liệu design system hoặc style guide.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&family=Be+Vietnam+Pro:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--sea:light-dark(#bfe3ee,#163845);--land:light-dark(#fbfbf2,#0d1c24);--panel:light-dark(#ffffff,#132a34);
+--ink:light-dark(#13242e,#e6f0f3);--mute:light-dark(#4a5d68,#a3b7c0);--line:light-dark(#dcdfd2,#28434f);
+--brown:light-dark(#a8551b,#e39d63);--mag:light-dark(#d6127e,#ff62ad);--ok:light-dark(#1e7a4f,#5fd39a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--land);color:var(--ink);font:16px/1.6 Overpass,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+h1,h2,h3{line-height:1.08;margin:0 0 .5em;font-weight:800}
+h1{font-size:clamp(34px,5vw,52px)}
+h2{font-size:clamp(28px,3.6vw,40px);max-width:24ch}
+h3{font-size:20px}
+p{max-width:70ch;margin:0 0 1em}
+.lead{font-size:18px;color:var(--mute)}
+.small{font-size:14px;color:var(--mute)}
+a{color:var(--mag)}
+.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere;font-size:.92em}
+.sea{background:var(--sea)}
+.alt{background:var(--panel);border-block:1px solid var(--line)}
+
+nav.links{position:sticky;top:0;z-index:5;background:var(--ink);color:var(--land)}
+nav.links .row{display:flex;gap:4px;white-space:nowrap;max-width:1240px;margin-inline:auto;padding:0 max(5vw,16px)}
+nav.links a{color:inherit;text-decoration:none;padding:12px 10px;font-size:14px;font-weight:600;border-bottom:3px solid transparent}
+nav.links a:hover,nav.links a:focus-visible{border-bottom-color:var(--mag);outline:none}
+nav.links a.back{color:var(--sea)}
+
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);min-height:72vh}
+.legend{padding:clamp(28px,4vw,56px) max(5vw,16px);display:flex;flex-direction:column;justify-content:center;gap:12px}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:6px}
+.figs div{border-left:3px solid var(--brown);padding-left:10px}
+.figs b{display:block;font-size:30px;line-height:1;font-weight:800}
+.figs span{font-size:13px;color:var(--mute)}
+.shot{background:var(--sea);position:relative;overflow:hidden;padding:clamp(24px,4vw,48px) clamp(16px,3vw,40px) 0}
+.shot .d{display:block;width:100%;border-radius:12px 12px 0 0;border:1px solid var(--line);box-shadow:0 18px 40px rgb(0 0 0 / .18);aspect-ratio:1440/900;object-fit:cover;object-position:top;background:#E8F0F9}
+.shot .m{position:absolute;right:clamp(12px,3vw,40px);bottom:-40px;width:clamp(110px,24%,190px);aspect-ratio:390/760;object-fit:cover;object-position:top;border-radius:22px;border:6px solid #1C1C1E;box-shadow:0 18px 40px rgb(0 0 0 / .3);background:#E8F0F9}
+
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px}
+.card h3{margin:0 0 6px}
+.card p{margin:0;font-size:15px}
+.card .k{font-size:13px;color:var(--mute);margin-top:10px;display:block}
+
+.steps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin:14px 0 8px}
+.steps div{padding:14px 12px 12px;border-top:4px solid var(--brown);font-size:14px}
+.steps div.hl{border-top-color:var(--mag)}
+.steps b{display:block;font-size:16px;margin-bottom:4px}
+.steps small{display:block;color:var(--mute);margin-top:6px;font-size:13px}
+
+/* Mẫu giao diện theo token của ứng dụng: cố định màu sáng như sản phẩm */
+.app{font-family:"Be Vietnam Pro",Inter,Arial,sans-serif;background:#E8F0F9;color:#1C1C1E;border-radius:16px;padding:clamp(16px,3vw,28px);color-scheme:light}
+.app h3{font-size:16px;margin:0 0 10px;color:#1C1C1E}
+.app .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:22px}
+.app .sf{background:#fff;border:1px solid #DDE3EA;border-radius:16px;padding:16px}
+.pill{font:600 15px "Be Vietnam Pro",Inter,sans-serif;min-height:44px;padding:0 20px;border-radius:99px;border:1.5px solid #1C1C1E;background:#1C1C1E;color:#fff;cursor:pointer}
+.pill.ac{background:#4A78AD;border-color:#4A78AD}
+.pill.ol{background:#fff;color:#1C1C1E}
+.pill.dg{background:#fff;color:#B83232;border-color:#B83232}
+.pill:focus-visible{outline:3px solid #3A6496;outline-offset:2px}
+.chip{font-size:14px;font-weight:600;padding:7px 14px;border-radius:99px;background:#fff;border:1px solid #DDE3EA}
+.chip.on{background:#1C1C1E;color:#fff;border-color:#1C1C1E}
+.score{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600}
+.score b{background:#4A78AD;color:#fff;border-radius:10px;padding:6px 9px;font-size:15px}
+.tg{font-size:13px;font-weight:600;padding:4px 10px;border-radius:99px}
+.tg.a{background:#DCE8F5;color:#3A6496}.tg.s{background:#E3F3EA;color:#187549}.tg.d{background:#FBE9E9;color:#B83232}
+.fld{display:grid;gap:6px;font-size:14px;font-weight:600;width:min(100%,280px)}
+.fld input{font:400 16px "Be Vietnam Pro",Inter,sans-serif;min-height:46px;padding:0 14px;border-radius:12px;border:1.5px solid #DDE3EA;background:#fff;color:#1C1C1E}
+.fld input:focus-visible{outline:3px solid #3A6496;outline-offset:1px}
+.fld.err input{border-color:#B83232}
+.fld small{font-weight:400;font-size:13px;color:#5F6B7A}.fld.err small{color:#B83232}
+.price{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.price strong{font-size:22px;font-weight:800;display:block}
+.price span{font-size:13px;color:#5F6B7A}
+.type p{margin:0 0 6px;max-width:none;line-height:1.25}
+.type span{font-family:Overpass,system-ui,sans-serif;font-size:12px;color:#5F6B7A;margin-left:8px;font-weight:400}
+
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(124px,1fr));gap:10px}
+.sw div{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel)}
+.sw i{display:block;height:54px}
+.sw p{margin:0;padding:8px 10px;font-size:13px}
+.sw b{display:block;font-size:14px}
+
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 14px}
+.chips button,.gnav button,.lb button{font:inherit;font-size:14px;font-weight:600;min-height:44px;padding:0 16px;border-radius:99px;border:2px solid var(--ink);background:var(--panel);color:var(--ink);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--land)}
+button:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
+.gal{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px}
+.gal figure{flex:none;scroll-snap-align:start;margin:0}
+.gal button.t{display:block;padding:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#E8F0F9;cursor:zoom-in;height:340px}
+.gal img{display:block;height:100%;width:100%;object-fit:cover;object-position:top}
+.gal .desktop button.t{width:min(76vw,480px)}
+.gal .ipad button.t{width:min(50vw,250px)}
+.gal .iphone button.t{width:min(42vw,170px)}
+.gal figcaption{font-size:14px;margin-top:8px;max-width:30ch}
+.gal figcaption span{display:block;font-size:12px;color:var(--mute)}
+.gnav{display:flex;gap:8px;justify-content:flex-end}
+
+.dev{display:grid;gap:14px}
+.dev>div{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr);gap:14px;align-items:start}
+.dev .w{height:16px;background:var(--sea);border:1.5px solid var(--ink);border-radius:3px;margin-top:5px}
+.dev p{margin:4px 0 0;font-size:14px;color:var(--mute)}
+
+.cr{display:grid;gap:8px}
+.cr div{display:grid;grid-template-columns:3.2em minmax(0,13em) minmax(0,1fr) 3.4em;gap:12px;align-items:center;font-size:14px}
+.cr i{font:700 17px "Be Vietnam Pro",sans-serif;font-style:normal;text-align:center;border-radius:8px;padding:6px 0;border:1px solid var(--line)}
+.cr .t{position:relative;height:16px;background:var(--panel);border:1px solid var(--line);border-radius:3px}
+.cr .t s{position:absolute;inset:0 auto 0 0;background:var(--ok);border-radius:2px}
+.cr .t::after{content:"";position:absolute;left:25%;top:-5px;bottom:-5px;border-left:2px dashed var(--ink)}
+.cr b{text-align:right;font-variant-numeric:tabular-nums}
+
+.states{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.states .card{display:flex;flex-direction:column;gap:10px}
+.sk{height:12px;border-radius:6px;background:linear-gradient(90deg,#E4EAF1 25%,#F3F6FA 50%,#E4EAF1 75%);background-size:200% 100%;animation:sh 1.4s infinite linear}
+@keyframes sh{to{background-position:-200% 0}}
+.anim{list-style:none;padding:0;margin:0;columns:2 280px;column-gap:28px}
+.anim li{break-inside:avoid;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.anim b{display:block}
+
+.lb{border:0;padding:0;background:var(--panel);color:var(--ink);width:min(96vw,1100px);max-height:92vh;border-radius:14px}
+.lb::backdrop{background:rgb(10 20 26 / .7)}
+.lb header{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:10px 12px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--panel)}
+.lb header b{font-size:15px}
+.lb .body{overflow:auto;max-height:calc(92vh - 66px);background:#E8F0F9;text-align:center}
+.lb .body img{max-width:100%;height:auto;display:inline-block;vertical-align:top}
+
+footer{background:var(--ink);color:var(--land);font-size:14px}
+footer p{margin:0}footer a{color:var(--sea)}
+
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}.shot{min-height:340px}.grid3{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(3,minmax(0,1fr))}.states{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.grid2{grid-template-columns:minmax(0,1fr)}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.dev>div{grid-template-columns:minmax(0,1fr)}.cr div{grid-template-columns:3em minmax(0,1fr) 3em}.cr .t{grid-column:2/4;grid-row:2}.cr b{grid-column:3;grid-row:1}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.states{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="hero" id="tong-quan">
+  <div class="legend">
+    <p class="small">Vivu Stay · Phụ lục của báo cáo phân tích &amp; thiết kế · 23/12/2026</p>
+    <h1>Giao diện sáng, thoáng, và giá luôn rõ trước khi bấm đặt</h1>
+    <p class="lead">Người dùng đặt phòng cần ba điều: biết chính xác phải trả bao nhiêu, biết huỷ có mất tiền không, và đi hết luồng đặt mà không bị lạc. Mọi lựa chọn giao diện dưới đây phục vụ ba điều đó, trên cả desktop, iPad và iPhone.</p>
+    <div class="figs">
+      <div><b>18</b><span>màn hình</span></div>
+      <div><b>33</b><span>khung wireframe SVG</span></div>
+      <div><b>3</b><span>khung: 1440, 820, 390px</span></div>
+      <div><b>12/12</b><span>cặp màu chữ đạt WCAG AA</span></div>
+    </div>
+  </div>
+  <div class="shot" aria-label="Wireframe trang chủ Vivu Stay trên desktop và iPhone">
+    <img class="d" src="wireframes/01-trang-chu-desktop.svg" alt="Wireframe trang chủ trên desktop: header, tiêu đề lớn, thanh tìm kiếm và điểm đến nổi bật">
+    <img class="m" src="wireframes/01-trang-chu-iphone.svg" alt="Wireframe trang chủ trên iPhone">
+  </div>
+</header>
+
+<nav class="links" aria-label="Mục lục"><div class="row scroll">
+  <a class="back" href="index.html">← Báo cáo chính</a><a href="#nguyen-tac">Nguyên tắc</a><a href="#hanh-trinh">Hành trình</a><a href="#he-thong">Hệ thống thiết kế</a><a href="#wireframe">Wireframe</a><a href="#responsive">Responsive</a><a href="#trang-thai">Trạng thái</a><a href="#tro-nang">Trợ năng</a>
+</div></nav>
+
+<section class="band" id="nguyen-tac"><div class="wrap">
+  <h2>Sáu nguyên tắc, mỗi nguyên tắc gỡ một nỗi lo khi đặt phòng</h2>
+  <div class="grid3" id="principles"></div>
+</div></section>
+
+<section class="band alt" id="hanh-trinh"><div class="wrap">
+  <h2>Hành trình sáu bước, chỗ dễ mất tiền được làm kỹ nhất</h2>
+  <p>Hai bước tô hồng là nơi người dùng trả tiền và có thể gặp bất ngờ về giá, nên có thêm lớp bảo vệ.</p>
+  <div class="steps" id="journey"></div>
+</div></section>
+
+<section class="band" id="he-thong"><div class="wrap">
+  <h2>Hệ thống thiết kế: nền xanh nhạt, thẻ trắng, nút đen dạng viên thuốc</h2>
+  <p>Mọi màu là biến SASS ghi đè Bootstrap và cũng là biến "Màu Vivu Stay" trên Figma, nên đổi tone chỉ cần sửa một chỗ. Khối bên dưới dựng bằng đúng các giá trị đó, bấm hoặc dùng phím Tab để thử.</p>
+  <div class="sw" id="swatches" style="margin:18px 0 24px"></div>
+  <div class="grid2">
+    <div class="app">
+      <h3>Nút và nhãn</h3>
+      <div class="row">
+        <button class="pill" type="button">Đặt ngay</button>
+        <button class="pill ac" type="button">Tìm</button>
+        <button class="pill ol" type="button">Xem chỗ trống</button>
+        <button class="pill dg" type="button">Huỷ đơn</button>
+      </div>
+      <div class="row">
+        <span class="chip on">Giá thấp nhất</span><span class="chip">Điểm cao nhất</span><span class="chip">4 sao</span>
+      </div>
+      <div class="row">
+        <span class="score"><b>8.6</b>Tuyệt vời · 1.204 đánh giá</span>
+      </div>
+      <div class="row">
+        <span class="tg a">Huỷ miễn phí</span><span class="tg s">Đã xác nhận</span><span class="tg d">Không hoàn tiền</span>
+      </div>
+      <h3>Ô nhập</h3>
+      <div class="row" style="margin-bottom:0;align-items:flex-start">
+        <label class="fld">Họ và tên<input id="f-name" value="Nguyễn Minh Anh" autocomplete="off"><small>Như trên giấy tờ tuỳ thân</small></label>
+        <label class="fld err">Email<input id="f-mail" value="minhanh@" autocomplete="off" aria-describedby="f-mail-e" aria-invalid="true"><small id="f-mail-e">Email chưa đúng định dạng</small></label>
+      </div>
+    </div>
+    <div class="app">
+      <h3>Giá luôn ở góc phải thẻ, ghi rõ cho mấy đêm</h3>
+      <div class="sf" style="margin-bottom:22px">
+        <div class="price">
+          <div><div style="font-weight:700">Deluxe Double, hướng biển</div><span>2 khách · Bao gồm bữa sáng</span><div style="margin-top:8px"><span class="tg a">Huỷ miễn phí trước 18:00 ngày 20/01/2027</span></div></div>
+          <div style="text-align:right"><span>3 đêm, 2 khách</span><strong>4.200.000 ₫</strong><span>Đã gồm thuế và phí</span></div>
+        </div>
+      </div>
+      <h3>Kiểu chữ Be Vietnam Pro</h3>
+      <div class="type">
+        <p style="font-size:32px;font-weight:800">Tiêu đề trang<span>32px · 800</span></p>
+        <p style="font-size:22px;font-weight:700">Tiêu đề mục<span>20–24px · 700</span></p>
+        <p style="font-size:16px">Nội dung, mô tả phòng, chính sách<span>16px · 400</span></p>
+        <p style="font-size:14px;color:#5F6B7A">Chú thích, ngày, số đánh giá<span>14px · 400</span></p>
+      </div>
+      <h3 style="margin-top:18px">Bo góc</h3>
+      <div class="row" style="margin-bottom:0;font-size:13px;color:#4B5563">
+        <span class="sf" style="padding:14px 18px">Thẻ 16px</span>
+        <span style="border:1.5px solid #DDE3EA;background:#fff;border-radius:12px;padding:12px 16px">Ô nhập 12px</span>
+        <span class="chip">Nút, chip: tròn hẳn</span>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band sea" id="wireframe"><div class="wrap">
+  <h2>33 khung wireframe cho 18 màn hình, theo đúng tone màu</h2>
+  <p>Chọn nhóm để lọc, bấm một khung để xem cả trang. Màn hình Kết quả tìm kiếm nằm trong file Figma cùng bộ biến màu, nên không có trong bộ SVG này.</p>
+  <div class="chips" id="groups" role="group" aria-label="Lọc theo nhóm"></div>
+  <div class="gal" id="gal" tabindex="0" aria-label="Bộ sưu tập wireframe, dùng phím mũi tên để cuộn"></div>
+  <div class="gnav"><button type="button" id="prev" aria-label="Khung trước">‹ Trước</button><button type="button" id="next" aria-label="Khung sau">Sau ›</button></div>
+</div></section>
+
+<section class="band" id="responsive"><div class="wrap">
+  <h2>Bố cục đổi theo bốn mốc màn hình, không chỉ co lại</h2>
+  <div class="dev" id="devices" style="margin-top:14px"></div>
+  <p class="small" style="margin-top:16px">Thanh xanh là độ rộng màn hình so với desktop 1440px. Kiểm thử bằng Chrome DevTools (iPhone SE, iPhone 14 Pro Max, iPad Mini, iPad Air, iPad Pro) và thiết bị thật nếu có.</p>
+</div></section>
+
+<section class="band alt" id="trang-thai"><div class="wrap">
+  <h2>Không màn hình nào trống trơn: luôn có bốn trạng thái</h2>
+  <div class="states">
+    <div class="card"><h3>Đang tải</h3><div class="sk" style="width:90%"></div><div class="sk" style="width:70%"></div><div class="sk" style="width:80%"></div><p class="small">Skeleton đúng hình thẻ thật, không dùng vòng quay che cả trang.</p></div>
+    <div class="card"><h3>Có dữ liệu</h3><p>Danh sách, chi tiết, bảng như thiết kế. Bộ lọc và sắp xếp lưu trên URL nên tải lại không mất.</p></div>
+    <div class="card"><h3>Trống</h3><p>Nói vì sao trống và việc nên làm tiếp: "Chưa có chuyến đi nào. Tìm khách sạn".</p></div>
+    <div class="card"><h3>Lỗi</h3><p>Câu dễ hiểu kèm nút Thử lại; lỗi nhập liệu hiện ngay dưới ô, trước khi gửi.</p></div>
+  </div>
+  <h3 style="margin-top:32px">Chuyển động có mục đích</h3>
+  <ul class="anim" id="anims"></ul>
+</div></section>
+
+<section class="band" id="tro-nang"><div class="wrap">
+  <h2>Mọi cặp chữ trên nền đều qua mốc 4.5:1 của WCAG AA</h2>
+  <p>Đã tính từng cặp theo công thức độ tương phản của WCAG. Vạch đứt là mốc 4.5:1; thanh dài hơn là đạt. Vì nút nhấn <code>#4A78AD</code> chỉ vừa qua mốc, chữ màu nhấn trên nền sáng dùng tông đậm hơn <code>#3A6496</code>.</p>
+  <div class="cr" id="contrast" style="margin:18px 0 28px"></div>
+  <div class="grid3">
+    <div class="card"><h3>Bàn phím</h3><p>Tab đi qua mọi ô và nút, Enter để chọn, Esc đóng hộp thoại và Offcanvas; viền focus luôn nhìn thấy.</p></div>
+    <div class="card"><h3>Trình đọc màn hình</h3><p>Ảnh có <code>alt</code>, nút chỉ có icon có <code>aria-label</code>, lỗi gắn với ô bằng <code>aria-describedby</code>.</p></div>
+    <div class="card"><h3>Chạm và chuyển động</h3><p>Vùng bấm tối thiểu 44px; tắt animation khi người dùng bật giảm chuyển động.</p></div>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <p>Vivu Stay · Tổng quan UI/UX, đi kèm <a href="index.html">báo cáo phân tích &amp; thiết kế</a>. Wireframe tạo bằng <code>docs/wireframes/tao-wireframe.mjs</code>.</p>
+</div></footer>
+
+<dialog class="lb" id="lb" aria-labelledby="lb-t">
+  <header><b id="lb-t"></b><span style="display:flex;gap:8px"><button type="button" id="lb-p" aria-label="Khung trước">‹</button><button type="button" id="lb-n" aria-label="Khung sau">›</button><button type="button" id="lb-x">Đóng</button></span></header>
+  <div class="body"><img id="lb-i" alt=""></div>
+</dialog>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+
+const P = [
+  ['Giá không bất ngờ', 'Giá hiển thị là tổng cho N đêm, M khách, đã gồm thuế phí, luôn ở góc phải thẻ. Trước khi trả tiền, hệ thống giữ giá và báo nếu giá đổi.', 'Thẻ khách sạn, hộp thoại giá thay đổi'],
+  ['Chính sách huỷ nói bằng câu', 'Dữ liệu chính sách được đổi thành câu như "Huỷ miễn phí trước 18:00 ngày 20/01/2027", và hiện phí huỷ dự kiến trước khi huỷ.', 'Bảng phòng trống, chi tiết đơn'],
+  ['Luôn biết mình ở bước nào', 'Đặt phòng chỉ hai bước có thanh tiến trình; tóm tắt đơn luôn nằm cạnh form, trên iPhone thu gọn ở đầu trang.', 'Checkout'],
+  ['Hành động chính trong tầm ngón cái', 'Trên iPhone, giá và nút "Đặt" cố định ở đáy trang khách sạn; menu và bộ lọc mở bằng Offcanvas.', 'Chi tiết khách sạn, Kết quả tìm kiếm'],
+  ['Một hành động chính mỗi màn', 'Nút đen dạng viên thuốc chỉ dành cho việc quan trọng nhất; việc phụ dạng viền; việc nguy hiểm màu đỏ và luôn hỏi lại.', 'Toàn bộ ứng dụng'],
+  ['Không ai bị bỏ lại', 'Đạt WCAG AA, dùng được bằng bàn phím, vùng bấm 44px, tắt chuyển động khi được yêu cầu.', 'Toàn bộ ứng dụng']
+];
+$('principles').innerHTML = P.map(([h, p, k]) => `<div class="card"><h3>${h}</h3><p>${p}</p><span class="k">Áp dụng: ${k}</span></div>`).join('');
+
+const J = [
+  ['Tìm', 'Một thanh tìm kiếm: điểm đến (gõ không dấu vẫn ra), ngày, số khách.', 'Trang chủ', 0],
+  ['So sánh', 'Thẻ có điểm, hạng sao, huỷ miễn phí và tổng giá cùng một chỗ; lọc và sắp xếp lưu trên URL.', 'Kết quả tìm kiếm', 0],
+  ['Chọn phòng', 'Bảng phòng trống ghi rõ bữa ăn, số khách, chính sách huỷ thành câu.', 'Chi tiết khách sạn', 0],
+  ['Nhập thông tin', 'Lỗi hiện ngay dưới ô khi rời ô; tóm tắt đơn dính bên cạnh.', 'Đặt phòng, bước 1', 1],
+  ['Xác nhận', 'Giữ giá trước; giá đổi thì hộp thoại báo trước khi trả. Nút khoá khi đang gửi để không đặt trùng.', 'Đặt phòng, bước 2', 1],
+  ['Quản lý', 'Xem đơn, huỷ có hiện phí dự kiến, đánh giá sau khi ở.', 'Chuyến đi của tôi', 0]
+];
+$('journey').innerHTML = J.map(([b, t, s, h], i) => `<div class="${h ? 'hl' : ''}"><b>${i + 1}. ${b}</b>${t}<small>${s}</small></div>`).join('');
+
+const S = [
+  ['#E8F0F9', 'Nền trang', '#E8F0F9 · thẻ trắng đặt trên'],
+  ['#1C1C1E', 'Chính', '#1C1C1E · nút chính, footer'],
+  ['#4A78AD', 'Nhấn', '#4A78AD · nút Tìm, ô điểm'],
+  ['#3A6496', 'Chữ nhấn', '#3A6496 · liên kết, nhãn'],
+  ['#DCE8F5', 'Nhấn nhạt', '#DCE8F5 · nền nhãn'],
+  ['#187549', 'Success', '#187549 · đã xác nhận'],
+  ['#B83232', 'Danger', '#B83232 · lỗi, huỷ'],
+  ['#4B5563', 'Chữ thân', '#4B5563 · phụ #5F6B7A'],
+  ['#DDE3EA', 'Viền', '#DDE3EA · thẻ, ô nhập, bảng']
+];
+$('swatches').innerHTML = S.map(([c, n, d]) => `<div><i style="background:${c}"></i><p><b>${n}</b>${d}</p></div>`).join('');
+
+const G = { k: 'Khách', d: 'Đặt phòng', t: 'Tài khoản', a: 'Admin' };
+const W = [
+  ['01-trang-chu-desktop', 'Trang chủ', 'k'], ['01-trang-chu-ipad', 'Trang chủ', 'k'], ['01-trang-chu-iphone', 'Trang chủ', 'k'],
+  ['03-chi-tiet-khach-san-desktop', 'Chi tiết khách sạn', 'k'], ['03-chi-tiet-khach-san-ipad', 'Chi tiết khách sạn', 'k'], ['03-chi-tiet-khach-san-iphone', 'Chi tiết khách sạn', 'k'],
+  ['14-loi-404-desktop', 'Trang 404', 'k'], ['14-loi-404-iphone', 'Trang 404', 'k'], ['14-loi-chung-desktop', 'Lỗi kết nối', 'k'],
+  ['04-dat-phong-nhap-thong-tin-desktop', 'Nhập thông tin khách', 'd'], ['04-dat-phong-nhap-thong-tin-ipad', 'Nhập thông tin khách', 'd'], ['04-dat-phong-nhap-thong-tin-iphone', 'Nhập thông tin khách', 'd'],
+  ['05-dat-phong-xac-nhan-desktop', 'Xác nhận và thanh toán', 'd'], ['05-dat-phong-xac-nhan-iphone', 'Xác nhận và thanh toán', 'd'], ['05-dat-phong-hop-thoai-doi-gia-desktop', 'Hộp thoại giá thay đổi', 'd'],
+  ['06-dat-phong-thanh-cong-desktop', 'Đặt thành công, chi tiết đơn', 'd'], ['06-dat-phong-thanh-cong-iphone', 'Đặt thành công, chi tiết đơn', 'd'], ['06-dat-phong-hop-thoai-huy-desktop', 'Hộp thoại huỷ đơn', 'd'],
+  ['07-chuyen-di-desktop', 'Chuyến đi của tôi', 't'], ['07-chuyen-di-iphone', 'Chuyến đi của tôi', 't'], ['08-yeu-thich-desktop', 'Yêu thích', 't'], ['08-yeu-thich-iphone', 'Yêu thích', 't'],
+  ['09-tai-khoan-desktop', 'Tài khoản', 't'], ['09-tai-khoan-iphone', 'Tài khoản', 't'], ['10-dang-nhap-desktop', 'Đăng nhập', 't'], ['10-dang-nhap-iphone', 'Đăng nhập', 't'],
+  ['11-dang-ky-desktop', 'Đăng ký', 't'], ['11-dang-ky-loi-validation-iphone', 'Đăng ký, lỗi validation', 't'],
+  ['12-admin-dashboard-desktop', 'Dashboard', 'a'], ['12-admin-dashboard-iphone', 'Dashboard', 'a'], ['13-admin-bang-quan-ly-desktop', 'Bảng quản lý người dùng', 'a'],
+  ['13-admin-bang-quan-ly-iphone', 'Bảng quản lý người dùng', 'a'], ['13-admin-hop-thoai-them-sua-desktop', 'Hộp thoại thêm, sửa', 'a']
+].map(([f, n, g]) => ({ f, n, g, dev: f.endsWith('ipad') ? 'ipad' : f.endsWith('iphone') ? 'iphone' : 'desktop' }));
+const DEV = { desktop: 'Desktop 1440', ipad: 'iPad 820', iphone: 'iPhone 390' };
+
+// Trên artifact ảnh nằm ở wireframes/; khi mở file trong máy thì lấy ở ../wireframes/
+const retry = img => { if (!img.dataset.r && img.getAttribute('src')) { img.dataset.r = 1; img.src = '../wireframes/' + img.src.split('/').pop(); } };
+const fix = img => { img.addEventListener('error', () => retry(img)); if (img.complete && !img.naturalWidth) retry(img); };
+document.querySelectorAll('.shot img').forEach(fix);
+
+let group = '', shown = [], cur = 0;
+const gal = $('gal');
+function render() {
+  shown = W.filter(w => !group || w.g === group);
+  gal.innerHTML = shown.map((w, i) => `<figure class="${w.dev}"><button class="t" type="button" data-i="${i}" aria-label="Xem ${w.n}, ${DEV[w.dev]}"><img loading="lazy" src="wireframes/${w.f}.svg" alt="Wireframe ${w.n} trên ${DEV[w.dev]}"></button><figcaption>${w.n}<span>${G[w.g]} · ${DEV[w.dev]}</span></figcaption></figure>`).join('');
+  gal.querySelectorAll('img').forEach(fix);
+  gal.scrollTo({ left: 0 });
+}
+$('groups').innerHTML = [['', 'Tất cả'], ...Object.entries(G)].map(([k, n]) => `<button type="button" data-g="${k}" aria-pressed="${k === ''}">${n}</button>`).join('');
+$('groups').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  group = b.dataset.g;
+  $('groups').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  render();
+});
+const step = d => {
+  const L = gal.getBoundingClientRect().left, figs = [...gal.children];
+  const f = d > 0 ? figs.find(x => x.getBoundingClientRect().left > L + 4) : figs.filter(x => x.getBoundingClientRect().left < L - 4).pop();
+  f?.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'start' });
+};
+$('prev').addEventListener('click', () => step(-1));
+$('next').addEventListener('click', () => step(1));
+gal.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); step(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); } });
+
+const lb = $('lb'), lbi = $('lb-i');
+fix(lbi);
+function open(i) {
+  cur = (i + shown.length) % shown.length;
+  const w = shown[cur];
+  delete lbi.dataset.r;
+  lbi.src = 'wireframes/' + w.f + '.svg';
+  lbi.alt = 'Wireframe ' + w.n + ' trên ' + DEV[w.dev];
+  lbi.style.width = w.dev === 'desktop' ? '100%' : w.dev === 'ipad' ? 'min(100%,820px)' : 'min(100%,390px)';
+  $('lb-t').textContent = `${w.n} · ${DEV[w.dev]} (${cur + 1}/${shown.length})`;
+  lb.querySelector('.body').scrollTop = 0;
+  if (!lb.open) lb.showModal();
+}
+gal.addEventListener('click', e => { const b = e.target.closest('button.t'); if (b) open(+b.dataset.i); });
+$('lb-p').addEventListener('click', () => open(cur - 1));
+$('lb-n').addEventListener('click', () => open(cur + 1));
+$('lb-x').addEventListener('click', () => lb.close());
+lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
+lb.addEventListener('keydown', e => { if (e.key === 'ArrowRight') open(cur + 1); if (e.key === 'ArrowLeft') open(cur - 1); });
+render();
+
+const D = [
+  ['iPhone', '375–430px · dưới 576px', 30, '1 cột; menu Offcanvas; thanh tìm kiếm xếp dọc; bộ lọc mở bằng nút; giá và nút Đặt cố định ở đáy trang khách sạn; bảng admin thành thẻ.'],
+  ['iPad dọc', '768–834px · từ 768px', 58, 'Thẻ khách sạn nằm ngang; bộ lọc vẫn mở bằng nút; sidebar admin thu gọn.'],
+  ['iPad ngang, iPad Pro', '1024–1180px · từ 992px', 82, 'Bộ lọc thành cột trái; tóm tắt đặt phòng dính bên phải.'],
+  ['Desktop', 'từ 1200px', 100, 'Bố cục đầy đủ, nội dung tối đa 1200px trên lưới 12 cột.']
+];
+$('devices').innerHTML = D.map(([n, w, p, t]) => `<div><div><b>${n}</b><br><span class="small">${w}</span></div><div><span class="w" style="display:block;width:${p}%"></span><p>${t}</p></div></div>`).join('');
+
+const A = [
+  ['Thẻ khách sạn', 'Nâng nhẹ và phóng ảnh khi rê chuột'], ['Nút tim', 'Nảy khi bấm, báo đã lưu'],
+  ['Tải dữ liệu', 'Skeleton nhấp nháy'], ['Các bước đặt phòng', 'Thanh tiến trình chuyển bước'],
+  ['Modal, Offcanvas', 'Trượt vào, nền mờ dần'], ['Thông báo', 'Toast trượt vào góc dưới']
+];
+$('anims').innerHTML = A.map(([b, t]) => `<li><b>${b}</b>${t}</li>`).join('');
+
+const C = [
+  ['#FFFFFF', '#1C1C1E', 'Chữ trắng trên nút đen', 17.01],
+  ['#1C1C1E', '#E8F0F9', 'Chữ chính trên nền trang', 14.80],
+  ['#4B5563', '#E8F0F9', 'Chữ thân trên nền trang', 6.57],
+  ['#3A6496', '#FFFFFF', 'Liên kết trên thẻ trắng', 6.10],
+  ['#FFFFFF', '#B83232', 'Chữ trắng trên nút Danger', 5.93],
+  ['#5F6B7A', '#FFFFFF', 'Chữ phụ trên thẻ trắng', 5.43],
+  ['#3A6496', '#E8F0F9', 'Liên kết trên nền trang', 5.30],
+  ['#B83232', '#FBE9E9', 'Danger trên nền nhạt', 5.07],
+  ['#187549', '#E3F3EA', 'Success trên nền nhạt', 4.97],
+  ['#3A6496', '#DCE8F5', 'Nhãn nhấn trên nền nhạt', 4.91],
+  ['#5F6B7A', '#E8F0F9', 'Chữ phụ trên nền trang', 4.72],
+  ['#FFFFFF', '#4A78AD', 'Chữ trắng trên nút nhấn', 4.58]
+];
+$('contrast').innerHTML = C.map(([f, b, n, r]) => `<div><i style="color:${f};background:${b}">Aa</i><span>${n}</span><span class="t"><s style="width:${Math.min(100, r / 18 * 100).toFixed(1)}%"></s></span><b>${r.toFixed(1)}:1</b></div>`).join('');
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
