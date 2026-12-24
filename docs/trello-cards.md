@@ -1,5 +1,17 @@
 # Trello — Vivu Stay
 
+## Tiến độ (cập nhật 24/12/2026)
+
+| Thẻ | Cột | Ghi chú |
+|---|---|---|
+| Git + GitHub repo | Done | https://github.com/logn2312/vivu-stay · `main` deploy, `develop` làm việc |
+| SCSS theme + Bootstrap | Review | PR #1: https://github.com/logn2312/vivu-stay/pull/1 |
+| Root layout: font, icon, Toaster | Review | Cùng PR #1 |
+| Đưa wireframe SVG vào Figma | To do | Làm tay trong Figma, xen kẽ được |
+| Khai báo types LiteAPI & Mock API | To do | Thẻ code tiếp theo |
+
+Quy trình mỗi thẻ: tạo nhánh `feature/...` từ `develop` → code → PR vào `develop` → kéo thẻ sang Review → merge → Done.
+
 ## 1. Tạo bảng
 
 - **Tên bảng:** `Vivu Stay — Capstone`
@@ -17,7 +29,7 @@
 
 ## 2. Thẻ đã xong → dán vào cột `Done`
 
-Bấm "Add a card" ở cột Done, dán cả khối dưới đây, Trello hỏi tạo nhiều thẻ thì chọn **Create 6 cards**.
+Bấm "Add a card" ở cột Done, dán cả khối dưới đây, Trello hỏi tạo nhiều thẻ thì chọn **Create 7 cards**.
 
 ```
 Khởi tạo project Next.js + TypeScript + SASS
@@ -26,19 +38,26 @@ Báo cáo phân tích & thiết kế
 Giảng viên duyệt đề tài
 Wireframe: 33 khung SVG + Kết quả tìm kiếm trên Figma
 Trang Tổng quan UI/UX trong báo cáo
+Git + GitHub repo
 ```
 
-Thẻ `Wireframe: 33 khung SVG…` gắn nhãn `Docs`, dán link file Figma và link báo cáo vào phần mô tả thẻ.
+Thẻ `Wireframe: 33 khung SVG…` gắn nhãn `Docs`, dán link file Figma và link báo cáo vào phần mô tả thẻ. Thẻ `Git + GitHub repo` dán link repo.
+
+### Thẻ chờ duyệt → dán vào cột `Review`
+
+Chọn **Create 2 cards**, dán link PR #1 vào cả hai thẻ. Merge PR xong thì kéo sang `Done`.
+
+```
+SCSS theme + Bootstrap
+Root layout: font, icon, Toaster
+```
 
 ## 3. Thẻ cần làm → dán vào cột `Backlog`
 
-Dán cả khối, chọn **Create 29 cards**. Thứ tự từ trên xuống là thứ tự nên làm.
+Dán cả khối, chọn **Create 26 cards**. Thứ tự từ trên xuống là thứ tự nên làm.
 
 ```
-Git + GitHub repo
 Đưa wireframe SVG vào Figma
-SCSS theme + Bootstrap
-Root layout: font, Provider, Toaster
 Khai báo types LiteAPI & Mock API
 Proxy Route Handler LiteAPI
 Axios + RTK Query base
@@ -106,7 +125,7 @@ Nút dạng viên thuốc: $btn-border-radius tròn hẳn, nút chính dùng btn
 Tắt cảnh báo deprecation của Sass trong next.config.ts
 ```
 
-### Root layout: font, Provider, Toaster — `Setup`
+### Root layout: font, icon, Toaster — `Setup`
 ```
 Font Be Vietnam Pro qua next/font
 Import globals.scss, bootstrap-icons
