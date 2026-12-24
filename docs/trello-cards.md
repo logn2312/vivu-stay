@@ -110,7 +110,6 @@ Tắt cảnh báo deprecation của Sass trong next.config.ts
 ```
 Font Be Vietnam Pro qua next/font
 Import globals.scss, bootstrap-icons
-StoreProvider bọc app
 Toaster (sonner)
 Metadata chung: title template, description
 ```
@@ -138,6 +137,7 @@ Interceptor: gắn token, chuẩn hoá lỗi
 services/baseQuery.ts: axiosBaseQuery
 services/liteApi.ts, services/appApi.ts (khung)
 store/index.ts, store/hooks.ts, StoreProvider
+Bọc app trong StoreProvider ở app/layout.tsx
 ```
 
 ### Mock API core: db, adapter, router, seed — `Mock`

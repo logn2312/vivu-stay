@@ -12,7 +12,10 @@ export default function Home() {
         <h2 className="h5 fw-bold">Nút</h2>
         <div className="d-flex flex-wrap gap-2">
           <button type="button" className="btn btn-dark">Đặt ngay</button>
-          <button type="button" className="btn btn-primary">Tìm</button>
+          <button type="button" className="btn btn-primary">
+            <i className="bi bi-search me-2" aria-hidden="true" />
+            Tìm
+          </button>
           <button type="button" className="btn btn-outline-dark">Xem chỗ trống</button>
           <button type="button" className="btn btn-outline-danger">Huỷ đơn</button>
         </div>
