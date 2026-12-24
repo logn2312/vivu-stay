@@ -2,13 +2,15 @@
 
 ## Tiến độ (cập nhật 24/12/2026)
 
+Bảng Trello: https://trello.com/b/7u0u1Q1m (đang riêng tư; trước khi nộp đổi sang Public hoặc mời giảng viên)
+
 | Thẻ | Cột | Ghi chú |
 |---|---|---|
 | Git + GitHub repo | Done | https://github.com/logn2312/vivu-stay · `main` deploy, `develop` làm việc |
-| SCSS theme + Bootstrap | Review | PR #1: https://github.com/logn2312/vivu-stay/pull/1 |
-| Root layout: font, icon, Toaster | Review | Cùng PR #1 |
+| SCSS theme + Bootstrap | Done | PR #1: https://github.com/logn2312/vivu-stay/pull/1 |
+| Root layout: font, icon, Toaster | Done | Cùng PR #1 |
 | Đưa wireframe SVG vào Figma | To do | Làm tay trong Figma, xen kẽ được |
-| Khai báo types LiteAPI & Mock API | To do | Thẻ code tiếp theo |
+| Khai báo types LiteAPI & Mock API | In progress | Nhánh `feature/types`, dữ liệu mẫu ở `docs/api-mau/` |
 
 Quy trình mỗi thẻ: tạo nhánh `feature/...` từ `develop` → code → PR vào `develop` → kéo thẻ sang Review → merge → Done.
 

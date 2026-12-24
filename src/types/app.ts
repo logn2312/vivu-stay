@@ -1,0 +1,75 @@
+// Type cho Mock API, theo mục 8.3 báo cáo
+
+export type Role = "USER" | "ADMIN";
+export type UserStatus = "ACTIVE" | "LOCKED";
+
+// Không có passwordHash: mật khẩu không bao giờ được gửi ra giao diện
+export interface User {
+  id: string;
+  fullName: string;
+  email: string;
+  phone: string;
+  nationality: string;
+  avatar: string;
+  role: Role;
+  status: UserStatus;
+  createdAt: string;
+}
+
+// ===== Khung phản hồi =====
+export interface ApiResponse<T> {
+  statusCode: number;
+  message: string;
+  content: T; // lỗi thì content là null
+}
+
+export interface Paginated<T> {
+  items: T[];
+  page: number;
+  pageSize: number;
+  total: number;
+}
+
+export interface LoginResponse {
+  accessToken: string;
+  user: User;
+}
+
+// ===== Các bảng =====
+export interface Review {
+  id: string;
+  userId: string;
+  hotelId: string; // mã LiteAPI
+  bookingId: string; // mã LiteAPI
+  score: number;
+  headline: string;
+  pros: string;
+  cons: string;
+  hidden: boolean;
+  createdAt: string;
+}
+
+export interface BookingLink {
+  bookingId: string;
+  userId: string;
+  hotelId: string;
+  hotelName: string;
+  checkin: string;
+  checkout: string;
+  createdAt: string;
+}
+
+export interface Destination {
+  id: string;
+  cityName: string;
+  countryCode: string;
+  image: string;
+  description: string;
+  order: number;
+}
+
+export interface WishlistItem {
+  userId: string;
+  hotelId: string;
+  createdAt: string;
+}

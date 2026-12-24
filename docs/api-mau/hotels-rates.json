@@ -1,0 +1,110 @@
+{
+  "data": [
+    {
+      "hotelId": "lp72b66",
+      "roomTypes": [
+        {
+          "roomTypeId": "GE2DGMBNGQ3DSOBWGJ6FERSOPQZDAMRXGAYTCNJR…",
+          "offerId": "AwJ2MQAAAABrLell4HX_pKxFKc-mSN3eNMtaKOlr…",
+          "supplier": "nuitee",
+          "supplierId": 2,
+          "rates": [
+            {
+              "rateId": "I5MTERCNJZFFOTKNGNKEWTS2LFDVSMSUIVGUEWCH…",
+              "occupancyNumber": 1,
+              "name": "DELUXE ROOM",
+              "maxOccupancy": 2,
+              "adultCount": 2,
+              "childCount": 0,
+              "childrenAges": [],
+              "boardType": "BI",
+              "boardName": "Breakfast Included",
+              "remarks": "",
+              "priceType": "commission",
+              "commission": [
+                {
+                  "amount": 0,
+                  "currency": "VND"
+                }
+              ],
+              "retailRate": {
+                "total": [
+                  {
+                    "amount": 7348998,
+                    "currency": "VND"
+                  }
+                ],
+                "suggestedSellingPrice": [
+                  {
+                    "amount": 7363696,
+                    "currency": "VND",
+                    "source": "providerDirect"
+                  }
+                ],
+                "initialPrice": [
+                  {
+                    "amount": 7348998,
+                    "currency": "VND"
+                  }
+                ],
+                "taxesAndFees": [
+                  {
+                    "included": true,
+                    "description": "Value Added Tax",
+                    "amount": 1972458,
+                    "currency": "VND"
+                  }
+                ]
+              },
+              "cancellationPolicies": {
+                "cancelPolicyInfos": [
+                  {
+                    "cancelTime": "2027-01-15 10:00:00",
+                    "amount": 7348998,
+                    "currency": "VND",
+                    "type": "amount",
+                    "timezone": "GMT"
+                  }
+                ],
+                "hotelRemarks": [],
+                "refundableTag": "RFN"
+              },
+              "paymentTypes": [
+                "NUITEE_PAY"
+              ],
+              "providerCommission": {
+                "amount": 0,
+                "currency": ""
+              },
+              "perks": [],
+              "promotions": null,
+              "rateCode": "BF2"
+            }
+          ],
+          "offerRetailRate": {
+            "amount": 7348998,
+            "currency": "VND"
+          },
+          "suggestedSellingPrice": {
+            "amount": 7363696,
+            "currency": "VND",
+            "source": "providerDirect"
+          },
+          "offerInitialPrice": {
+            "amount": 7348998,
+            "currency": "VND"
+          },
+          "priceType": "commission",
+          "rateType": "package",
+          "paymentTypes": [
+            "NUITEE_PAY"
+          ],
+          "paymentSchedule": "now"
+        }
+      ],
+      "et": 10800
+    }
+  ],
+  "guestLevel": 0,
+  "sandbox": true
+}
