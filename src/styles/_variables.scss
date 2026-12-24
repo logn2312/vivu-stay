@@ -1,0 +1,38 @@
+// Biến theme Vivu Stay: ghi đè biến Bootstrap.
+// Giá trị lấy đúng bảng màu mục 12.1 báo cáo (tone xanh nhạt),
+// trùng với bộ biến "Màu Vivu Stay" trên Figma.
+
+// ===== Màu =====
+$primary: #4a78ad;              // Nhấn: nút Tìm, ô điểm, ô chọn đang bật
+$dark: #1c1c1e;                 // Chính: nút hành động chính (btn-dark), footer
+$success: #187549;              // Đặt thành công, "Đã xác nhận"
+$danger: #b83232;               // Lỗi, huỷ đơn, "Không hoàn tiền"
+$page-bg: #e8f0f9;              // Nền trang: gán cho <body> trong globals.scss
+// Bootstrap 5.3 dùng $body-bg làm nền cho MỌI bề mặt (thẻ, ô nhập, modal, dropdown,
+// bảng, Offcanvas...). Để màu trắng thì tất cả bề mặt tự ra màu trắng như thiết kế.
+$body-bg: #fff;                 // Bề mặt
+$body-color: #1c1c1e;           // Chữ chính
+$border-color: #dde3ea;         // Viền thẻ, ô nhập, bảng
+$body-secondary-color: #5f6b7a; // Chữ phụ (class text-body-secondary)
+
+// Liên kết KHÔNG để mặc định bằng $primary: chữ #4a78ad trên nền trang #e8f0f9
+// chỉ đạt khoảng 4.0:1, dưới mốc 4.5:1 của WCAG AA. Tông đậm hơn #3a6496 đạt 5.3:1.
+$link-color: #3a6496;
+
+// ===== Font =====
+// var(--font-be-vietnam) do next/font tạo trong src/app/layout.tsx
+$font-family-sans-serif: var(--font-be-vietnam), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+// ===== Bo góc (mục 12.3) =====
+$border-radius: 12px;         // ô nhập, dropdown
+$border-radius-sm: 8px;
+$border-radius-lg: 16px;
+$card-border-radius: 16px;    // thẻ trắng
+$btn-border-radius: 50rem;    // nút tròn hẳn (dạng viên thuốc)
+$btn-border-radius-sm: 50rem;
+$btn-border-radius-lg: 50rem;
+
+// ===== Thẻ và nút =====
+$card-border-color: $border-color; // mặc định là viền đen trong suốt, đậm hơn thiết kế
+$btn-padding-x: 1.25rem;           // nút viên thuốc cần đệm ngang rộng hơn
+$btn-font-weight: 600;

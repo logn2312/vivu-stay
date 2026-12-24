@@ -1,0 +1,21 @@
+// CSS toàn cục: chỉ import một lần, ở src/app/layout.tsx.
+@import "bootstrap"; // = _bootstrap.scss bên cạnh: biến của mình + toàn bộ Bootstrap
+
+// Nền trang xanh nhạt; bề mặt (thẻ, ô nhập, modal...) giữ màu trắng của $body-bg
+body {
+  background-color: $page-bg;
+}
+
+// Trợ năng (mục 12.6): tắt chuyển động khi người dùng bật "giảm chuyển động"
+// trong cài đặt máy. Bootstrap đã tự làm việc này cho hiệu ứng của nó,
+// khối này áp dụng cho animation và transition của mình viết thêm.
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

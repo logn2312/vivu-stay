@@ -1,0 +1,21 @@
+// Mixin dùng chung cho CSS Module của component (HotelCard.module.scss...).
+// Dùng biến trong _variables.scss, nên file nào dùng mixin phải import variables trước.
+
+// Bề mặt thẻ trắng: nền trắng, viền mảnh, bo 16px (mục 12.3 báo cáo)
+@mixin card-surface {
+  background: #fff;
+  border: 1px solid $border-color;
+  border-radius: $card-border-radius;
+}
+
+// Thẻ nâng nhẹ khi rê chuột (mục 12.4). Không chạy khi người dùng bật giảm chuyển động.
+@mixin hover-lift {
+  @media (prefers-reduced-motion: no-preference) {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+    &:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px rgba(28, 28, 30, 0.08);
+    }
+  }
+}

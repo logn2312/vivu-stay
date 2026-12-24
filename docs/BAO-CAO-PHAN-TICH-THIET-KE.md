@@ -718,7 +718,7 @@ Tone **xanh nhạt, sáng và thoáng**: nền trang xanh rất nhạt, nội du
 | Chữ | Chính `#1C1C1E`, thân `#4B5563`, phụ `#5F6B7A` | Tiêu đề, nội dung, chú thích; sao hạng khách sạn dùng màu chữ phụ |
 | Viền | `#DDE3EA` | Viền thẻ, ô nhập, đường kẻ bảng |
 
-Màu khai báo bằng biến SASS và **ghi đè biến Bootstrap**: `$primary` = Nhấn, `$dark` = Chính, `$body-bg` = Nền trang, `$success`, `$danger`, `$border-color`. Trên Figma, các màu này là bộ biến (Variables) "Màu Vivu Stay", nên đổi tone chỉ cần sửa giá trị biến.
+Màu khai báo bằng biến SASS và **ghi đè biến Bootstrap**: `$primary` = Nhấn, `$dark` = Chính, `$success`, `$danger`, `$border-color`. Bootstrap 5.3 dùng `$body-bg` làm nền cho mọi bề mặt (thẻ, ô nhập, modal, bảng…), nên `$body-bg` để trắng, còn nền trang khai báo riêng `$page-bg` và gán cho `<body>`. Trên Figma, các màu này là bộ biến (Variables) "Màu Vivu Stay", nên đổi tone chỉ cần sửa giá trị biến.
 
 Độ tương phản đạt **WCAG AA** (chữ thường tối thiểu 4.5:1), đã kiểm tra từng cặp: chữ trắng trên nút đen 17:1, trên nút nhấn 4.6:1; liên kết `#3A6496` trên nền trang 5.3:1; chữ phụ trên nền trang 4.7:1; chữ trên nền nhạt của Nhấn, Success, Danger từ 4.9:1 trở lên. Vì vậy chữ màu nhấn dùng `#3A6496` (đậm hơn màu nền nút `#4A78AD`).
 

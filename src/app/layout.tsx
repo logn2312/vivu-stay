@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import "./globals.css";
+import "@/styles/globals.scss";
 
+// Tạm dùng Geist để trang chạy được; thẻ "Root layout" sẽ đổi sang Be Vietnam Pro.
+// Tên biến CSS khớp với $font-family-sans-serif trong _variables.scss.
 const geistSans = Geist({
-  variable: "--font-geist-sans",
+  variable: "--font-be-vietnam",
   subsets: ["latin"],
 });
 
