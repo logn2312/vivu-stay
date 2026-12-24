@@ -1,69 +1,64 @@
-import Image from "next/image";
-import styles from "./page.module.css";
-
+// Trang thử theme, thẻ "Trang chủ" sẽ thay
 export default function Home() {
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>
-            To get started, edit the{" "}
-            <code className={styles.code}>page.tsx</code> file.
-          </h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <main className="container py-5">
+      <h1 className="fw-bold mb-2">Thử theme Vivu Stay</h1>
+      <p className="text-body-secondary mb-4">
+        So với mục Hệ thống thiết kế trên trang Tổng quan UI/UX. <a href="#nut">Liên kết mẫu</a>
+      </p>
+
+      <section id="nut" className="mb-4">
+        <h2 className="h5 fw-bold">Nút</h2>
+        <div className="d-flex flex-wrap gap-2">
+          <button type="button" className="btn btn-dark">Đặt ngay</button>
+          <button type="button" className="btn btn-primary">
+            <i className="bi bi-search me-2" aria-hidden="true" />
+            Tìm
+          </button>
+          <button type="button" className="btn btn-outline-dark">Xem chỗ trống</button>
+          <button type="button" className="btn btn-outline-danger">Huỷ đơn</button>
         </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+      </section>
+
+      <div className="row g-4">
+        <section className="col-md-6">
+          <div className="card h-100">
+            <div className="card-body">
+              <h2 className="h5 card-title fw-bold">Deluxe Double, hướng biển</h2>
+              <p className="text-body-secondary mb-2">2 khách · Bao gồm bữa sáng</p>
+              <span className="badge rounded-pill text-bg-success">Đã xác nhận</span>
+              <div className="text-end mt-3">
+                <div className="small text-body-secondary">3 đêm, 2 khách</div>
+                <div className="fs-4 fw-bold">4.200.000 ₫</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="col-md-6">
+          <div className="card h-100">
+            <div className="card-body">
+              <h2 className="h5 card-title fw-bold">Ô nhập</h2>
+              <div className="mb-3">
+                <label htmlFor="name" className="form-label">Họ và tên</label>
+                <input id="name" className="form-control" defaultValue="Nguyễn Minh Anh" />
+              </div>
+              <div>
+                <label htmlFor="email" className="form-label">Email</label>
+                <input
+                  id="email"
+                  type="email"
+                  className="form-control is-invalid"
+                  defaultValue="minhanh@"
+                  aria-invalid="true"
+                  aria-describedby="email-error"
+                />
+                <div id="email-error" className="invalid-feedback">Email chưa đúng định dạng</div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
   );
 }

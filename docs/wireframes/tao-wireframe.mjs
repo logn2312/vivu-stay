@@ -987,7 +987,7 @@ const bookingRows = BOOKINGS.map((r) => [...r.slice(0, 5), chipCell(r[5], STATUS
 {
   const X = 16, CW = 358, b = [headerM({ admin: true })];
   b.push(pageTitle(X, 104, 'Dashboard', null, 24));
-  STATS.forEach(([ic, l, v, d], i) => { const x = X + (i % 2) * 187, y = 124 + Math.floor(i / 2) * 124; b.push(g('Thẻ số liệu ' + l, card(x, y, 171, 110), circ(x + 32, y + 32, 16, { fill: C.accentSoft }), icon(ic, x + 24, y + 24, 16, C.accent), tx(x + 16, y + 74, v, { size: 22, w: 800 }), tx(x + 16, y + 96, l, { size: 12, fill: C.body }))); });
+  STATS.forEach(([ic, l, v], i) => { const x = X + (i % 2) * 187, y = 124 + Math.floor(i / 2) * 124; b.push(g('Thẻ số liệu ' + l, card(x, y, 171, 110), circ(x + 32, y + 32, 16, { fill: C.accentSoft }), icon(ic, x + 24, y + 24, 16, C.accent), tx(x + 16, y + 74, v, { size: 22, w: 800 }), tx(x + 16, y + 96, l, { size: 12, fill: C.body }))); });
   b.push(g('Biểu đồ đơn theo ngày', card(X, 384, CW, 280), tx(X + 16, 418, 'Đơn theo ngày', { size: 16, w: 700 }), tx(X + CW - 16, 418, '14 ngày qua', { size: 13, fill: C.muted, anchor: 'end' }), barChart(X + 8, 444, CW - 24, 170, CHART)));
   b.push(tx(X, 712, 'Đơn gần đây', { size: 18, w: 700 }), link(X + CW, 712, 'Xem tất cả', { anchor: 'end' }));
   let y = 728;
@@ -1002,7 +1002,7 @@ const userRows = USERS.map(([name, mail, phone, role, st, date]) => [
   (x, y) => g('Thao tác', [['pencil', 'Sửa'], [st === 'Đã khoá' ? 'lock' : 'lock', st === 'Đã khoá' ? 'Mở khoá' : 'Khoá'], ['trash', 'Xoá']].map(([ic, l], i) => g('Nút ' + l, circ(x + 16 + i * 44, y + 32, 16, { fill: C.surface, stroke: C.line }), icon(ic, x + 8 + i * 44, y + 24, 16, ic === 'trash' ? C.danger : C.body)))),
 ]);
 function usersDesktop() {
-  const W = 1440, H = 900, CX = 280, CW = 1128, b = [sidebar(H, 'Người dùng')];
+  const H = 900, CX = 280, CW = 1128, b = [sidebar(H, 'Người dùng')];
   b.push(pageTitle(CX, 64, 'Người dùng', '128 tài khoản', 28), btn(CX + CW, 36, 'Thêm người dùng', { right: true, icon: 'plus' }));
   b.push(g('Thanh công cụ', field(CX, 112, 360, '', 'Tìm theo tên hoặc email', { iconL: 'search', ph: true, h: 44 })[0], field(CX + 376, 112, 200, '', 'Vai trò: Tất cả', { iconR: 'chevDown', h: 44 })[0], field(CX + 592, 112, 220, '', 'Trạng thái: Tất cả', { iconR: 'chevDown', h: 44 })[0]));
   const [t, th] = table(CX, 176, CW, userCols, userRows, { rowH: 64, roundTop: true });

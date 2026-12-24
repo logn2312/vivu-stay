@@ -1,0 +1,16 @@
+@mixin card-surface {
+  background: #fff;
+  border: 1px solid $border-color;
+  border-radius: $card-border-radius;
+}
+
+@mixin hover-lift {
+  @media (prefers-reduced-motion: no-preference) {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+    &:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px rgba(28, 28, 30, 0.08);
+    }
+  }
+}
