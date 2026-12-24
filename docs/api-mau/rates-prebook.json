@@ -1,0 +1,100 @@
+{
+  "data": {
+    "prebookId": "sbIDIcXcf",
+    "offerId": "AwJ2MQAAAABrLell4HX_pKxFKc-mSN3eNMtaKOlr…",
+    "hotelId": "lp72b66",
+    "currency": "VND",
+    "termsAndConditions": "",
+    "roomTypes": [
+      {
+        "rates": [
+          {
+            "rateId": "I5MTERCNJZFFOTKNGNKEWTS2LFDVSMSUIVGUEWCH…",
+            "occupancyNumber": 1,
+            "name": "DELUXE ROOM",
+            "maxOccupancy": 2,
+            "adultCount": 2,
+            "childCount": 0,
+            "childrenAges": [],
+            "boardType": "BI",
+            "boardName": "Breakfast Included",
+            "remarks": "",
+            "priceType": "commission",
+            "commission": [
+              {
+                "amount": 0,
+                "currency": "VND"
+              }
+            ],
+            "retailRate": {
+              "total": [
+                {
+                  "amount": 7348998,
+                  "currency": "VND"
+                }
+              ],
+              "suggestedSellingPrice": [
+                {
+                  "amount": 7363696,
+                  "currency": "VND",
+                  "source": "providerDirect"
+                }
+              ],
+              "initialPrice": null,
+              "taxesAndFees": [
+                {
+                  "included": true,
+                  "description": "Value Added Tax",
+                  "amount": 1972458,
+                  "currency": "VND"
+                }
+              ]
+            },
+            "cancellationPolicies": {
+              "cancelPolicyInfos": [
+                {
+                  "cancelTime": "2027-01-15 10:00:00",
+                  "amount": 7348998,
+                  "currency": "VND",
+                  "type": "amount",
+                  "timezone": "GMT"
+                }
+              ],
+              "hotelRemarks": [],
+              "refundableTag": "RFN"
+            },
+            "paymentTypes": [
+              "NUITEE_PAY"
+            ],
+            "providerCommission": {
+              "amount": 0,
+              "currency": ""
+            },
+            "perks": [],
+            "promotions": null
+          }
+        ]
+      }
+    ],
+    "suggestedSellingPrice": 7363696,
+    "isPackageRate": true,
+    "commission": 0,
+    "price": 7348998,
+    "priceType": "commission",
+    "priceDifferencePercent": 0,
+    "cancellationChanged": false,
+    "boardChanged": false,
+    "supplier": "nuitee",
+    "supplierId": 2,
+    "paymentTypes": [
+      "NUITEE_PAY",
+      "ACC_CREDIT_CARD",
+      "WALLET"
+    ],
+    "checkin": "2027-01-23",
+    "checkout": "2027-01-25",
+    "sellingPriceToUser": 7348998
+  },
+  "guestLevel": 0,
+  "sandbox": true
+}

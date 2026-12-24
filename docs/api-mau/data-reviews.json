@@ -1,0 +1,31 @@
+{
+  "data": [
+    {
+      "reviewId": 5370829613,
+      "averageScore": 10,
+      "country": "il",
+      "type": "couple",
+      "name": "Khách 1",
+      "date": "2026-12-17T00:00:00Z",
+      "headline": "",
+      "language": "he",
+      "pros": "",
+      "cons": "",
+      "source": "nuitee"
+    },
+    {
+      "reviewId": 5370623491,
+      "averageScore": 9,
+      "country": "my",
+      "type": "extended_group",
+      "name": "Khách 2",
+      "date": "2026-12-16T00:00:00Z",
+      "headline": "",
+      "language": "en-gb",
+      "pros": "",
+      "cons": "",
+      "source": "nuitee"
+    }
+  ],
+  "total": 1895
+}
