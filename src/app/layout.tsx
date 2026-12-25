@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Be_Vietnam_Pro } from "next/font/google";
 import { Toaster } from "sonner";
+import StoreProvider from "@/store/StoreProvider";
 import "bootstrap-icons/font/bootstrap-icons.css";
 import "@/styles/globals.scss";
 
@@ -29,7 +30,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="vi" className={beVietnam.variable}>
       <body>
-        {children}
+        <StoreProvider>{children}</StoreProvider>
         <Toaster
           position="bottom-right"
           richColors
