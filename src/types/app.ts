@@ -30,6 +30,12 @@ export interface Paginated<T> {
   total: number;
 }
 
+// Mọi lỗi (LiteAPI, Mock API, mất mạng) đều được chuẩn hoá về dạng này
+export interface AppError {
+  status: number; // 0 khi không có phản hồi từ máy chủ
+  message: string;
+}
+
 export interface LoginResponse {
   accessToken: string;
   user: User;

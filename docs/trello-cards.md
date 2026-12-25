@@ -11,7 +11,8 @@ Bảng Trello: https://trello.com/b/7u0u1Q1m (đang riêng tư; trước khi n�
 | Root layout: font, icon, Toaster | Done | Cùng PR #1 |
 | Đưa wireframe SVG vào Figma | To do | Làm tay trong Figma, xen kẽ được |
 | Khai báo types LiteAPI & Mock API | Done | PR #2: https://github.com/logn2312/vivu-stay/pull/2 · dữ liệu mẫu ở `docs/api-mau/` |
-| Proxy Route Handler LiteAPI | In progress | Nhánh `feature/lite-proxy` |
+| Proxy Route Handler LiteAPI | Done | PR #3: https://github.com/logn2312/vivu-stay/pull/3 |
+| Axios + RTK Query base | In progress | Nhánh `feature/rtk-base` |
 
 Quy trình mỗi thẻ: tạo nhánh `feature/...` từ `develop` → code → PR vào `develop` → kéo thẻ sang Review → merge → Done.
 
