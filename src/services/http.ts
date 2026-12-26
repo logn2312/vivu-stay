@@ -1,5 +1,6 @@
 import axios, { isAxiosError, type InternalAxiosRequestConfig } from "axios";
 import type { AppError } from "@/types/app";
+import { mockAdapter } from "./mock/adapter";
 import { getToken } from "./token";
 
 const MAX_RETRY = 3;
@@ -59,10 +60,11 @@ liteHttp.interceptors.response.use(undefined, async (error) => {
   return Promise.reject(toAppError(error));
 });
 
-// ===== Mock API =====
+// ===== Mock API: adapter xử lý ngay trong trình duyệt, không gửi ra mạng =====
 export const appHttp = axios.create({
   baseURL: "/mock-api",
   timeout: 10_000,
+  adapter: mockAdapter,
 });
 
 appHttp.interceptors.request.use((config) => {

@@ -67,7 +67,8 @@ export interface BookingLink {
 
 export interface Destination {
   id: string;
-  cityName: string;
+  cityName: string; // tên chuẩn của LiteAPI, không dấu, ví dụ "Da Nang"
+  displayName: string; // tên hiển thị có dấu, ví dụ "Đà Nẵng"
   countryCode: string;
   image: string;
   description: string;

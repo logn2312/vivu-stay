@@ -1,20 +1,69 @@
 # Trello — Vivu Stay
 
-## Tiến độ (cập nhật 24/12/2026)
+## Tiến độ (cập nhật 25/12/2026)
 
 Bảng Trello: https://trello.com/b/7u0u1Q1m (đang riêng tư; trước khi nộp đổi sang Public hoặc mời giảng viên)
 
-| Thẻ | Cột | Ghi chú |
-|---|---|---|
-| Git + GitHub repo | Done | https://github.com/logn2312/vivu-stay · `main` deploy, `develop` làm việc |
-| SCSS theme + Bootstrap | Done | PR #1: https://github.com/logn2312/vivu-stay/pull/1 |
-| Root layout: font, icon, Toaster | Done | Cùng PR #1 |
-| Đưa wireframe SVG vào Figma | To do | Làm tay trong Figma, xen kẽ được |
-| Khai báo types LiteAPI & Mock API | Done | PR #2: https://github.com/logn2312/vivu-stay/pull/2 · dữ liệu mẫu ở `docs/api-mau/` |
-| Proxy Route Handler LiteAPI | Done | PR #3: https://github.com/logn2312/vivu-stay/pull/3 |
-| Axios + RTK Query base | In progress | Nhánh `feature/rtk-base` |
+**Tổng: 35 thẻ — xong 12 · đang làm 1 · chưa làm 22.** Phần nền tảng (setup, gọi API, store, Mock API) gần xong; từ thẻ "Header, Footer" trở đi là làm giao diện.
 
 Quy trình mỗi thẻ: tạo nhánh `feature/...` từ `develop` → code → PR vào `develop` → kéo thẻ sang Review → merge → Done.
+
+### ✅ Đã làm (12)
+
+| # | Thẻ | Kết quả |
+|---|---|---|
+| 1 | Khởi tạo project Next.js + TypeScript + SASS | Next 16, TypeScript strict |
+| 2 | Lấy LiteAPI sandbox key, kiểm tra dữ liệu Việt Nam | Key trong `.env.local` (không commit) |
+| 3 | Báo cáo phân tích & thiết kế | `docs/BAO-CAO-PHAN-TICH-THIET-KE.md` + bản HTML trong artifact |
+| 4 | Giảng viên duyệt đề tài | |
+| 5 | Wireframe: 33 khung SVG + Kết quả tìm kiếm trên Figma | `docs/wireframes/` |
+| 6 | Trang Tổng quan UI/UX trong báo cáo | `docs/bao-cao/ui-ux.html` |
+| 7 | Git + GitHub repo | https://github.com/logn2312/vivu-stay · `main` deploy, `develop` làm việc |
+| 8 | SCSS theme + Bootstrap | PR #1 |
+| 9 | Root layout: font, icon, Toaster | PR #1 |
+| 10 | Khai báo types LiteAPI & Mock API | PR #2 · dữ liệu mẫu ở `docs/api-mau/` |
+| 11 | Proxy Route Handler LiteAPI | PR #3 · `/api/lite/[...path]`, cache `/data/*` |
+| 12 | Axios + RTK Query base | PR #4 · `liteApi.getCities`, chuẩn hoá lỗi, thử lại khi 429 |
+
+### 🔄 Đang làm (1)
+
+| Thẻ | Trạng thái |
+|---|---|
+| Mock API core: db, adapter, router, seed | Code xong, đã thử trên trình duyệt; chờ commit + PR (nhánh `feature/mock-core`). Tài khoản demo: `user@vivustay.demo` / `User@123`, `admin@vivustay.demo` / `Admin@123` |
+
+### ⬜ Chưa làm (22), theo thứ tự nên làm
+
+| # | Thẻ | Nhãn | Ghi chú |
+|---|---|---|---|
+| 1 | Header, Footer, layout (site) | UI | Thay trang thử theme ở `app/page.tsx` |
+| 2 | Đăng nhập / Đăng ký | UI · Mock | Thêm `/auth/register`, `/auth/login`, `/auth/logout`; `authSlice`; xử lý 401; nút "Khôi phục dữ liệu mẫu" |
+| 3 | Bảo vệ route + UserMenu | UI | |
+| 4 | Thanh tìm kiếm | UI · API | Dùng `getCities` có sẵn |
+| 5 | Trang chủ | UI · API · Mock | Dùng `getDestinations` có sẵn |
+| 6 | Trang kết quả tìm kiếm | UI · API | Ghép giá (`/hotels/rates`) với tên, ảnh (`/data/hotels`) |
+| 7 | Bản đồ khách sạn | UI | Leaflet |
+| 8 | Chi tiết khách sạn | UI · API | `starRating`, đổi `cancelTime` từ GMT |
+| 9 | Checkout + đặt phòng | UI · API · Mock | Kiểm tra lại type `Booking` với dữ liệu thật |
+| 10 | Chuyến đi + chi tiết đơn | UI · API · Mock | |
+| 11 | Đánh giá | UI · Mock | |
+| 12 | Yêu thích + đã xem gần đây | UI · Mock | |
+| 13 | Trang tài khoản | UI · Mock | |
+| 14 | Admin: layout + Dashboard | UI | |
+| 15 | Admin: Người dùng | UI · Mock | |
+| 16 | Admin: Đơn đặt phòng | UI · API | |
+| 17 | Admin: Đánh giá | UI · Mock | |
+| 18 | Admin: Điểm đến nổi bật | UI · Mock | Thêm/sửa/xoá destinations; đổi ảnh tạm trong seed |
+| 19 | Responsive + trạng thái + trợ năng | UI | |
+| 20 | Deploy Vercel + README | Docs | Khai báo `LITEAPI_KEY` trong Environment Variables của Vercel |
+| 21 | Video demo + nộp bài | Docs | Kịch bản ở mục 19 báo cáo |
+| 22 | Đưa wireframe SVG vào Figma | Docs | Làm tay trong Figma, xen kẽ lúc nào cũng được |
+
+### 📌 Việc lẻ còn treo
+
+- Trello: kéo các thẻ cho khớp bảng trên; trước khi nộp đổi bảng sang Public hoặc mời giảng viên.
+- iCloud đang tạo bản sao `… 2` trong project (thư mục `Documents` đồng bộ iCloud): nên chuyển project ra ngoài, ví dụ `~/Dev/vivu-stay`.
+- Báo cáo HTML trong artifact: cập nhật cột `displayName` của bảng DESTINATIONS cho khớp bản Markdown.
+- Thẻ Đăng nhập: kiểm tra font của toast.
 
 ## 1. Tạo bảng
 
@@ -172,7 +221,7 @@ Hàm ok() / fail() trả { statusCode, message, content }
 Kiểm tra token và vai trò
 Độ trễ giả lập 300–600 ms
 seed.json: tài khoản demo USER + ADMIN, điểm đến nổi bật
-Nút khôi phục dữ liệu mẫu
+resetDb(): khôi phục dữ liệu mẫu (nút đặt ở thẻ Đăng nhập)
 ```
 
 ### Header, Footer, layout (site) — `UI`
@@ -191,6 +240,7 @@ Mật khẩu băm SHA-256
 authSlice: lưu user, token
 LoginView, RegisterView, layout (auth)
 Hiện tài khoản demo ở trang đăng nhập
+Nút "Khôi phục dữ liệu mẫu" gọi resetDb()
 Kiểm tra: email trùng báo 409
 ```
 
