@@ -549,7 +549,8 @@ erDiagram
     }
     DESTINATIONS {
         string id
-        string cityName
+        string cityName "tên chuẩn LiteAPI, không dấu"
+        string displayName "tên hiển thị có dấu"
         string countryCode
         string image
         string description
