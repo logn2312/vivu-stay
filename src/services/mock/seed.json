@@ -1,0 +1,106 @@
+{
+  "users": [
+    {
+      "id": "u-admin",
+      "fullName": "Quản trị Vivu",
+      "email": "admin@vivustay.demo",
+      "passwordHash": "e86f78a8a3caf0b60d8e74e5942aa6d86dc150cd3c03338aef25b7d2d7e3acc7",
+      "phone": "0900000001",
+      "nationality": "VN",
+      "avatar": "",
+      "role": "ADMIN",
+      "status": "ACTIVE",
+      "createdAt": "2026-12-01T08:00:00.000Z"
+    },
+    {
+      "id": "u-demo",
+      "fullName": "Nguyễn Minh An",
+      "email": "user@vivustay.demo",
+      "passwordHash": "3e7c19576488862816f13b512cacf3e4ba97dd97243ea0bd6a2ad1642d86ba72",
+      "phone": "0900000002",
+      "nationality": "VN",
+      "avatar": "",
+      "role": "USER",
+      "status": "ACTIVE",
+      "createdAt": "2026-12-01T08:00:00.000Z"
+    }
+  ],
+  "sessions": [],
+  "bookingLinks": [],
+  "reviews": [],
+  "wishlists": [],
+  "destinations": [
+    {
+      "id": "d-1",
+      "cityName": "Da Nang",
+      "displayName": "Đà Nẵng",
+      "countryCode": "VN",
+      "image": "https://static.cupid.travel/hotels/409230190.jpg",
+      "description": "Biển Mỹ Khê, cầu Rồng và bán đảo Sơn Trà.",
+      "order": 1
+    },
+    {
+      "id": "d-2",
+      "cityName": "Hoi An",
+      "displayName": "Hội An",
+      "countryCode": "VN",
+      "image": "https://static.cupid.travel/hotels/444258454.jpg",
+      "description": "Phố cổ đèn lồng bên sông Hoài.",
+      "order": 2
+    },
+    {
+      "id": "d-3",
+      "cityName": "Hanoi",
+      "displayName": "Hà Nội",
+      "countryCode": "VN",
+      "image": "https://static.cupid.travel/hotels/354844000.jpg",
+      "description": "Phố cổ, Hồ Gươm và ẩm thực đường phố.",
+      "order": 3
+    },
+    {
+      "id": "d-4",
+      "cityName": "Ho Chi Minh City",
+      "displayName": "TP. Hồ Chí Minh",
+      "countryCode": "VN",
+      "image": "https://static.cupid.travel/hotels/513413136.jpg",
+      "description": "Thành phố năng động, sôi nổi cả ngày lẫn đêm.",
+      "order": 4
+    },
+    {
+      "id": "d-5",
+      "cityName": "Nha Trang",
+      "displayName": "Nha Trang",
+      "countryCode": "VN",
+      "image": "https://static.cupid.travel/hotels/163448553.jpg",
+      "description": "Vịnh biển xanh và các đảo gần bờ.",
+      "order": 5
+    },
+    {
+      "id": "d-6",
+      "cityName": "Da Lat",
+      "displayName": "Đà Lạt",
+      "countryCode": "VN",
+      "image": "https://static.cupid.travel/hotels/403921695.jpg",
+      "description": "Thành phố cao nguyên mát mẻ quanh năm.",
+      "order": 6
+    },
+    {
+      "id": "d-7",
+      "cityName": "Phu Quoc",
+      "displayName": "Phú Quốc",
+      "countryCode": "VN",
+      "image": "https://static.cupid.travel/hotels/550588218.jpg",
+      "description": "Đảo ngọc với bãi cát trắng và hoàng hôn đẹp.",
+      "order": 7
+    },
+    {
+      "id": "d-8",
+      "cityName": "Sa Pa",
+      "displayName": "Sa Pa",
+      "countryCode": "VN",
+      "image": "https://static.cupid.travel/hotels/603209212.jpg",
+      "description": "Ruộng bậc thang và đỉnh Fansipan.",
+      "order": 8
+    }
+  ]
+}
