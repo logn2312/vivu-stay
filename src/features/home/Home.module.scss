@@ -1,0 +1,96 @@
+@use "../../styles/variables" as *;
+@use "../../styles/mixins" as *;
+
+.sectionTitle {
+  margin-bottom: 0.25rem;
+  font-size: clamp(1.4rem, 3vw, 1.75rem);
+  font-weight: 800;
+}
+
+.sectionLead {
+  margin-bottom: 1.25rem;
+  color: $body-secondary-color;
+}
+
+// Mobile: cuộn ngang, mỗi thẻ ~45% màn hình. Desktop: lưới 4 cột
+.destinations {
+  display: grid;
+  grid-auto-columns: minmax(10rem, 45%);
+  grid-auto-flow: column;
+  gap: 1rem;
+  margin: 0;
+  padding: 0 0 0.5rem;
+  overflow-x: auto;
+  list-style: none;
+  scroll-snap-type: x mandatory;
+
+  @media (min-width: 768px) {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    overflow: visible;
+  }
+}
+
+.destination {
+  position: relative;
+  scroll-snap-align: start;
+}
+
+.destinationPhoto {
+  position: relative;
+  display: block;
+  aspect-ratio: 5 / 4;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #dce3eb;
+}
+
+.cover {
+  object-fit: cover;
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition: transform 0.4s ease;
+
+    .destination:hover & {
+      transform: scale(1.05);
+    }
+  }
+}
+
+.destinationName {
+  margin: 0.6rem 0 0.1rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+
+  a {
+    color: $body-color;
+    text-decoration: none;
+  }
+}
+
+.destination:focus-within .destinationPhoto {
+  outline: 3px solid $link-color;
+  outline-offset: 2px;
+}
+
+.destinationMeta {
+  margin: 0;
+  color: $body-secondary-color;
+  font-size: 0.875rem;
+}
+
+.hotels {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @media (min-width: 576px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @media (min-width: 992px) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
