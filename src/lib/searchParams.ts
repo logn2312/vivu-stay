@@ -1,5 +1,5 @@
 import type { SearchCriteria, SearchDraft } from "@/schemas/search";
-import { addDays, isValidISODate, todayISO } from "./date";
+import { addDays, isValidISODate, nightsBetween, todayISO } from "./date";
 
 // Tìm kiếm nằm trên URL để chia sẻ link, bấm quay lại hay tải lại trang vẫn giữ nguyên.
 // /search?city=Da+Nang&checkin=2027-01-20&checkout=2027-01-23&rooms=2&adults=2,1&children=5-8,
@@ -50,3 +50,18 @@ export function fromSearchParams(params: URLSearchParams): SearchDraft {
     rooms,
   };
 }
+
+// "4 người lớn, 1 trẻ em, 2 phòng" (không ghi "1 phòng", không ghi "0 trẻ em")
+export function guestsLabel(rooms: SearchCriteria["rooms"]) {
+  const adults = rooms.reduce((sum, r) => sum + r.adults, 0);
+  const children = rooms.reduce((sum, r) => sum + r.children.length, 0);
+  return [`${adults} người lớn`, children > 0 && `${children} trẻ em`, rooms.length > 1 && `${rooms.length} phòng`].filter(Boolean).join(", ");
+}
+
+// "2 đêm, 4 người lớn, 1 trẻ em, 2 phòng"
+export function stayLabel(c: SearchCriteria) {
+  return `${nightsBetween(c.checkin, c.checkout)} đêm, ${guestsLabel(c.rooms)}`;
+}
+
+// Chỉ phần ngày và số khách của URL (không có city): gắn vào link sang trang chi tiết, trang đặt phòng
+export const STAY_KEYS = ["checkin", "checkout", "rooms", "adults", "children"] as const;

@@ -1,0 +1,52 @@
+@use "../../styles/variables" as *;
+
+.button {
+  display: inline-grid;
+  place-items: center;
+  width: 2.75rem; // 44px: dễ bấm trên điện thoại
+  height: 2.75rem;
+  padding: 0;
+  border: 1px solid $border-color;
+  border-radius: 50%;
+  background: #fff;
+  color: $body-color;
+  font-size: 1.15rem;
+  box-shadow: 0 2px 8px rgba(28, 28, 30, 0.12);
+  cursor: pointer;
+
+  &:hover {
+    color: $danger;
+  }
+
+  &:focus-visible {
+    outline: 3px solid $link-color;
+    outline-offset: 2px;
+  }
+
+  i {
+    display: block;
+    line-height: 1;
+  }
+}
+
+.saved {
+  color: $danger;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pop {
+    animation: pop 0.45s cubic-bezier(0.17, 0.89, 0.32, 1.49);
+  }
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.35);
+  }
+  100% {
+    transform: scale(1);
+  }
+}

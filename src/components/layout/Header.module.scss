@@ -21,6 +21,11 @@
     &:focus-visible {
       background: $page-bg;
     }
+
+    &[aria-current="page"] {
+      background: $dark;
+      color: #fff;
+    }
   }
 }
 

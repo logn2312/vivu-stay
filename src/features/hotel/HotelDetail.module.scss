@@ -1,0 +1,895 @@
+@use "../../styles/variables" as *;
+@use "../../styles/mixins" as *;
+
+$lg: 992px;
+$md: 768px;
+
+// Chừa chỗ ở cuối trang (sau cả footer) cho thanh giá cố định ở đáy, trang nào có thanh này thì body mới có
+:global(body):has(.mobileBar) {
+  @media (max-width: $lg - 0.02px) {
+    padding-bottom: 5.5rem;
+  }
+}
+
+.page {
+  min-width: 0;
+}
+
+.breadcrumb {
+  margin-bottom: 0.75rem;
+  font-size: 0.875rem;
+
+  a {
+    color: $link-color;
+  }
+
+  :global(.active) {
+    color: $body-secondary-color;
+  }
+}
+
+// ===== Tiêu đề =====
+.header {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.title {
+  margin-bottom: 0.25rem;
+  font-size: clamp(1.5rem, 3.5vw, 2rem);
+  font-weight: 800;
+
+  > span {
+    font-size: 1rem;
+    vertical-align: middle;
+  }
+}
+
+.address {
+  margin: 0;
+  color: $body-secondary-color;
+
+  a {
+    color: $link-color;
+    white-space: nowrap;
+  }
+}
+
+.headerActions {
+  display: flex;
+  flex-shrink: 0;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+// ===== Thư viện ảnh =====
+.gallery {
+  position: relative;
+  display: grid;
+  gap: 0.5rem;
+  overflow: hidden;
+  border-radius: $card-border-radius;
+
+  @media (min-width: $lg) {
+    grid-template-columns: 2fr 1fr 1fr;
+    grid-template-rows: repeat(2, 13rem);
+  }
+}
+
+.galleryMain,
+.galleryThumb {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: #dce3eb;
+  cursor: zoom-in;
+
+  &:focus-visible {
+    outline: 3px solid $link-color;
+    outline-offset: -3px;
+  }
+}
+
+.galleryMain {
+  aspect-ratio: 16 / 10;
+
+  @media (min-width: $lg) {
+    grid-row: span 2;
+    aspect-ratio: auto;
+  }
+}
+
+.galleryThumb {
+  display: none;
+
+  @media (min-width: $lg) {
+    display: block;
+  }
+}
+
+// Ít hơn 5 ảnh: chỉ hiện ảnh lớn, trải hết chiều ngang
+.gallerySingle {
+  @media (min-width: $lg) {
+    grid-template-columns: 1fr;
+    grid-template-rows: 26.5rem;
+
+    .galleryThumb {
+      display: none;
+    }
+  }
+}
+
+.cover {
+  object-fit: cover;
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition: transform 0.4s ease;
+
+    button:hover > & {
+      transform: scale(1.04);
+    }
+  }
+}
+
+.galleryAll {
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  box-shadow: 0 2px 8px rgba(28, 28, 30, 0.16);
+}
+
+// ===== Tổng quan + thẻ giá =====
+.layout {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+
+  @media (min-width: $lg) {
+    grid-template-columns: minmax(0, 1fr) 20rem;
+    align-items: start;
+  }
+}
+
+.section {
+  margin-top: 2rem;
+}
+
+.layout .section:first-child {
+  margin-top: 0;
+}
+
+// Bấm "Chọn phòng" / "Xem trên bản đồ": chừa khoảng trống phía trên tiêu đề
+.anchor {
+  scroll-margin-top: 1rem;
+}
+
+.sectionTitle {
+  margin-bottom: 0.75rem;
+  font-size: clamp(1.25rem, 2.5vw, 1.5rem);
+  font-weight: 800;
+}
+
+.description p {
+  margin-bottom: 0.5rem;
+  line-height: 1.65;
+}
+
+.times {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin: 1rem 0 0;
+
+  > div {
+    @include card-surface;
+    padding: 0.75rem 1rem;
+  }
+
+  dt {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    font-size: 0.8rem;
+    font-weight: 400;
+    color: $body-secondary-color;
+  }
+
+  dd {
+    margin: 0.15rem 0 0;
+    font-weight: 700;
+  }
+}
+
+.facilities {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem 1rem;
+  margin: 0 0 0.75rem;
+  padding: 0;
+  list-style: none;
+
+  @media (min-width: $md) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  li {
+    display: flex;
+    gap: 0.5rem;
+    align-items: baseline;
+  }
+
+  i {
+    color: $body-secondary-color;
+  }
+}
+
+.facilitiesAll {
+  @media (min-width: $md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+// Mobile, tablet: ẩn thẻ này, điểm hiện dưới tên khách sạn và giá ở thanh đáy (wireframe iPhone)
+.summary {
+  @include card-surface;
+  display: none;
+
+  @media (min-width: $lg) {
+    display: grid;
+  }
+
+  gap: 1rem;
+  padding: 1.25rem;
+
+  @media (min-width: $lg) {
+    position: sticky;
+    top: 1rem;
+  }
+}
+
+.mobileScore {
+  margin-top: 0.5rem;
+
+  @media (min-width: $lg) {
+    display: none;
+  }
+}
+
+.bigScore {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  margin: 0;
+
+  b {
+    display: grid;
+    place-items: center;
+    min-width: 3rem;
+    height: 3rem;
+    padding: 0 0.5rem;
+    border-radius: 12px 12px 12px 4px;
+    background: $primary;
+    color: #fff;
+    font-size: 1.25rem;
+  }
+
+  span {
+    display: grid;
+  }
+
+  small {
+    color: $body-secondary-color;
+  }
+}
+
+.summaryPrice {
+  display: grid;
+  gap: 0.15rem;
+  padding-top: 1rem;
+  border-top: 1px solid $border-color;
+
+  strong {
+    font-size: 1.6rem;
+    font-weight: 800;
+  }
+
+  small {
+    color: $body-secondary-color;
+  }
+}
+
+// ===== Phòng trống =====
+.stayForm {
+  margin-bottom: 1rem;
+}
+
+.stayFields {
+  display: grid;
+  gap: 0.5rem;
+
+  @media (min-width: $lg) {
+    grid-template-columns: 1.2fr 1.3fr auto;
+    gap: 0;
+    align-items: center;
+  }
+}
+
+.stayActions {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: flex-end;
+  padding: 0.25rem;
+}
+
+.stayBar {
+  @include card-surface;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+  align-items: center;
+  margin-bottom: 1rem;
+  padding: 0.75rem 1rem;
+
+  > div {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+  }
+
+  span {
+    display: grid;
+  }
+
+  small {
+    color: $body-secondary-color;
+    font-size: 0.75rem;
+  }
+
+  button {
+    margin-left: auto;
+  }
+}
+
+.notice {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  color: $body-secondary-color;
+}
+
+// Desktop: 5 cột (phòng | sức chứa | lựa chọn | giá | nút). Dòng lựa chọn dùng subgrid
+// để thẳng cột với hàng tiêu đề dù mỗi phòng có số lựa chọn khác nhau
+$room-columns: minmax(0, 1.4fr) 7.5rem minmax(0, 1.5fr) minmax(0, 1fr) auto;
+
+.roomHead {
+  display: none;
+
+  @media (min-width: $lg) {
+    display: grid;
+    grid-template-columns: $room-columns;
+    gap: 1rem;
+    padding: 0.75rem 1.25rem;
+    border: 1px solid $border-color;
+    border-bottom: 0;
+    border-radius: $card-border-radius $card-border-radius 0 0;
+    background: #f3f7fb;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: $body-secondary-color;
+
+    span:last-child {
+      grid-column: span 2;
+    }
+  }
+}
+
+.roomList {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.room {
+  @include card-surface;
+  padding: 1rem;
+
+  @media (min-width: $lg) {
+    display: grid;
+    grid-template-columns: $room-columns;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+  }
+}
+
+// Desktop: các khối phòng dính nhau thành một bảng dưới hàng tiêu đề
+.roomHead + .roomList {
+  @media (min-width: $lg) {
+    gap: 0;
+
+    .room {
+      border-radius: 0;
+      border-top: 0;
+    }
+
+    .room:first-child {
+      border-top: 1px solid $border-color;
+    }
+
+    .room:last-child {
+      border-radius: 0 0 $card-border-radius $card-border-radius;
+    }
+  }
+}
+
+.roomInfo {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  margin-bottom: 0.75rem;
+
+  @media (min-width: $lg) {
+    margin-bottom: 0;
+  }
+}
+
+.roomPhoto {
+  position: relative;
+  flex-shrink: 0;
+  width: 6rem;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #dce3eb;
+}
+
+.roomName {
+  margin-bottom: 0.25rem;
+  font-size: 1rem;
+  font-weight: 700;
+
+  button {
+    font-weight: 700;
+    color: $link-color;
+  }
+}
+
+.roomMeta {
+  margin: 0;
+  font-size: 0.85rem;
+  color: $body-secondary-color;
+}
+
+.options {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @media (min-width: $lg) {
+    grid-column: 2 / -1;
+    grid-template-columns: subgrid;
+  }
+}
+
+.option {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.5rem 1rem;
+  align-items: center;
+  padding: 0.75rem 0;
+  border-top: 1px solid $border-color;
+
+  @media (min-width: $lg) {
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+    column-gap: 1rem;
+
+    &:first-child {
+      padding-top: 0;
+      border-top: 0;
+    }
+  }
+}
+
+.capacity {
+  grid-column: 1 / -1;
+  margin: 0;
+
+  &:empty {
+    display: none; // mobile: không để dòng trống
+
+    @media (min-width: $lg) {
+      display: block;
+    }
+  }
+
+  font-size: 0.85rem;
+  color: $body-secondary-color;
+
+  @media (min-width: $lg) {
+    grid-column: auto;
+  }
+}
+
+.choice {
+  grid-column: 1 / -1;
+
+  p {
+    margin-bottom: 0.35rem;
+  }
+
+  @media (min-width: $lg) {
+    grid-column: auto;
+  }
+}
+
+.tag {
+  display: inline-flex;
+  gap: 0.35rem;
+  align-items: center;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.tagSuccess {
+  background: #e3f2ea;
+  color: $success;
+}
+
+.tagDanger {
+  background: #f8e5e5;
+  color: $danger;
+}
+
+.optionPrice {
+  display: grid;
+
+  strong {
+    font-size: 1.15rem;
+    font-weight: 800;
+  }
+
+  small {
+    font-size: 0.75rem;
+    color: $body-secondary-color;
+  }
+
+  @media (min-width: $lg) {
+    text-align: right;
+  }
+}
+
+.footnote {
+  margin: 0.75rem 0 0;
+  font-size: 0.8rem;
+  color: $body-secondary-color;
+}
+
+// Hộp thoại chi tiết phòng
+.roomPhotos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+
+  @media (min-width: $md) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  button {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+    border-radius: 10px;
+    background: #dce3eb;
+    cursor: zoom-in;
+  }
+}
+
+.roomFacts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+// ===== Đánh giá =====
+.reviews {
+  display: grid;
+  gap: 1rem;
+
+  @media (min-width: $lg) {
+    grid-template-columns: 18rem minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+.reviewSummary {
+  @include card-surface;
+  display: grid;
+  gap: 0.75rem;
+  padding: 1.25rem;
+}
+
+.categories {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+
+  > div {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    font-size: 0.85rem;
+  }
+
+  dt {
+    font-weight: 400;
+  }
+
+  dd {
+    display: contents;
+    font-weight: 700;
+  }
+}
+
+.bar {
+  grid-column: 1 / -1;
+  height: 6px;
+  margin-top: 0.25rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #e6ecf3;
+
+  span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: $primary;
+  }
+}
+
+.sentiment ul {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  font-size: 0.85rem;
+  list-style: none;
+}
+
+.pro,
+.con {
+  display: flex;
+  gap: 0.5rem;
+  align-items: baseline;
+  margin-bottom: 0.2rem;
+}
+
+.pro i {
+  color: $success;
+}
+
+.con i {
+  color: $danger;
+}
+
+.reviewList {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.review {
+  @include card-surface;
+  padding: 1rem 1.25rem;
+}
+
+.reviewHead {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.75rem;
+  align-items: center;
+  margin-bottom: 0.5rem;
+
+  > div {
+    display: grid;
+    flex: 1;
+    min-width: 8rem;
+  }
+
+  small {
+    color: $body-secondary-color;
+  }
+}
+
+.vivuBadge {
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  background: #e3ecf7;
+  color: $link-color;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.reviewScore {
+  padding: 0.2rem 0.5rem;
+  border-radius: 8px;
+  background: $primary;
+  color: #fff;
+  font-size: 0.85rem;
+}
+
+.reviewTitle {
+  margin-bottom: 0.35rem;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+// ===== Chính sách =====
+.policies {
+  @include card-surface;
+  margin: 0;
+  padding: 0 1.25rem;
+
+  > div {
+    display: grid;
+    gap: 0.25rem 1.5rem;
+    padding: 1rem 0;
+    border-top: 1px solid $border-color;
+
+    &:first-child {
+      border-top: 0;
+    }
+
+    @media (min-width: $md) {
+      grid-template-columns: 12rem minmax(0, 1fr);
+    }
+  }
+
+  dd {
+    margin: 0;
+  }
+}
+
+.preLine {
+  white-space: pre-line; // giữ xuống dòng trong chữ của khách sạn
+}
+
+// ===== Vị trí =====
+.places {
+  display: grid;
+  gap: 0.4rem 2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @media (min-width: $md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  li {
+    display: flex;
+    gap: 1rem;
+    justify-content: space-between;
+    padding-bottom: 0.4rem;
+    border-bottom: 1px dashed $border-color;
+  }
+}
+
+// ===== Thanh giá ở đáy (mobile, tablet) =====
+.mobileBar {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1020;
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1rem calc(0.75rem + env(safe-area-inset-bottom));
+  border-top: 1px solid $border-color;
+  background: #fff;
+  box-shadow: 0 -6px 20px rgba(28, 28, 30, 0.08);
+
+  > div {
+    display: grid;
+    min-width: 0;
+  }
+
+  small {
+    overflow: hidden;
+    font-size: 0.75rem;
+    color: $body-secondary-color;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  strong {
+    font-size: 1.15rem;
+    font-weight: 800;
+  }
+
+  @media (min-width: $lg) {
+    display: none;
+  }
+}
+
+// ===== Trình xem ảnh toàn màn hình =====
+.viewer {
+  background: #111;
+  color: #fff;
+}
+
+.viewerHeader {
+  border-bottom: 0;
+}
+
+.viewerBody {
+  position: relative;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  padding: 0 0 1rem;
+}
+
+.viewerStage {
+  position: relative;
+  min-height: 60vh;
+}
+
+.viewerImg {
+  object-fit: contain;
+}
+
+.viewerNav {
+  position: absolute;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  color: $body-color;
+  font-size: 1.25rem;
+  transform: translateY(-50%);
+
+  &:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 2px;
+  }
+}
+
+.prev {
+  left: 1rem;
+}
+
+.next {
+  right: 1rem;
+}
+
+.viewerCaption {
+  margin: 0.75rem 1rem 0;
+  text-align: center;
+}

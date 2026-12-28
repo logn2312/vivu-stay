@@ -67,7 +67,7 @@ export interface RoomPhoto {
 }
 
 export interface Room {
-  id: number;
+  id: number; // trùng mappedRoomId của giá khi tìm giá với roomMapping: true
   roomName: string;
   description: string;
   roomSizeSquare: number;
@@ -77,6 +77,9 @@ export interface Room {
   maxOccupancy: number;
   bedTypes: BedType[];
   photos: RoomPhoto[];
+  roomAmenities?: { amenitiesId: number; name: string }[];
+  views?: { id: number; view: string }[];
+  bedRelation?: string; // "OR": chọn một trong các kiểu giường; "AND": có đủ các giường
 }
 
 export interface CheckinCheckoutTimes {
@@ -91,6 +94,26 @@ export interface HotelPolicy {
   description: string;
 }
 
+// Tóm tắt đánh giá do LiteAPI tự tổng hợp (tiếng Anh)
+export interface SentimentAnalysis {
+  pros: string[];
+  cons: string[];
+  categories: { name: string; rating: number; description: string }[];
+}
+
+// Chính sách dạng có cấu trúc; trường nào khách sạn không khai báo thì là null
+export interface PolicyAttributes {
+  children?: { allowed: boolean | null; cribAvailable: boolean | null };
+  pets?: { allowed: boolean | null };
+  payment?: { cardsAccepted: boolean | null; cashAccepted?: boolean | null };
+}
+
+export interface PointOfInterest {
+  name: string;
+  category: string;
+  distanceKm: number;
+}
+
 export interface HotelDetail {
   id: string;
   name: string;
@@ -102,12 +125,20 @@ export interface HotelDetail {
   rating: number;
   reviewCount: number;
   main_photo: string;
+  thumbnail: string;
   location: { latitude: number; longitude: number };
   checkinCheckoutTimes: CheckinCheckoutTimes;
   hotelImages: HotelImage[];
   facilities: Facility[];
   rooms: Room[];
   policies: HotelPolicy[];
+  hotelImportantInformation?: string; // tiếng Anh, chữ thường
+  sentiment_analysis?: SentimentAnalysis | null;
+  policyAttributes?: PolicyAttributes | null;
+  poi?: PointOfInterest[] | null;
+  parking?: string | null; // "FREE", "PAID"...
+  childAllowed?: boolean | null;
+  petsAllowed?: boolean | null;
 }
 
 // ===== Đánh giá và thành phố =====
@@ -115,7 +146,9 @@ export interface LiteReview {
   reviewId: number;
   averageScore: number;
   name: string;
-  country: string;
+  country: string; // mã quốc gia viết thường, ví dụ "vn"
+  type: string; // couple, solo_traveller, family_with_children...
+  language: string; // ngôn ngữ khách viết, ví dụ "en-gb"
   date: string; // ISO
   headline: string;
   pros: string;
@@ -150,6 +183,7 @@ export interface RatesRequest {
   refundableRatesOnly?: boolean; // chỉ giá huỷ được (RFN)
   boardType?: BoardType; // chỉ giá có bữa ăn này
   timeout?: number; // số giây tối đa LiteAPI chờ các nhà cung cấp
+  roomMapping?: boolean; // gắn mappedRoomId (= Room.id) vào từng giá; chỉ trả các giá ghép được với phòng
 }
 
 export type RefundableTag = "RFN" | "NRFN"; // hoàn tiền được / không hoàn
@@ -168,14 +202,23 @@ export interface CancellationPolicies {
   refundableTag: RefundableTag;
 }
 
+export interface TaxOrFee {
+  included: boolean; // false: trả thêm tại khách sạn
+  description: string;
+  amount: number;
+  currency: string;
+}
+
 export interface Rate {
   rateId: string;
   name: string;
   maxOccupancy: number;
   boardType: BoardType;
   boardName: string;
+  mappedRoomId?: number;
   retailRate: {
     total: Money[]; // mảng, giá nằm ở total[0].amount
+    taxesAndFees?: TaxOrFee[] | null;
   };
   cancellationPolicies: CancellationPolicies;
 }

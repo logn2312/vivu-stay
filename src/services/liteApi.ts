@@ -1,5 +1,17 @@
 import { createApi } from "@reduxjs/toolkit/query/react";
-import type { BoardType, City, Hotel, HotelListResponse, LiteResponse, Occupancy, RatesResponse } from "@/types/lite";
+import type {
+  BoardType,
+  City,
+  Hotel,
+  HotelDetail,
+  HotelListResponse,
+  HotelRates,
+  LiteResponse,
+  LiteReview,
+  Occupancy,
+  RatesResponse,
+  ReviewListResponse,
+} from "@/types/lite";
 import { axiosBaseQuery } from "./baseQuery";
 import { liteHttp } from "./http";
 
@@ -26,6 +38,25 @@ export interface RatesArgs {
   occupancies: Occupancy[];
   refundableRatesOnly?: boolean;
   boardType?: BoardType;
+}
+
+// Giá mọi phòng của một khách sạn (trang chi tiết)
+export interface HotelRatesArgs {
+  hotelId: string;
+  checkin: string;
+  checkout: string;
+  occupancies: Occupancy[];
+}
+
+export interface ReviewArgs {
+  hotelId: string;
+  limit: number;
+  offset: number;
+}
+
+export interface ReviewPage {
+  reviews: LiteReview[];
+  total: number;
 }
 
 // Một khách sạn trong kết quả tìm kiếm: thông tin + giá rẻ nhất cho cả kỳ nghỉ, mọi phòng
@@ -111,7 +142,39 @@ export const liteApi = createApi({
       transformResponse: (res: RatesResponse) => toSearchHotels(res),
       keepUnusedDataFor: 10 * 60,
     }),
+
+    // ===== Trang chi tiết =====
+    // Mã sai hoặc không có: LiteAPI trả 400 (mã 4002 / 4015), giao diện coi là "không tìm thấy"
+    getHotel: build.query<HotelDetail, string>({
+      query: (hotelId) => ({ url: "/data/hotel", params: { hotelId } }),
+      transformResponse: (res: LiteResponse<HotelDetail>) => res.data,
+      keepUnusedDataFor: 60 * 60,
+    }),
+    // roomMapping: mỗi giá có mappedRoomId để ghép với phòng của getHotel (ảnh, giường, diện tích).
+    // Đã thử 28/12/2026: response nhẹ hơn ~4 lần (77 KB thay vì 311 KB) vì bỏ các giá không ghép được phòng
+    getHotelRates: build.query<HotelRates | null, HotelRatesArgs>({
+      query: ({ hotelId, ...args }) => ({
+        url: "/hotels/rates",
+        method: "POST",
+        data: { hotelIds: [hotelId], countryCode: "VN", currency: "VND", guestNationality: "VN", roomMapping: true, timeout: 8, ...args },
+      }),
+      // Hết phòng: HTTP 200 kèm error 2001, không có data → null
+      transformResponse: (res: RatesResponse) => res.data?.[0] ?? null,
+      keepUnusedDataFor: 5 * 60,
+    }),
+    getReviews: build.query<ReviewPage, ReviewArgs>({
+      query: (params) => ({ url: "/data/reviews", params }),
+      transformResponse: (res: ReviewListResponse) => ({ reviews: res.data ?? [], total: res.total ?? 0 }),
+      keepUnusedDataFor: 60 * 60,
+    }),
   }),
 });
 
-export const { useGetCitiesQuery, useGetHotelsQuery, useSearchRatesQuery } = liteApi;
+export const {
+  useGetCitiesQuery,
+  useGetHotelsQuery,
+  useSearchRatesQuery,
+  useGetHotelQuery,
+  useGetHotelRatesQuery,
+  useGetReviewsQuery,
+} = liteApi;

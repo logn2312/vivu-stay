@@ -80,3 +80,15 @@ export interface WishlistItem {
   hotelId: string;
   createdAt: string;
 }
+
+// Đánh giá hiển thị ở trang khách sạn: không lộ userId, kèm tên người viết
+export interface PublicReview {
+  id: string;
+  hotelId: string;
+  score: number;
+  headline: string;
+  pros: string;
+  cons: string;
+  createdAt: string;
+  author: { fullName: string; avatar: string; nationality: string };
+}
