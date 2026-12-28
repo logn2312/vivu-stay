@@ -1,10 +1,22 @@
 import { createAction } from "@reduxjs/toolkit";
 import { createApi } from "@reduxjs/toolkit/query/react";
 import type { ChangePasswordBody, ProfileValues } from "@/schemas/account";
+import type { DestinationUpdate, DestinationValues, UserCreateValues, UsersQuery, UserUpdateValues } from "@/schemas/admin";
 import type { LoginInput, RegisterBody } from "@/schemas/auth";
 import type { BookingLinkBody } from "@/schemas/booking";
 import type { ReviewBody, ReviewValues } from "@/schemas/review";
-import type { ApiResponse, BookingLink, Destination, LoginResponse, PublicReview, Review, User, WishlistItem } from "@/types/app";
+import type {
+  ApiResponse,
+  BookingLink,
+  Destination,
+  LoginResponse,
+  Paginated,
+  PublicReview,
+  Review,
+  User,
+  UserStatus,
+  WishlistItem,
+} from "@/types/app";
 import { axiosBaseQuery } from "./baseQuery";
 import { appHttp } from "./http";
 import { clearToken, getToken, setToken } from "./token";
@@ -80,6 +92,49 @@ export const appApi = createApi({
       query: () => ({ url: "/destinations" }),
       transformResponse: (res: ApiResponse<Destination[]>) => res.content,
       providesTags: ["Destination"],
+    }),
+    // Admin: thêm, sửa, chuyển vị trí, xoá. Làm mới danh sách ở trang chủ và trang quản trị
+    createDestination: build.mutation<Destination, DestinationValues>({
+      query: (body) => ({ url: "/destinations", method: "POST", data: body }),
+      transformResponse: (res: ApiResponse<Destination>) => res.content,
+      invalidatesTags: ["Destination"],
+    }),
+    updateDestination: build.mutation<Destination, { id: string; body: DestinationUpdate }>({
+      query: ({ id, body }) => ({ url: `/destinations/${encodeURIComponent(id)}`, method: "PUT", data: body }),
+      transformResponse: (res: ApiResponse<Destination>) => res.content,
+      invalidatesTags: ["Destination"],
+    }),
+    deleteDestination: build.mutation<null, string>({
+      query: (id) => ({ url: `/destinations/${encodeURIComponent(id)}`, method: "DELETE" }),
+      invalidatesTags: ["Destination"],
+    }),
+
+    // ===== Admin: người dùng =====
+    getUsers: build.query<Paginated<User>, UsersQuery>({
+      query: (params) => ({ url: "/users", params }),
+      transformResponse: (res: ApiResponse<Paginated<User>>) => res.content,
+      providesTags: [{ type: "User", id: "LIST" }],
+    }),
+    createUser: build.mutation<User, UserCreateValues>({
+      query: (body) => ({ url: "/users", method: "POST", data: body }),
+      transformResponse: (res: ApiResponse<User>) => res.content,
+      invalidatesTags: [{ type: "User", id: "LIST" }],
+    }),
+    // Đổi tên thì tên người viết ở các đánh giá cũng đổi, nên làm mới cả đánh giá
+    updateUser: build.mutation<User, { id: string; body: UserUpdateValues }>({
+      query: ({ id, body }) => ({ url: `/users/${encodeURIComponent(id)}`, method: "PUT", data: body }),
+      transformResponse: (res: ApiResponse<User>) => res.content,
+      invalidatesTags: [{ type: "User", id: "LIST" }, "Review"],
+    }),
+    setUserStatus: build.mutation<User, { id: string; status: UserStatus }>({
+      query: ({ id, status }) => ({ url: `/users/${encodeURIComponent(id)}/status`, method: "PATCH", data: { status } }),
+      transformResponse: (res: ApiResponse<User>) => res.content,
+      invalidatesTags: [{ type: "User", id: "LIST" }],
+    }),
+    // Xoá tài khoản thì Mock API xoá luôn đánh giá của người đó
+    deleteUser: build.mutation<null, string>({
+      query: (id) => ({ url: `/users/${encodeURIComponent(id)}`, method: "DELETE" }),
+      invalidatesTags: [{ type: "User", id: "LIST" }, "Review"],
     }),
 
     // ===== Yêu thích =====
@@ -180,6 +235,14 @@ export const {
   useUpdateAvatarMutation,
   useChangePasswordMutation,
   useGetDestinationsQuery,
+  useCreateDestinationMutation,
+  useUpdateDestinationMutation,
+  useDeleteDestinationMutation,
+  useGetUsersQuery,
+  useCreateUserMutation,
+  useUpdateUserMutation,
+  useSetUserStatusMutation,
+  useDeleteUserMutation,
   useGetWishlistQuery,
   useAddToWishlistMutation,
   useRemoveFromWishlistMutation,

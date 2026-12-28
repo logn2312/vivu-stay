@@ -54,6 +54,10 @@ const authSlice = createSlice({
           state.user = payload;
         },
       )
+      // Admin sửa chính tài khoản mình ở trang quản trị: header cũng đổi theo
+      .addMatcher(appApi.endpoints.updateUser.matchFulfilled, (state, { payload }) => {
+        if (state.user?.id === payload.id) state.user = payload;
+      })
       .addMatcher(appApi.endpoints.getMe.matchFulfilled, (state, { payload }) => {
         state.user = payload;
         state.status = "authenticated";

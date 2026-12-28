@@ -54,9 +54,9 @@ export const avatarBodySchema = z.object({
     .refine((v) => v === "" || /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(v), "Ảnh không hợp lệ"),
 });
 
-// File chọn từ máy (kiểm tra trước khi nén)
-export const AVATAR_TYPES = ["image/jpeg", "image/png", "image/webp"];
-export const AVATAR_MAX_BYTES = 2 * 1024 * 1024;
+// Ảnh tải lên từ máy (ảnh đại diện, ảnh điểm đến), kiểm tra trước khi nén (mục 7.12 báo cáo)
+export const IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp"];
+export const IMAGE_MAX_BYTES = 2 * 1024 * 1024;
 
 export type ProfileInput = z.input<typeof profileSchema>;
 export type ProfileValues = z.output<typeof profileSchema>;
