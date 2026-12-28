@@ -12,8 +12,9 @@ import Skeleton from "@/components/common/Skeleton";
 import HotelCard, { HotelCardSkeleton } from "@/components/hotel/HotelCard";
 import SearchBar from "@/components/search/SearchBar";
 import { useSearchParamsState } from "@/hooks/useSearchParamsState";
+import { useSlowLoading } from "@/hooks/useSlowLoading";
 import { cityLabel } from "@/lib/cityNames";
-import { formatDate, nightsBetween } from "@/lib/date";
+import { formatDate } from "@/lib/date";
 import { formatNumber } from "@/lib/format";
 import {
   applyFilters,
@@ -29,7 +30,7 @@ import {
   type SortKey,
   sortHotels,
 } from "@/lib/searchFilters";
-import { fromSearchParams } from "@/lib/searchParams";
+import { fromSearchParams, stayLabel } from "@/lib/searchParams";
 import { type SearchCriteria, searchSchema } from "@/schemas/search";
 import { useGetDestinationsQuery } from "@/services/appApi";
 import { type RatesArgs, useGetHotelsQuery, useSearchRatesQuery } from "@/services/liteApi";
@@ -47,7 +48,6 @@ const HotelMap = dynamic(() => import("@/components/map/HotelMap"), {
 
 // Tham số tìm kiếm (đổi thì gọi lại LiteAPI); phần còn lại của URL là bộ lọc, sắp xếp, trang
 const SEARCH_KEYS = ["city", "checkin", "checkout", "rooms", "adults", "children"];
-const SLOW_AFTER_MS = 8000;
 
 function toRatesArgs(c: SearchCriteria, freeCancel: boolean, breakfast: boolean): RatesArgs {
   return {
@@ -61,18 +61,6 @@ function toRatesArgs(c: SearchCriteria, freeCancel: boolean, breakfast: boolean)
   };
 }
 
-function stayLabel(c: SearchCriteria) {
-  const adults = c.rooms.reduce((sum, r) => sum + r.adults, 0);
-  const children = c.rooms.reduce((sum, r) => sum + r.children.length, 0);
-  return [
-    `${nightsBetween(c.checkin, c.checkout)} đêm`,
-    `${adults} người lớn`,
-    children > 0 && `${children} trẻ em`,
-    c.rooms.length > 1 && `${c.rooms.length} phòng`,
-  ]
-    .filter(Boolean)
-    .join(", ");
-}
 
 export default function SearchView() {
   // Ngày mặc định và kiểm tra "từ hôm nay" cần ngày hôm nay: chỉ render trên trình duyệt
@@ -132,15 +120,8 @@ export default function SearchView() {
   const loading = (rates.isFetching && !hotels) || (needFacilities && !facilityQuery.currentData && !facilityQuery.isError);
   const error = (rates.isError && !hotels ? rates.error : facilityQuery.isError ? facilityQuery.error : null) as AppError | null;
 
-  // Tìm giá thường 3–5 giây; quá 8 giây thì báo đang lâu hơn bình thường (mục 9.2 báo cáo)
-  const requestKey = JSON.stringify(ratesArgs);
-  const [slowKey, setSlowKey] = useState<string | null>(null);
-  useEffect(() => {
-    if (!loading) return;
-    const timer = setTimeout(() => setSlowKey(requestKey), SLOW_AFTER_MS);
-    return () => clearTimeout(timer);
-  }, [loading, requestKey]);
-  const slow = loading && slowKey === requestKey;
+  // Tìm giá thường 3–5 giây; quá 8 giây thì báo đang lâu hơn bình thường
+  const slow = useSlowLoading(loading, JSON.stringify(ratesArgs));
 
   const changeFilters = (patch: Parameters<typeof filterParams>[0]) => update(filterParams(patch));
   const resetFilters = () => update(Object.fromEntries(FILTER_PARAMS.map((k) => [k, null])));

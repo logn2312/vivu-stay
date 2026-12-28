@@ -23,6 +23,15 @@
   background: #dce3eb;
 }
 
+// Hai lớp (.photo .wish) để thắng style gốc của nút. z-index 2: nằm trên lớp phủ của
+// stretched-link (z-index 1), bấm tim không mở trang chi tiết
+.photo .wish {
+  position: absolute;
+  z-index: 2;
+  top: 0.75rem;
+  right: 0.75rem;
+}
+
 .img {
   object-fit: cover;
 

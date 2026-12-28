@@ -8,6 +8,7 @@ import { formatPrice } from "@/lib/format";
 import type { Destination } from "@/types/app";
 import type { Hotel } from "@/types/lite";
 import styles from "./HotelCard.module.scss";
+import WishlistButton from "./WishlistButton";
 
 // Hotel (từ /data/hotels) và SearchHotel (từ tìm giá) đều có đủ các trường này
 type HotelSummary = Pick<Hotel, "id" | "name" | "city" | "stars" | "rating" | "reviewCount" | "main_photo"> & { address?: string };
@@ -28,7 +29,6 @@ interface HotelCardProps {
   eager?: boolean; // thẻ đầu danh sách: tải ảnh ngay, không lazy (ảnh lớn nhất màn hình đầu)
 }
 
-// Thẻ "Chi tiết khách sạn" sẽ thêm nút tim yêu thích
 export default function HotelCard({ hotel, destinations, offer, query, layout = "grid", eager = false }: HotelCardProps) {
   const href = `/hotels/${hotel.id}${query ? `?${query}` : ""}`;
   return (
@@ -42,6 +42,7 @@ export default function HotelCard({ hotel, destinations, offer, query, layout = 
           sizes={layout === "list" ? "(min-width: 768px) 280px, 90vw" : "(min-width: 1200px) 290px, (min-width: 768px) 45vw, 90vw"}
           className={styles.img}
         />
+        <WishlistButton hotelId={hotel.id} hotelName={hotel.name} className={styles.wish} />
       </div>
       <div className={styles.body}>
         {/* Cả thẻ bấm được nhờ ::after của link phủ kín thẻ (stretched link) */}

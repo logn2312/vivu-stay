@@ -26,3 +26,35 @@ export function isValidISODate(value: string) {
 export function formatDate(date: string) {
   return dayjs(date).format("DD/MM/YYYY");
 }
+
+// "02:00 PM" → "14:00" (giờ nhận/trả phòng của LiteAPI). Sai định dạng thì trả nguyên văn
+export function to24h(time: string) {
+  const m = /^(\d{1,2}):(\d{2})\s*(AM|PM)$/i.exec(time.trim());
+  if (!m) return time.trim();
+  let hour = Number(m[1]) % 12;
+  if (m[3].toUpperCase() === "PM") hour += 12;
+  return `${String(hour).padStart(2, "0")}:${m[2]}`;
+}
+
+// Hạn huỷ của LiteAPI: "2027-01-11 10:00:00" theo giờ GMT, không có ký hiệu múi giờ.
+// Việt Nam là GMT+7 quanh năm (không đổi giờ mùa hè) nên cộng 7 tiếng là đủ, không cần plugin timezone.
+const VN_OFFSET_HOURS = 7;
+
+export function gmtToVietnam(cancelTime: string) {
+  const parsed = dayjs(cancelTime.replace(" ", "T") + "Z"); // thêm "Z" để dayjs hiểu là giờ GMT
+  if (!parsed.isValid()) return null;
+  // Đọc lại theo giờ GMT rồi cộng 7: kết quả không phụ thuộc múi giờ của máy đang mở trang
+  const utc = new Date(parsed.valueOf() + VN_OFFSET_HOURS * 60 * 60 * 1000);
+  const pad = (n: number) => String(n).padStart(2, "0");
+  return {
+    time: `${pad(utc.getUTCHours())}:${pad(utc.getUTCMinutes())}`,
+    date: `${pad(utc.getUTCDate())}/${pad(utc.getUTCMonth() + 1)}/${utc.getUTCFullYear()}`,
+    iso: parsed.toISOString(), // để so sánh thời điểm
+  };
+}
+
+// "2026-12-17T00:00:00Z" → "Tháng 12/2026"
+export function formatMonthYear(iso: string) {
+  const d = dayjs(iso);
+  return d.isValid() ? `Tháng ${d.format("M/YYYY")}` : "";
+}

@@ -8,6 +8,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { useLogout } from "@/hooks/useLogout";
 import AuthLink from "./AuthLink";
 import Logo from "./Logo";
+import NavPills from "./NavPills";
 import { accountLinks, mainLinks } from "./menuLinks";
 import UserMenu from "./UserMenu";
 import styles from "./Header.module.scss";
@@ -45,11 +46,7 @@ export default function Header() {
 
         <nav aria-label="Chính" className="ms-auto d-none d-lg-flex align-items-center gap-2">
           <div className={styles.pillNav}>
-            {mainLinks.map((link) => (
-              <Link key={link.href} href={link.href}>
-                {link.label}
-              </Link>
-            ))}
+            <NavPills />
           </div>
           {authArea}
         </nav>

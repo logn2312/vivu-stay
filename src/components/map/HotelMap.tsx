@@ -22,6 +22,8 @@ interface HotelMapProps {
   hotels: MapHotel[];
   query?: string; // gắn vào link sang trang chi tiết
   height?: string;
+  hideLink?: boolean; // trang chi tiết: popup không cần nút sang chính trang đó
+  scrollWheelZoom?: boolean; // tắt khi bản đồ nằm giữa trang dài: lăn chuột để cuộn trang, không zoom
 }
 
 // Ghim là một nhãn giá (divIcon = HTML thường), không dùng ảnh marker mặc định của Leaflet.
@@ -46,14 +48,14 @@ function FitBounds({ points }: { points: [number, number][] }) {
 }
 
 // Tải bằng next/dynamic { ssr: false }: Leaflet đọc window ngay khi import
-export default function HotelMap({ hotels, query, height = "70vh" }: HotelMapProps) {
+export default function HotelMap({ hotels, query, height = "70vh", hideLink = false, scrollWheelZoom = true }: HotelMapProps) {
   const located = useMemo(() => hotels.filter((h) => Number.isFinite(h.latitude) && Number.isFinite(h.longitude) && (h.latitude || h.longitude)), [hotels]);
   const points = useMemo(() => located.map((h) => [h.latitude, h.longitude] as [number, number]), [located]);
   const center = points[0] ?? [16.0544, 108.2022]; // chưa có ghim thì đặt ở Đà Nẵng
 
   return (
     <div className={styles.wrap} style={{ height }}>
-      <MapContainer center={center} zoom={13} className={styles.map} scrollWheelZoom>
+      <MapContainer center={center} zoom={13} className={styles.map} scrollWheelZoom={scrollWheelZoom}>
         <TileLayer
           attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
           url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
@@ -71,10 +73,12 @@ export default function HotelMap({ hotels, query, height = "70vh" }: HotelMapPro
                 )}
                 <strong>{h.name}</strong>
                 <span className="small text-body-secondary">Điểm {formatScore(h.rating)}</span>
-                {h.price && <span className="fw-bold">{formatPrice(h.price)}</span>}
-                <Link href={`/hotels/${h.id}${query ? `?${query}` : ""}`} className="btn btn-primary btn-sm mt-1">
-                  Xem phòng
-                </Link>
+                {!!h.price && <span className="fw-bold">{formatPrice(h.price)}</span>}
+                {!hideLink && (
+                  <Link href={`/hotels/${h.id}${query ? `?${query}` : ""}`} className="btn btn-primary btn-sm mt-1">
+                    Xem phòng
+                  </Link>
+                )}
               </div>
             </Popup>
           </Marker>
