@@ -5,7 +5,7 @@ import { useId, useRef, useState } from "react";
 import { toast } from "sonner";
 import Avatar from "@/components/common/Avatar";
 import { compressAvatar } from "@/lib/image";
-import { AVATAR_MAX_BYTES, AVATAR_MAX_LENGTH, AVATAR_TYPES } from "@/schemas/account";
+import { IMAGE_MAX_BYTES, AVATAR_MAX_LENGTH, IMAGE_TYPES } from "@/schemas/account";
 import { useUpdateAvatarMutation } from "@/services/appApi";
 import type { AppError, User } from "@/types/app";
 import styles from "./Account.module.scss";
@@ -24,8 +24,8 @@ export default function AvatarCard({ user }: { user: User }) {
     if (inputRef.current) inputRef.current.value = ""; // chọn lại đúng file cũ vẫn chạy onChange
     if (!file) return;
     setError(null);
-    if (!AVATAR_TYPES.includes(file.type)) return setError("Chỉ nhận ảnh JPG, PNG hoặc WEBP");
-    if (file.size > AVATAR_MAX_BYTES) return setError("Ảnh tối đa 2 MB");
+    if (!IMAGE_TYPES.includes(file.type)) return setError("Chỉ nhận ảnh JPG, PNG hoặc WEBP");
+    if (file.size > IMAGE_MAX_BYTES) return setError("Ảnh tối đa 2 MB");
     setProcessing(true);
     try {
       const dataUrl = await compressAvatar(file);
@@ -81,7 +81,7 @@ export default function AvatarCard({ user }: { user: User }) {
           ref={inputRef}
           id={`${ids}-file`}
           type="file"
-          accept={AVATAR_TYPES.join(",")}
+          accept={IMAGE_TYPES.join(",")}
           className="visually-hidden"
           aria-describedby={`${ids}-goi-y`}
           onChange={(e) => pick(e.target.files?.[0])}
