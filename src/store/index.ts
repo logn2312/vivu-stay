@@ -2,11 +2,13 @@ import { combineReducers, configureStore } from "@reduxjs/toolkit";
 import { appApi } from "@/services/appApi";
 import { liteApi } from "@/services/liteApi";
 import { authReducer } from "./authSlice";
+import { searchReducer } from "./searchSlice";
 
 // Ghép reducer một lần khi nạp file: combineReducers gọi Math.random(),
 // gọi trong lúc render thì Next không prerender được trang
 const rootReducer = combineReducers({
   auth: authReducer,
+  search: searchReducer,
   [liteApi.reducerPath]: liteApi.reducer,
   [appApi.reducerPath]: appApi.reducer,
 });

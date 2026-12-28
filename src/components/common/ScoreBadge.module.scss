@@ -1,0 +1,18 @@
+@use "../../styles/variables" as *;
+
+.wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.badge {
+  min-width: 2.4rem;
+  padding: 0.25rem 0.45rem;
+  border-radius: 8px 8px 8px 2px;
+  background: $link-color; // #3A6496: chữ trắng đạt 6,3:1
+  color: #fff;
+  text-align: center;
+}
