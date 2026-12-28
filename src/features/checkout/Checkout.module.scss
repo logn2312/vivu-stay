@@ -1,0 +1,577 @@
+@use "../../styles/variables" as *;
+@use "../../styles/mixins" as *;
+
+$lg: 992px;
+$md: 768px;
+
+// Thanh tổng tiền cố định ở đáy (mobile): chừa chỗ để không che footer, như trang khách sạn
+:global(body):has(.mobileBar) {
+  @media (max-width: $lg - 0.02px) {
+    padding-bottom: 5.5rem;
+  }
+}
+
+// ===== Thanh tiến trình =====
+.steps {
+  @include card-surface;
+  margin-bottom: 1.5rem;
+  padding: 1rem 1.25rem;
+
+  ol {
+    display: flex;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    display: flex;
+    flex: 1;
+    gap: 0.6rem;
+    align-items: center;
+    color: $body-secondary-color;
+
+    // Đường nối sang bước sau
+    &:not(:last-child)::after {
+      content: "";
+      flex: 1;
+      height: 2px;
+      margin-inline: 0.5rem;
+      background: $border-color;
+    }
+  }
+
+  // Mobile: chỉ còn 4 vạch, tên bước nằm ở dòng "Bước 2/4" phía trên
+  @media (max-width: $md - 0.02px) {
+    padding: 0.9rem 1rem;
+
+    li {
+      height: 4px;
+      border-radius: 2px;
+      background: $border-color;
+
+      &::after {
+        display: none;
+      }
+    }
+
+    .done,
+    .current {
+      background: $primary;
+    }
+
+    .stepDot,
+    .stepLabel {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
+}
+
+.stepsMobile {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.75rem;
+  align-items: baseline;
+  margin: 0 0 0.6rem;
+
+  small {
+    flex-basis: 100%;
+    color: $body-secondary-color;
+  }
+
+  strong {
+    font-size: 1.05rem;
+  }
+
+  span {
+    margin-left: auto;
+    color: $body-secondary-color;
+    font-size: 0.85rem;
+  }
+
+  @media (min-width: $md) {
+    display: none;
+  }
+}
+
+.stepDot {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid $border-color;
+  border-radius: 50%;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.done {
+  color: $body-color;
+
+  .stepDot {
+    border-color: $primary;
+    background: $primary;
+    color: #fff;
+  }
+
+  &::after {
+    background: $primary !important;
+  }
+}
+
+.current {
+  color: $body-color;
+  font-weight: 700;
+
+  .stepDot {
+    border-color: $dark;
+    background: $dark;
+    color: #fff;
+  }
+}
+
+// ===== Bố cục: form bên trái, tóm tắt bên phải (desktop); mobile tóm tắt lên trên =====
+.layout {
+  display: grid;
+  gap: 1.25rem;
+  align-items: start;
+
+  @media (min-width: $lg) {
+    grid-template-columns: minmax(0, 1fr) 24rem;
+    grid-template-areas: "main summary";
+    gap: 1.5rem;
+
+    .main {
+      grid-area: main;
+    }
+
+    .summary {
+      grid-area: summary;
+    }
+  }
+}
+
+.main {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.form {
+  display: grid;
+  gap: 1rem;
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(1.6rem, 3vw, 2.1rem);
+  font-weight: 800;
+
+  &:focus {
+    outline: none; // focus chỉ để trình đọc màn hình đọc tiêu đề mới, không phải chỗ bấm
+  }
+}
+
+.lead {
+  margin: -0.5rem 0 0.25rem;
+  color: $body-secondary-color;
+}
+
+.card {
+  @include card-surface;
+  padding: 1.25rem;
+
+  @media (min-width: $md) {
+    padding: 1.5rem;
+  }
+
+  > :last-child {
+    margin-bottom: 0;
+  }
+}
+
+.cardTitle {
+  margin: 0 0 0.35rem;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.cardLead {
+  margin-bottom: 1rem;
+  color: $body-secondary-color;
+  font-size: 0.875rem;
+}
+
+.cardHeadRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.fieldGrid {
+  display: grid;
+  gap: 0 1rem;
+
+  @media (min-width: $md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+// Họ tên hiện chữ hoa khi gõ (schema cũng đổi sang chữ hoa trước khi gửi)
+.upper input {
+  text-transform: uppercase;
+}
+
+.sameGuest {
+  padding: 0.75rem 1rem;
+  border-radius: $border-radius;
+  background: $page-bg;
+  font-weight: 600;
+}
+
+.counter {
+  margin-top: 0.35rem;
+  color: $body-secondary-color;
+  font-size: 0.8rem;
+  text-align: right;
+}
+
+.agree {
+  padding: 0 0.25rem;
+}
+
+.actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 0.5rem;
+
+  // Mobile: nút chính nằm ở thanh đáy, ở đây chỉ còn nút quay lại
+  @media (max-width: $lg - 0.02px) {
+    > :last-child {
+      display: none;
+    }
+  }
+}
+
+// ===== Bước xác nhận =====
+.hotelCard {
+  display: flex;
+  gap: 1.25rem;
+  align-items: flex-start;
+}
+
+.hotelPhoto {
+  flex: none;
+  width: 9rem;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  border-radius: $border-radius;
+  object-fit: cover;
+
+  @media (max-width: $md - 0.02px) {
+    width: 6rem;
+  }
+}
+
+.hotelInfo {
+  display: grid;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.roomList {
+  margin: 0 0 0.5rem;
+  padding: 0;
+  list-style: none;
+  font-weight: 600;
+}
+
+.facts {
+  display: grid;
+  gap: 0.9rem 1.5rem;
+  margin: 0;
+
+  @media (min-width: $md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  dt {
+    color: $body-secondary-color;
+    font-size: 0.8rem;
+    font-weight: 400;
+  }
+
+  dd {
+    margin: 0;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+  }
+}
+
+.factWide {
+  grid-column: 1 / -1;
+
+  dd {
+    font-weight: 600;
+    white-space: pre-line;
+  }
+}
+
+// ===== Thẻ tóm tắt =====
+.summary {
+  @include card-surface;
+  display: grid;
+  gap: 1rem;
+  padding: 1rem;
+
+  @media (min-width: $lg) {
+    position: sticky;
+    top: 1.5rem;
+    padding: 1.25rem;
+  }
+}
+
+.summaryHead {
+  display: flex;
+  gap: 0.9rem;
+  align-items: center;
+}
+
+.summaryPhoto {
+  flex: none;
+  width: 5rem;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  border-radius: $border-radius-sm;
+  object-fit: cover;
+
+  @media (min-width: $lg) {
+    width: 6rem;
+  }
+}
+
+.summaryHotel {
+  display: grid;
+  flex: 1;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.summaryName {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.summaryMuted {
+  margin: 0;
+  color: $body-secondary-color;
+  font-size: 0.875rem;
+}
+
+// Mobile: tổng tiền và nút "Chi tiết"; desktop luôn mở nên ẩn
+.summaryToggle {
+  display: grid;
+  justify-items: end;
+  gap: 0.1rem;
+  text-align: right;
+
+  @media (min-width: $lg) {
+    display: none;
+  }
+}
+
+.summaryBody {
+  display: none;
+  gap: 1rem;
+
+  @media (min-width: $lg) {
+    display: grid;
+  }
+}
+
+.summaryOpen {
+  display: grid;
+}
+
+.summaryDates {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding-top: 1rem;
+  border-top: 1px solid $border-color;
+
+  dt {
+    color: $body-secondary-color;
+    font-size: 0.8rem;
+    font-weight: 400;
+  }
+
+  dd {
+    display: grid;
+    margin: 0;
+  }
+
+  small {
+    color: $body-secondary-color;
+  }
+}
+
+.summaryRoom {
+  display: grid;
+  justify-items: start;
+  gap: 0.35rem;
+  padding-top: 1rem;
+  border-top: 1px solid $border-color;
+
+  span {
+    font-size: 0.9rem;
+  }
+}
+
+.tag {
+  padding: 0.15rem 0.6rem;
+  border-radius: 50rem;
+  background: #f1f3f5;
+  font-size: 0.8rem !important;
+  font-weight: 600;
+}
+
+.tagFree {
+  background: #dce8f5;
+  color: $link-color;
+}
+
+.summaryPrice {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0;
+  padding-top: 1rem;
+  border-top: 1px solid $border-color;
+
+  div {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  dt {
+    font-weight: 400;
+  }
+
+  dd {
+    margin: 0;
+    font-weight: 600;
+  }
+}
+
+.summaryTotal {
+  margin-top: 0.4rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid $border-color;
+
+  dt {
+    font-weight: 700 !important;
+  }
+
+  dd {
+    font-size: 1.4rem;
+    font-weight: 800 !important;
+  }
+}
+
+.priceNote {
+  color: $link-color;
+}
+
+.sandbox {
+  display: flex;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0.75rem 1rem;
+  border-radius: $border-radius;
+  background: #dce8f5;
+  color: $link-color;
+  font-size: 0.875rem;
+
+  span {
+    display: grid;
+  }
+}
+
+// ===== Hộp thoại đổi giá =====
+.priceDiff {
+  display: grid;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  padding: 1rem;
+  border-radius: $border-radius;
+  background: $page-bg;
+
+  div {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  dt {
+    font-weight: 400;
+  }
+
+  dd {
+    margin: 0;
+    font-weight: 600;
+  }
+}
+
+.priceDiffNew {
+  dt,
+  dd {
+    font-size: 1.1rem;
+    font-weight: 800 !important;
+  }
+}
+
+// ===== Thanh đáy mobile =====
+.mobileBar {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1020;
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1rem calc(0.75rem + env(safe-area-inset-bottom));
+  border-top: 1px solid $border-color;
+  background: #fff;
+
+  div {
+    display: grid;
+  }
+
+  small {
+    color: $body-secondary-color;
+  }
+
+  strong {
+    font-size: 1.2rem;
+    font-weight: 800;
+  }
+
+  @media (min-width: $lg) {
+    display: none;
+  }
+}

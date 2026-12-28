@@ -34,6 +34,7 @@ export interface Paginated<T> {
 export interface AppError {
   status: number; // 0 khi không có phản hồi từ máy chủ
   message: string;
+  code?: number; // mã lỗi riêng của LiteAPI, ví dụ 4005: đã có đơn với clientReference này
 }
 
 export interface LoginResponse {
@@ -55,6 +56,12 @@ export interface Review {
   createdAt: string;
 }
 
+export interface BookingOccupancy {
+  adults: number;
+  childrenAges: number[];
+}
+
+// Liên kết đơn LiteAPI ↔ tài khoản. Lưu thêm số khách từng phòng vì sandbox trả số khách lệch phòng
 export interface BookingLink {
   bookingId: string;
   userId: string;
@@ -62,6 +69,7 @@ export interface BookingLink {
   hotelName: string;
   checkin: string;
   checkout: string;
+  occupancies: BookingOccupancy[];
   createdAt: string;
 }
 

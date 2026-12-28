@@ -35,7 +35,9 @@ export function toAppError(error: unknown): AppError {
   const mockMessage = typeof data?.statusCode === "number" ? data.message : undefined;
   const message =
     mockMessage ?? LITE_MESSAGES[status] ?? (status >= 500 ? "Máy chủ đang gặp sự cố" : "Đã có lỗi xảy ra");
-  return { status, message };
+  // LiteAPI: { error: { code: 4005, message } }. Giữ mã để màn hình xử lý riêng từng trường hợp
+  const code = typeof data?.error?.code === "number" ? data.error.code : undefined;
+  return code === undefined ? { status, message } : { status, message, code };
 }
 
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));

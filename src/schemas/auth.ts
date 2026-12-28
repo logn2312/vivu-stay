@@ -3,15 +3,22 @@ import { z } from "zod";
 // Luật theo mục 7.12 báo cáo. Form và Mock API dùng chung một schema,
 // nên dữ liệu sai bị chặn ở cả hai phía với cùng một thông báo.
 
-const email = z
+// Dùng chung cho đăng ký, hồ sơ, form đặt phòng
+export const emailSchema = z
   .string()
   .trim()
   .toLowerCase()
   .min(1, "Vui lòng nhập email")
   .pipe(z.email("Email chưa đúng định dạng"));
 
+export const phoneSchema = z
+  .string()
+  .overwrite((v) => v.replace(/[\s.]/g, "")) // cho phép gõ "0901 234 567"
+  .min(1, "Vui lòng nhập số điện thoại")
+  .regex(/^(0|\+84)\d{9}$/, "Số điện thoại gồm 0 hoặc +84 và 9 chữ số");
+
 export const loginSchema = z.object({
-  email,
+  email: emailSchema,
   password: z.string().min(1, "Vui lòng nhập mật khẩu"),
 });
 
@@ -24,12 +31,8 @@ export const registerBodySchema = z.object({
     .min(2, "Họ tên cần ít nhất 2 ký tự")
     .max(50, "Họ tên tối đa 50 ký tự")
     .regex(/^[\p{L} ]+$/u, "Họ tên chỉ gồm chữ cái và khoảng trắng"),
-  email,
-  phone: z
-    .string()
-    .overwrite((v) => v.replace(/[\s.]/g, "")) // cho phép gõ "0901 234 567"
-    .min(1, "Vui lòng nhập số điện thoại")
-    .regex(/^(0|\+84)\d{9}$/, "Số điện thoại gồm 0 hoặc +84 và 9 chữ số"),
+  email: emailSchema,
+  phone: phoneSchema,
   password: z
     .string()
     .min(1, "Vui lòng nhập mật khẩu")

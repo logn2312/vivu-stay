@@ -2,6 +2,7 @@ import { combineReducers, configureStore } from "@reduxjs/toolkit";
 import { appApi } from "@/services/appApi";
 import { liteApi } from "@/services/liteApi";
 import { authReducer } from "./authSlice";
+import { checkoutReducer } from "./checkoutSlice";
 import { searchReducer } from "./searchSlice";
 
 // Ghép reducer một lần khi nạp file: combineReducers gọi Math.random(),
@@ -9,6 +10,7 @@ import { searchReducer } from "./searchSlice";
 const rootReducer = combineReducers({
   auth: authReducer,
   search: searchReducer,
+  checkout: checkoutReducer,
   [liteApi.reducerPath]: liteApi.reducer,
   [appApi.reducerPath]: appApi.reducer,
 });
