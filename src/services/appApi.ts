@@ -1,8 +1,10 @@
 import { createAction } from "@reduxjs/toolkit";
 import { createApi } from "@reduxjs/toolkit/query/react";
+import type { ChangePasswordBody, ProfileValues } from "@/schemas/account";
 import type { LoginInput, RegisterBody } from "@/schemas/auth";
 import type { BookingLinkBody } from "@/schemas/booking";
-import type { ApiResponse, BookingLink, Destination, LoginResponse, PublicReview, User, WishlistItem } from "@/types/app";
+import type { ReviewBody, ReviewValues } from "@/schemas/review";
+import type { ApiResponse, BookingLink, Destination, LoginResponse, PublicReview, Review, User, WishlistItem } from "@/types/app";
 import { axiosBaseQuery } from "./baseQuery";
 import { appHttp } from "./http";
 import { clearToken, getToken, setToken } from "./token";
@@ -58,6 +60,19 @@ export const appApi = createApi({
       query: () => ({ url: "/auth/me" }),
       transformResponse: (res: ApiResponse<User>) => res.content,
       providesTags: ["Me"],
+    }),
+
+    // ===== Tài khoản: authSlice nghe matchFulfilled để header đổi tên, ảnh ngay =====
+    updateProfile: build.mutation<User, ProfileValues>({
+      query: (body) => ({ url: "/me", method: "PUT", data: body }),
+      transformResponse: (res: ApiResponse<User>) => res.content,
+    }),
+    updateAvatar: build.mutation<User, string>({
+      query: (avatar) => ({ url: "/me/avatar", method: "POST", data: { avatar } }), // "" = xoá ảnh
+      transformResponse: (res: ApiResponse<User>) => res.content,
+    }),
+    changePassword: build.mutation<null, ChangePasswordBody>({
+      query: (body) => ({ url: "/me/password", method: "PUT", data: body }),
     }),
 
     // ===== Điểm đến =====
@@ -116,7 +131,15 @@ export const appApi = createApi({
     saveMyBooking: build.mutation<BookingLink, BookingLinkBody>({
       query: (body) => ({ url: "/my-bookings", method: "POST", data: body }),
       transformResponse: (res: ApiResponse<BookingLink>) => res.content,
-      invalidatesTags: ["BookingLink"],
+      // Mock API gỡ luôn đánh giá của đơn đã huỷ nên làm mới cả đánh giá
+      invalidatesTags: (result) => ["BookingLink", { type: "Review", id: "MINE" }, ...(result ? [{ type: "Review" as const, id: result.hotelId }] : [])],
+    }),
+    // Ghi lại là đơn đã huỷ (sau khi LiteAPI huỷ xong): Mock API không cho đánh giá đơn đã huỷ
+    markBookingCancelled: build.mutation<BookingLink, string>({
+      query: (bookingId) => ({ url: `/my-bookings/${encodeURIComponent(bookingId)}/cancelled`, method: "PATCH" }),
+      transformResponse: (res: ApiResponse<BookingLink>) => res.content,
+      // Mock API gỡ luôn đánh giá của đơn đã huỷ nên làm mới cả đánh giá
+      invalidatesTags: (result) => ["BookingLink", { type: "Review", id: "MINE" }, ...(result ? [{ type: "Review" as const, id: result.hotelId }] : [])],
     }),
 
     // ===== Đánh giá =====
@@ -124,6 +147,26 @@ export const appApi = createApi({
       query: (hotelId) => ({ url: "/reviews", params: { hotelId } }),
       transformResponse: (res: ApiResponse<PublicReview[]>) => res.content,
       providesTags: (_result, _error, hotelId) => [{ type: "Review", id: hotelId }],
+    }),
+    getMyReviews: build.query<Review[], void>({
+      query: () => ({ url: "/my-reviews" }),
+      transformResponse: (res: ApiResponse<Review[]>) => res.content,
+      providesTags: [{ type: "Review", id: "MINE" }],
+    }),
+    // Viết / sửa / xoá: làm mới đánh giá của mình và đánh giá ở trang khách sạn đó
+    createReview: build.mutation<Review, ReviewBody>({
+      query: (body) => ({ url: "/reviews", method: "POST", data: body }),
+      transformResponse: (res: ApiResponse<Review>) => res.content,
+      invalidatesTags: (result) => [{ type: "Review", id: "MINE" }, ...(result ? [{ type: "Review" as const, id: result.hotelId }] : [])],
+    }),
+    updateReview: build.mutation<Review, { id: string; body: ReviewValues }>({
+      query: ({ id, body }) => ({ url: `/reviews/${encodeURIComponent(id)}`, method: "PUT", data: body }),
+      transformResponse: (res: ApiResponse<Review>) => res.content,
+      invalidatesTags: (result) => [{ type: "Review", id: "MINE" }, ...(result ? [{ type: "Review" as const, id: result.hotelId }] : [])],
+    }),
+    deleteReview: build.mutation<null, { id: string; hotelId: string }>({
+      query: ({ id }) => ({ url: `/reviews/${encodeURIComponent(id)}`, method: "DELETE" }),
+      invalidatesTags: (_result, _error, { hotelId }) => [{ type: "Review", id: "MINE" }, { type: "Review", id: hotelId }],
     }),
   }),
 });
@@ -133,6 +176,9 @@ export const {
   useRegisterMutation,
   useLogoutMutation,
   useGetMeQuery,
+  useUpdateProfileMutation,
+  useUpdateAvatarMutation,
+  useChangePasswordMutation,
   useGetDestinationsQuery,
   useGetWishlistQuery,
   useAddToWishlistMutation,
@@ -140,4 +186,9 @@ export const {
   useGetHotelReviewsQuery,
   useGetMyBookingsQuery,
   useSaveMyBookingMutation,
+  useMarkBookingCancelledMutation,
+  useGetMyReviewsQuery,
+  useCreateReviewMutation,
+  useUpdateReviewMutation,
+  useDeleteReviewMutation,
 } = appApi;

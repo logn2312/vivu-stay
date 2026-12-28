@@ -56,23 +56,6 @@ $md: 768px;
   font-weight: 800;
 }
 
-.status {
-  padding: 0.25rem 0.75rem;
-  border-radius: 50rem;
-  font-size: 0.85rem;
-  font-weight: 700;
-}
-
-.statusOk {
-  background: #e5f3ea;
-  color: $success;
-}
-
-.statusCancel {
-  background: #f8e3e3;
-  color: $danger;
-}
-
 .layout {
   display: grid;
   gap: 1.25rem;
@@ -226,4 +209,196 @@ $md: 768px;
     font-size: 1.4rem;
     font-weight: 800 !important;
   }
+}
+
+// Cột phải: Thanh toán + Cần thay đổi?
+.side {
+  display: grid;
+  gap: 1rem;
+}
+
+.cancelled {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  margin-bottom: 1.25rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid #efc6c6;
+  border-radius: $card-border-radius;
+  background: #fbeeee;
+
+  > i {
+    color: $danger;
+    font-size: 1.4rem;
+    line-height: 1.2;
+  }
+
+  p {
+    margin: 0;
+  }
+}
+
+.changeActions {
+  display: grid;
+  gap: 0.6rem;
+}
+
+// Hộp "Phí huỷ dự kiến / Số tiền hoàn lại" trong hộp thoại huỷ (wireframe 06)
+.estimate {
+  margin: 1rem 0;
+  padding: 1rem 1.25rem;
+  border-radius: $border-radius;
+  background: #eef3f9;
+
+  dl {
+    display: grid;
+    gap: 0.5rem;
+    margin: 0 0 0.75rem;
+  }
+
+  dl div {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  dt {
+    font-weight: 400;
+  }
+
+  dd {
+    margin: 0;
+    font-weight: 700;
+  }
+
+  p {
+    margin: 0;
+    color: $link-color;
+    font-size: 0.875rem;
+  }
+}
+
+.estimateRefund {
+  dt,
+  dd {
+    font-size: 1.1rem;
+    font-weight: 700 !important;
+  }
+}
+
+// Form sửa thông tin khách
+.fieldset {
+  margin-bottom: 1rem;
+
+  legend {
+    margin-bottom: 0.5rem;
+    font-size: 1rem;
+    font-weight: 700;
+  }
+}
+
+.fieldGrid {
+  display: grid;
+  gap: 0 1rem;
+
+  @media (min-width: $md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+// Họ tên gửi cho khách sạn viết hoa như trên giấy tờ
+.upper input {
+  text-transform: uppercase;
+}
+
+// Chọn điểm 1–10: radio thật (bàn phím, trình đọc màn hình) trông như nút tròn
+.scores {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.5rem;
+
+  @media (min-width: $md) {
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+  }
+}
+
+.score {
+  position: relative;
+
+  input {
+    position: absolute;
+    opacity: 0;
+    inset: 0;
+    cursor: pointer;
+  }
+
+  span {
+    display: grid;
+    place-items: center;
+    height: 2.75rem;
+    border: 1px solid $border-color;
+    border-radius: 50rem;
+    font-weight: 700;
+  }
+
+  input:hover + span {
+    border-color: $dark;
+  }
+
+  input:checked + span {
+    border-color: $dark;
+    background: $dark;
+    color: #fff;
+  }
+
+  input:focus-visible + span {
+    outline: 2px solid $link-color;
+    outline-offset: 2px;
+  }
+}
+
+.myReview {
+  display: grid;
+  gap: 0.6rem;
+
+  p {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+}
+
+.myReviewHead {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+
+  div {
+    display: grid;
+  }
+}
+
+.myScore {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: $border-radius-sm;
+  background: $link-color; // chữ trắng trên $primary chỉ đạt 4.0:1
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
+.reviewActions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.reviewPrompt {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  align-items: center;
+  justify-content: space-between;
 }

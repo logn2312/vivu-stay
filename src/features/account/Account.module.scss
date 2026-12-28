@@ -1,0 +1,281 @@
+@use "../../styles/variables" as *;
+@use "../../styles/mixins" as *;
+
+$lg: 992px;
+$md: 768px;
+
+.title {
+  margin: 0 0 1.25rem;
+  font-size: clamp(1.6rem, 3vw, 2.1rem);
+  font-weight: 800;
+}
+
+.layout {
+  display: grid;
+  gap: 1rem;
+  align-items: start;
+
+  @media (min-width: $lg) {
+    grid-template-columns: 17.5rem minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+}
+
+.main {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+
+  @media (min-width: $lg) {
+    gap: 1.25rem;
+  }
+}
+
+.card {
+  @include card-surface;
+  padding: 1.25rem;
+  // Bấm "Hồ sơ" / "Đổi mật khẩu" nhảy tới khối: chừa khoảng trên để không dính sát mép
+  scroll-margin-top: 1.5rem;
+
+  @media (min-width: $md) {
+    padding: 1.5rem;
+  }
+}
+
+.cardTitle {
+  margin: 0 0 1rem;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.muted {
+  margin: 0;
+  color: $body-secondary-color;
+  font-size: 0.875rem;
+}
+
+// ===== Menu bên trái (desktop) =====
+.sidebar {
+  display: none;
+
+  @media (min-width: $lg) {
+    position: sticky;
+    top: 1.5rem;
+    display: grid;
+    gap: 1rem;
+  }
+}
+
+.identity {
+  display: grid;
+  justify-items: center;
+  gap: 0.75rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid $border-color;
+  text-align: center;
+
+  div {
+    display: grid;
+    min-width: 0;
+  }
+}
+
+.name {
+  font-size: 1.1rem;
+}
+
+.email {
+  color: $body-secondary-color;
+  font-size: 0.85rem;
+  overflow-wrap: anywhere;
+}
+
+.nav ul {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav a,
+.logout {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  width: 100%;
+  padding: 0.7rem 1rem;
+  border: 0;
+  border-radius: 50rem;
+  background: none;
+  color: $body-color;
+  font-weight: 500;
+  text-align: left;
+  text-decoration: none;
+
+  &:hover {
+    background: $page-bg;
+  }
+}
+
+.logout {
+  border-top: 1px solid $border-color;
+  border-radius: 0;
+  padding-top: 1rem;
+  color: $danger;
+
+  &:hover {
+    border-radius: 0 0 $border-radius $border-radius;
+  }
+}
+
+// Mobile: nút Đăng xuất dưới cùng; desktop đã có trong menu bên trái
+.mobileLogout {
+  border-top: 0;
+  padding-left: 0;
+
+  @media (min-width: $lg) {
+    display: none;
+  }
+}
+
+// ===== Mobile: hai nút nhảy tới khối =====
+.jump {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 0.25rem;
+  border: 1px solid $border-color;
+  border-radius: 50rem;
+  background: #fff;
+
+  a {
+    padding: 0.6rem;
+    border-radius: 50rem;
+    color: $body-color;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+
+    &:first-child {
+      background: $dark;
+      color: #fff;
+    }
+  }
+
+  @media (min-width: $lg) {
+    display: none;
+  }
+}
+
+// ===== Ảnh đại diện =====
+.avatarCard {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 1rem 1.25rem;
+  align-items: center;
+
+  @media (min-width: $md) {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+
+  .cardTitle {
+    margin-bottom: 0.25rem;
+  }
+}
+
+.avatarPreview {
+  display: grid;
+  place-items: center;
+}
+
+.previewImage {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.avatarText {
+  display: grid;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.mobileIdentity {
+  display: grid;
+  margin: 0 0 0.5rem;
+
+  span {
+    color: $body-secondary-color;
+    font-size: 0.85rem;
+    overflow-wrap: anywhere;
+  }
+
+  @media (min-width: $lg) {
+    display: none;
+  }
+}
+
+.previewNote {
+  margin: 0;
+  color: $link-color;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.avatarActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  grid-column: 1 / -1;
+
+  @media (min-width: $md) {
+    grid-column: auto;
+    justify-content: flex-end;
+  }
+
+  // Ô chọn file ẩn đi nhưng vẫn nhận focus: viền focus hiện trên nút "Chọn ảnh"
+  input:focus-visible + label {
+    outline: 2px solid $link-color;
+    outline-offset: 2px;
+  }
+}
+
+// ===== Form =====
+.fieldGrid {
+  display: grid;
+  gap: 0 1rem;
+
+  @media (min-width: $md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.passwordGrid {
+  display: grid;
+  gap: 0 1rem;
+
+  @media (min-width: $md) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.select {
+  min-height: 48px;
+}
+
+.formActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  align-items: center;
+  justify-content: space-between;
+
+  button {
+    margin-left: auto;
+
+    @media (max-width: $md - 0.02px) {
+      width: 100%;
+    }
+  }
+}

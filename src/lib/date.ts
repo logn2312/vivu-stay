@@ -40,8 +40,10 @@ export function to24h(time: string) {
 // Việt Nam là GMT+7 quanh năm (không đổi giờ mùa hè) nên cộng 7 tiếng là đủ, không cần plugin timezone.
 const VN_OFFSET_HOURS = 7;
 
+// Nhận cả "2027-01-11 10:00:00" (cancelTime: GMT không ghi múi giờ) lẫn "2026-12-28T07:53:02Z" (cancelledAt)
 export function gmtToVietnam(cancelTime: string) {
-  const parsed = dayjs(cancelTime.replace(" ", "T") + "Z"); // thêm "Z" để dayjs hiểu là giờ GMT
+  const text = cancelTime.replace(" ", "T");
+  const parsed = dayjs(/(Z|[+-]\d\d:\d\d)$/.test(text) ? text : text + "Z"); // không ghi múi giờ thì thêm "Z" để hiểu là GMT
   if (!parsed.isValid()) return null;
   // Đọc lại theo giờ GMT rồi cộng 7: kết quả không phụ thuộc múi giờ của máy đang mở trang
   const utc = new Date(parsed.valueOf() + VN_OFFSET_HOURS * 60 * 60 * 1000);

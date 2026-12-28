@@ -1,0 +1,21 @@
+@use "../../styles/variables" as *;
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.7rem;
+  border-radius: 50rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.ok {
+  background: #e5f3ea;
+  color: $success;
+}
+
+.cancel {
+  background: #f8e3e3;
+  color: $danger;
+}

@@ -4,7 +4,7 @@ import { emailSchema, phoneSchema } from "./auth";
 // Form đặt phòng, luật theo mục 7.12 báo cáo.
 // Họ tên gửi sang khách sạn nên viết hoa, gộp khoảng trắng; khuyến nghị không dấu như trên giấy tờ
 // (không bắt buộc: tên có dấu vẫn hợp lệ).
-function nameField(emptyMessage: string) {
+export function nameField(emptyMessage: string) {
   return z
     .string()
     .trim()
