@@ -48,3 +48,11 @@
     outline-offset: -4px;
   }
 }
+
+// TextAreaField: lỗi/gợi ý bên trái, bộ đếm ký tự bên phải
+.meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 0.25rem;
+}

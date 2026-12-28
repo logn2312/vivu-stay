@@ -9,8 +9,9 @@ export interface User {
   fullName: string;
   email: string;
   phone: string;
-  nationality: string;
-  avatar: string;
+  nationality: string; // mã quốc gia ISO 2 chữ, dùng làm guestNationality khi tìm giá
+  birthday?: string; // "1998-08-15"; tài khoản cũ có thể chưa có
+  avatar: string; // data URL ảnh đã nén, chuỗi rỗng nếu chưa có
   role: Role;
   status: UserStatus;
   createdAt: string;
@@ -52,8 +53,9 @@ export interface Review {
   headline: string;
   pros: string;
   cons: string;
-  hidden: boolean;
+  hidden: boolean; // admin ẩn thì không hiện ở trang khách sạn
   createdAt: string;
+  updatedAt?: string;
 }
 
 export interface BookingOccupancy {
@@ -71,6 +73,7 @@ export interface BookingLink {
   checkout: string;
   occupancies: BookingOccupancy[];
   createdAt: string;
+  cancelledAt?: string; // ghi lại khi huỷ: Mock API dựa vào đây để không cho đánh giá đơn đã huỷ
 }
 
 export interface Destination {

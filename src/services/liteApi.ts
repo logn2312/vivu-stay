@@ -1,8 +1,12 @@
 import { createApi } from "@reduxjs/toolkit/query/react";
+import type { AppError } from "@/types/app";
 import type {
+  AmendRequest,
+  AmendResult,
   BoardType,
   Booking,
   BookRequest,
+  CancelResult,
   City,
   Hotel,
   HotelDetail,
@@ -41,6 +45,7 @@ export interface RatesArgs {
   occupancies: Occupancy[];
   refundableRatesOnly?: boolean;
   boardType?: BoardType;
+  guestNationality?: string; // quốc tịch trong hồ sơ; không có thì "VN"
 }
 
 // Giá mọi phòng của một khách sạn (trang chi tiết)
@@ -49,6 +54,13 @@ export interface HotelRatesArgs {
   checkin: string;
   checkout: string;
   occupancies: Occupancy[];
+  guestNationality?: string;
+}
+
+// Nhiều đơn một lần (trang Chuyến đi): đơn nào tải lỗi thì ghi lại, các đơn khác vẫn hiện
+export interface BookingList {
+  bookings: Booking[];
+  failed: string[];
 }
 
 export interface ReviewArgs {
@@ -198,6 +210,41 @@ export const liteApi = createApi({
       providesTags: (_result, _error, bookingId) => [{ type: "Booking", id: bookingId }],
       keepUnusedDataFor: 60,
     }),
+    // LiteAPI không có "lấy nhiều đơn theo mã" (GET /bookings bắt buộc guestId hoặc clientReference),
+    // nên gọi GET /bookings/{id} cho từng mã. Mỗi lượt 4 request để không vượt 5 request/giây của sandbox
+    getBookings: build.query<BookingList, string[]>({
+      async queryFn(ids, _api, _extra, baseQuery) {
+        const bookings: Booking[] = [];
+        const failed: string[] = [];
+        let lastError: AppError | undefined;
+        for (let i = 0; i < ids.length; i += 4) {
+          const batch = ids.slice(i, i + 4);
+          const results = await Promise.all(batch.map((id) => baseQuery({ url: `/bookings/${encodeURIComponent(id)}` })));
+          results.forEach((r, j) => {
+            if (r.error) {
+              failed.push(batch[j]);
+              lastError = r.error as AppError;
+            } else bookings.push((r.data as LiteResponse<Booking>).data);
+          });
+        }
+        // Lỗi hết (thường là mất mạng) thì báo lỗi cả trang; lỗi vài đơn thì vẫn hiện phần còn lại
+        if (ids.length > 0 && failed.length === ids.length && lastError) return { error: lastError };
+        return { data: { bookings, failed } };
+      },
+      providesTags: (_result, _error, ids) => ids.map((id) => ({ type: "Booking" as const, id })),
+      keepUnusedDataFor: 60,
+    }),
+    // Huỷ đơn. Huỷ lại đơn đã huỷ vẫn trả 200 cùng kết quả, nên bấm hai lần không gây lỗi
+    cancelBooking: build.mutation<CancelResult, string>({
+      query: (bookingId) => ({ url: `/bookings/${encodeURIComponent(bookingId)}`, method: "PUT" }),
+      transformResponse: (res: LiteResponse<CancelResult>) => res.data,
+      invalidatesTags: (_result, _error, bookingId) => [{ type: "Booking", id: bookingId }],
+    }),
+    // Sửa tên, email người đặt và tên khách từng phòng (xem ghi chú ở AmendRequest)
+    amendBooking: build.mutation<AmendResult, { bookingId: string; body: AmendRequest }>({
+      query: ({ bookingId, body }) => ({ url: `/bookings/${encodeURIComponent(bookingId)}/amend`, method: "PUT", data: body }),
+      invalidatesTags: (_result, _error, { bookingId }) => [{ type: "Booking", id: bookingId }],
+    }),
   }),
 });
 
@@ -212,4 +259,7 @@ export const {
   useBookMutation,
   useLazyFindBookingByReferenceQuery,
   useGetBookingQuery,
+  useGetBookingsQuery,
+  useCancelBookingMutation,
+  useAmendBookingMutation,
 } = liteApi;

@@ -11,6 +11,7 @@ import ErrorState from "@/components/common/ErrorState";
 import Skeleton from "@/components/common/Skeleton";
 import StarRating from "@/components/common/StarRating";
 import WishlistButton from "@/components/hotel/WishlistButton";
+import { useGuestNationality } from "@/hooks/useGuestNationality";
 import { useSearchParamsState } from "@/hooks/useSearchParamsState";
 import { useSlowLoading } from "@/hooks/useSlowLoading";
 import { cityLabel } from "@/lib/cityNames";
@@ -67,9 +68,11 @@ export default function HotelDetailView() {
   const criteria = parsed.success ? parsed.data : null;
 
   // 3. Giá mọi phòng: gọi song song với bước 1, không phải chờ thông tin khách sạn
+  const guestNationality = useGuestNationality();
   const ratesArgs = criteria
     ? {
         hotelId,
+        guestNationality,
         checkin: criteria.checkin,
         checkout: criteria.checkout,
         occupancies: criteria.rooms.map((r) => (r.children.length ? { adults: r.adults, children: r.children } : { adults: r.adults })),

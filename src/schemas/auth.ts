@@ -22,25 +22,31 @@ export const loginSchema = z.object({
   password: z.string().min(1, "Vui lòng nhập mật khẩu"),
 });
 
+// Dùng chung cho đăng ký và hồ sơ
+export const fullNameSchema = z
+  .string()
+  .trim()
+  .overwrite((v) => v.replace(/\s+/g, " ")) // gộp nhiều khoảng trắng liền nhau
+  .min(2, "Họ tên cần ít nhất 2 ký tự")
+  .max(50, "Họ tên tối đa 50 ký tự")
+  .regex(/^[\p{L} ]+$/u, "Họ tên chỉ gồm chữ cái và khoảng trắng");
+
+// Dùng chung cho đăng ký và đổi mật khẩu
+export const passwordSchema = z
+  .string()
+  .min(1, "Vui lòng nhập mật khẩu")
+  .min(8, "Mật khẩu cần ít nhất 8 ký tự")
+  .max(32, "Mật khẩu tối đa 32 ký tự")
+  .regex(/[a-z]/, "Mật khẩu cần có chữ thường")
+  .regex(/[A-Z]/, "Mật khẩu cần có chữ hoa")
+  .regex(/\d/, "Mật khẩu cần có số");
+
 // Dữ liệu gửi lên POST /auth/register (không có ô xác nhận mật khẩu)
 export const registerBodySchema = z.object({
-  fullName: z
-    .string()
-    .trim()
-    .overwrite((v) => v.replace(/\s+/g, " ")) // gộp nhiều khoảng trắng liền nhau
-    .min(2, "Họ tên cần ít nhất 2 ký tự")
-    .max(50, "Họ tên tối đa 50 ký tự")
-    .regex(/^[\p{L} ]+$/u, "Họ tên chỉ gồm chữ cái và khoảng trắng"),
+  fullName: fullNameSchema,
   email: emailSchema,
   phone: phoneSchema,
-  password: z
-    .string()
-    .min(1, "Vui lòng nhập mật khẩu")
-    .min(8, "Mật khẩu cần ít nhất 8 ký tự")
-    .max(32, "Mật khẩu tối đa 32 ký tự")
-    .regex(/[a-z]/, "Mật khẩu cần có chữ thường")
-    .regex(/[A-Z]/, "Mật khẩu cần có chữ hoa")
-    .regex(/\d/, "Mật khẩu cần có số"),
+  password: passwordSchema,
 });
 
 // Form đăng ký = dữ liệu gửi lên + ô xác nhận mật khẩu

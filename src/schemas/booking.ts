@@ -1,5 +1,7 @@
 import { z } from "zod";
 import { isValidISODate } from "@/lib/date";
+import { emailSchema } from "./auth";
+import { nameField } from "./checkout";
 import { hotelIdSchema } from "./wishlist";
 
 // Mã đơn LiteAPI, ví dụ "vXFMIVnIq", "ZVj57Pwg_"
@@ -29,3 +31,19 @@ export const bookingLinkBodySchema = z.object({
 });
 
 export type BookingLinkBody = z.infer<typeof bookingLinkBodySchema>;
+
+// Form "Sửa thông tin khách" (PUT /bookings/{id}/amend). LiteAPI không kiểm tra gì, nên luật như lúc đặt phòng.
+// Không có số điện thoại người đặt: LiteAPI không đổi được (đã thử 28/12/2026)
+export const amendSchema = z.object({
+  holder: z.object({
+    lastName: nameField("Vui lòng nhập họ"),
+    firstName: nameField("Vui lòng nhập tên đệm và tên"),
+    email: emailSchema,
+  }),
+  guests: z
+    .array(z.object({ lastName: nameField("Vui lòng nhập họ của khách"), firstName: nameField("Vui lòng nhập tên đệm và tên của khách") }))
+    .min(1),
+});
+
+export type AmendInput = z.input<typeof amendSchema>;
+export type AmendValues = z.output<typeof amendSchema>;

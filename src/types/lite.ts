@@ -354,10 +354,34 @@ export interface Booking {
   lastFreeCancellationDate: string | null; // "2027-01-15T23:59:59Z"
   createdAt: string; // "2026-12-28T07:08:14", không ghi múi giờ
   sandbox?: number; // 1: đơn thử nghiệm
+  // Có khi đơn đã huỷ (đã thử 28/12/2026): phí huỷ = price - amountRefunded
+  cancelledAt?: string | null; // "2026-12-28T07:53:02Z"
+  amountRefunded?: number | null;
 }
 
+// PUT /bookings/{id}: huỷ đơn. Huỷ lại đơn đã huỷ vẫn trả 200 với cùng kết quả; mã sai trả 404 (4008)
 export interface CancelResult {
-  status: BookingStatus;
+  bookingId: string;
+  status: Exclude<BookingStatus, "CONFIRMED">; // trong hạn huỷ miễn phí: CANCELLED; còn lại: CANCELLED_WITH_CHARGES
   cancellation_fee: number;
   refund_amount: number;
+  currency: string;
+}
+
+// PUT /bookings/{id}/amend: sửa tên, email người đặt và khách từng phòng (đã thử 28/12/2026).
+// - Body phẳng { firstName, … } không đổi gì; phải gửi trong holder / guests
+// - holder thiếu email thì email bị xoá trắng: luôn gửi đủ
+// - Số điện thoại người đặt không đổi được (của khách lưu trú thì được)
+// - LiteAPI không kiểm tra dữ liệu (nhận cả email sai): phải kiểm tra bằng Zod trước khi gửi
+// - Đơn đã huỷ trả 400 "booking is not confirmed"
+export interface AmendRequest {
+  holder: BookingHolder;
+  guests: Omit<BookingGuest, "remarks">[];
+}
+
+// Response không bọc trong data: là bản ghi lịch sử sửa đơn, status "PENDING" nhưng GET đơn đã thấy đổi ngay
+export interface AmendResult {
+  bookingId: string;
+  subType: string; // "UPDATE_NAME_CHANGE"
+  status: string;
 }

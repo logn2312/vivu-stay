@@ -3,9 +3,12 @@
 import { skipToken } from "@reduxjs/toolkit/query";
 import Link from "next/link";
 import { useParams } from "next/navigation";
-import { use, useEffect, useMemo, useRef } from "react";
+import { use, useEffect, useMemo, useRef, useState } from "react";
 import { browser } from "react-dom";
+import { toast } from "sonner";
+import BookingStatusBadge from "@/components/booking/BookingStatusBadge";
 import CancelTimeline from "@/components/booking/CancelTimeline";
+import ConfirmDialog from "@/components/common/ConfirmDialog";
 import EmptyState from "@/components/common/EmptyState";
 import ErrorState from "@/components/common/ErrorState";
 import SafeImage from "@/components/common/SafeImage";
@@ -13,26 +16,24 @@ import Skeleton from "@/components/common/Skeleton";
 import StarRating from "@/components/common/StarRating";
 import { useRequireAuth } from "@/hooks/useRequireAuth";
 import { cancelSteps, priceBreakdown } from "@/lib/checkout";
-import { formatDateWithWeekday, nightsBetween, to24h } from "@/lib/date";
-import { formatPrice } from "@/lib/format";
+import { formatDateWithWeekday, formatMonthYear, nightsBetween, to24h, todayISO } from "@/lib/date";
+import { formatPrice, scoreLabel } from "@/lib/format";
 import { boardLabel } from "@/lib/rooms";
 import { guestsLabel } from "@/lib/searchParams";
-import { useGetMyBookingsQuery } from "@/services/appApi";
+import { canChangeBooking, canReview, cancelOutcome } from "@/lib/trips";
+import { useDeleteReviewMutation, useGetMyBookingsQuery, useGetMyReviewsQuery } from "@/services/appApi";
 import { useGetBookingQuery } from "@/services/liteApi";
 import { selectConfirmedBookingId } from "@/store/checkoutSlice";
 import { useAppSelector } from "@/store/hooks";
-import type { AppError, BookingLink } from "@/types/app";
-import type { Booking, BookingStatus } from "@/types/lite";
+import type { AppError, BookingLink, Review } from "@/types/app";
+import type { Booking } from "@/types/lite";
+import AmendGuestsModal from "./AmendGuestsModal";
+import CancelBookingDialog from "./CancelBookingDialog";
+import ReviewFormModal from "./ReviewFormModal";
 import styles from "./BookingDetail.module.scss";
 
-const STATUS: Record<BookingStatus, { label: string; className: string }> = {
-  CONFIRMED: { label: "Đã xác nhận", className: styles.statusOk },
-  CANCELLED: { label: "Đã huỷ", className: styles.statusCancel },
-  CANCELLED_WITH_CHARGES: { label: "Đã huỷ (có phí)", className: styles.statusCancel },
-};
-
-// /trips/[bookingId]: trang "Đặt phòng thành công" ngay sau khi đặt, và trang chi tiết đơn (mục 7.6 báo cáo).
-// Thẻ "Khu vực của tôi" sẽ thêm huỷ đơn, sửa thông tin khách, viết đánh giá
+// /trips/[bookingId]: trang "Đặt phòng thành công" ngay sau khi đặt, và trang chi tiết đơn (mục 7.6 báo cáo):
+// huỷ đơn kèm phí dự kiến, sửa thông tin khách, viết đánh giá
 export default function BookingDetailView() {
   use(browser("Chi tiết đơn cần phiên đăng nhập trong localStorage"));
   const { ready, user } = useRequireAuth();
@@ -94,13 +95,19 @@ export default function BookingDetailView() {
 
 function BookingDetail({ booking, link, justBooked }: { booking: Booking; link?: BookingLink; justBooked: boolean }) {
   const bannerRef = useRef<HTMLHeadingElement>(null);
+  const owner = link !== undefined; // admin xem đơn của người khác: không có link, không hiện nút huỷ / sửa / đánh giá
+  const today = todayISO();
+  const changeable = owner && canChangeBooking(booking, today);
+  const reviewable = owner && canReview(booking, link);
+  const outcome = cancelOutcome(booking);
+  const [cancelOpenedAt, setCancelOpenedAt] = useState<Date | null>(null);
+  const [amendOpen, setAmendOpen] = useState(false);
   useEffect(() => {
     if (justBooked) bannerRef.current?.focus(); // trình đọc màn hình đọc ngay "Đặt phòng thành công"
   }, [justBooked]);
 
   const { hotel } = booking;
   const nights = nightsBetween(booking.checkin, booking.checkout);
-  const status = STATUS[booking.status] ?? { label: booking.status, className: "" };
 
   // Sandbox trộn số khách giữa các phòng: ưu tiên số khách đã lưu lúc đặt (Mock API), không có mới dùng của LiteAPI
   const rooms = useMemo(
@@ -150,16 +157,28 @@ function BookingDetail({ booking, link, justBooked }: { booking: Booking; link?:
 
       <div className={styles.titleRow}>
         <h1 className={styles.title}>Chi tiết đặt phòng</h1>
-        <span className={`${styles.status} ${status.className}`}>
-          {booking.status === "CONFIRMED" && <i className="bi bi-check2 me-1" aria-hidden="true" />}
-          {status.label}
-        </span>
+        <BookingStatusBadge status={booking.status} />
       </div>
+
+      {outcome && (
+        <div className={styles.cancelled} role="status">
+          <i className="bi bi-x-circle" aria-hidden="true" />
+          <p>
+            Đơn đã huỷ{outcome.at ? ` lúc ${outcome.at.time} ngày ${outcome.at.date}` : ""}. Hoàn lại <strong>{formatPrice(outcome.refund)}</strong>
+            {outcome.fee > 0 && (
+              <>
+                , phí huỷ <strong>{formatPrice(outcome.fee)}</strong>
+              </>
+            )}
+            .
+          </p>
+        </div>
+      )}
 
       <div className={styles.layout}>
         <div className={styles.main}>
           <section className={`${styles.card} ${styles.hotel}`} aria-label="Khách sạn">
-            <SafeImage src={hotel.thumbnail} alt="" width={160} height={120} sizes="160px" className={styles.photo} />
+            <SafeImage src={hotel.thumbnail} alt="" width={160} height={120} sizes="160px" loading="eager" className={styles.photo} />
             <div className={styles.hotelInfo}>
               <h2 className={styles.cardTitle}>
                 <Link href={`/hotels/${encodeURIComponent(hotel.hotelId)}`}>{hotel.name}</Link>
@@ -233,9 +252,12 @@ function BookingDetail({ booking, link, justBooked }: { booking: Booking; link?:
               )}
             </dl>
           </section>
+
+          {reviewable && <MyReviewSection booking={booking} />}
         </div>
 
-        <aside className={styles.card} aria-labelledby="don-thanh-toan">
+        <aside className={styles.side}>
+        <section className={styles.card} aria-labelledby="don-thanh-toan">
           <h2 id="don-thanh-toan" className={styles.cardTitle}>
             Thanh toán
           </h2>
@@ -260,9 +282,127 @@ function BookingDetail({ booking, link, justBooked }: { booking: Booking; link?:
             Thẻ tín dụng (giả lập){booking.sandbox ? " · Đơn thử nghiệm, không trừ tiền thật" : ""}
           </p>
           <p className={styles.muted}>Mã đặt phòng: {booking.bookingId}</p>
+        </section>
+
+        {changeable && (
+          <section className={styles.card} aria-labelledby="don-thay-doi">
+            <h2 id="don-thay-doi" className={styles.cardTitle}>
+              Cần thay đổi?
+            </h2>
+            <div className={styles.changeActions}>
+              <button type="button" className="btn btn-outline-dark" onClick={() => setAmendOpen(true)}>
+                <i className="bi bi-pencil me-2" aria-hidden="true" />
+                Sửa thông tin khách
+              </button>
+              {/* Ghi thời điểm bấm ở đây (hàm xử lý sự kiện), hộp thoại tính phí huỷ theo thời điểm này */}
+              <button type="button" className="btn btn-outline-danger" onClick={() => setCancelOpenedAt(new Date())}>
+                <i className="bi bi-x-lg me-2" aria-hidden="true" />
+                Huỷ đặt phòng
+              </button>
+            </div>
+          </section>
+        )}
         </aside>
       </div>
+
+      {changeable && (
+        <>
+          <CancelBookingDialog booking={booking} openedAt={cancelOpenedAt} onClose={() => setCancelOpenedAt(null)} />
+          <AmendGuestsModal booking={booking} roomNames={rooms.map((r) => r.name)} show={amendOpen} onClose={() => setAmendOpen(false)} />
+        </>
+      )}
     </div>
+  );
+}
+
+// "Đánh giá của bạn": chưa có thì nút Viết đánh giá; có rồi thì hiện kèm Sửa / Xoá
+function MyReviewSection({ booking }: { booking: Booking }) {
+  const reviewsQuery = useGetMyReviewsQuery();
+  const review = reviewsQuery.data?.find((r) => r.bookingId === booking.bookingId);
+  const [formOpen, setFormOpen] = useState(false);
+  const [deleteOpen, setDeleteOpen] = useState(false);
+  const [deleteReview, deleteState] = useDeleteReviewMutation();
+
+  async function confirmDelete(target: Review) {
+    try {
+      await deleteReview({ id: target.id, hotelId: target.hotelId }).unwrap();
+      toast.success("Đã xoá đánh giá");
+      setDeleteOpen(false);
+    } catch (e) {
+      toast.error(`Chưa xoá được: ${(e as AppError).message}`);
+    }
+  }
+
+  return (
+    <section className={styles.card} id="danh-gia" aria-labelledby="don-danh-gia">
+      <h2 id="don-danh-gia" className={styles.cardTitle}>
+        Đánh giá của bạn
+      </h2>
+      {reviewsQuery.isLoading ? (
+        <Skeleton height={60} />
+      ) : reviewsQuery.isError ? (
+        <ErrorState message="Chưa tải được đánh giá của bạn." onRetry={reviewsQuery.refetch} />
+      ) : review ? (
+        <div className={styles.myReview}>
+          <div className={styles.myReviewHead}>
+            <span className={styles.myScore}>{review.score}</span>
+            <div>
+              <strong>{review.headline}</strong>
+              <span className={styles.muted}>
+                {scoreLabel(review.score)} · {formatMonthYear(review.createdAt)}
+                {review.updatedAt ? " · đã sửa" : ""}
+              </span>
+            </div>
+          </div>
+          {review.pros && (
+            <p>
+              <i className="bi bi-emoji-smile text-success me-2" aria-hidden="true" />
+              <span className="visually-hidden">Hài lòng: </span>
+              {review.pros}
+            </p>
+          )}
+          {review.cons && (
+            <p>
+              <i className="bi bi-emoji-frown text-danger me-2" aria-hidden="true" />
+              <span className="visually-hidden">Chưa hài lòng: </span>
+              {review.cons}
+            </p>
+          )}
+          {review.hidden && (
+            <p className="alert alert-warning py-2 mb-0">Đánh giá đang bị quản trị viên ẩn nên chưa hiện ở trang khách sạn.</p>
+          )}
+          <div className={styles.reviewActions}>
+            <button type="button" className="btn btn-sm btn-outline-dark" onClick={() => setFormOpen(true)}>
+              Sửa
+            </button>
+            <button type="button" className="btn btn-sm btn-outline-danger" onClick={() => setDeleteOpen(true)}>
+              Xoá
+            </button>
+          </div>
+          <ConfirmDialog
+            show={deleteOpen}
+            title="Xoá đánh giá?"
+            confirmLabel="Xoá đánh giá"
+            pendingLabel="Đang xoá…"
+            danger
+            pending={deleteState.isLoading}
+            onConfirm={() => confirmDelete(review)}
+            onCancel={() => setDeleteOpen(false)}
+          >
+            Đánh giá sẽ biến mất khỏi trang khách sạn. Bạn có thể viết lại sau.
+          </ConfirmDialog>
+        </div>
+      ) : (
+        <div className={styles.reviewPrompt}>
+          <p className="mb-0">Chia sẻ trải nghiệm của bạn tại {booking.hotel.name} để giúp những khách sau.</p>
+          <button type="button" className="btn btn-dark" onClick={() => setFormOpen(true)}>
+            <i className="bi bi-star me-2" aria-hidden="true" />
+            Viết đánh giá
+          </button>
+        </div>
+      )}
+      <ReviewFormModal bookingId={booking.bookingId} hotelName={booking.hotel.name} review={review} show={formOpen} onClose={() => setFormOpen(false)} />
+    </section>
   );
 }
 

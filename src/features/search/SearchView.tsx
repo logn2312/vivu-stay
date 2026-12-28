@@ -11,6 +11,7 @@ import Pagination from "@/components/common/Pagination";
 import Skeleton from "@/components/common/Skeleton";
 import HotelCard, { HotelCardSkeleton } from "@/components/hotel/HotelCard";
 import SearchBar from "@/components/search/SearchBar";
+import { useGuestNationality } from "@/hooks/useGuestNationality";
 import { useSearchParamsState } from "@/hooks/useSearchParamsState";
 import { useSlowLoading } from "@/hooks/useSlowLoading";
 import { cityLabel } from "@/lib/cityNames";
@@ -97,7 +98,8 @@ export default function SearchView() {
   }, [dispatch, draft]);
 
   // 1. Giá + thông tin khách sạn
-  const ratesArgs = criteria ? toRatesArgs(criteria, filters.freeCancel, filters.breakfast) : skipToken;
+  const guestNationality = useGuestNationality();
+  const ratesArgs = criteria ? { ...toRatesArgs(criteria, filters.freeCancel, filters.breakfast), guestNationality } : skipToken;
   const rates = useSearchRatesQuery(ratesArgs);
   const hotels = rates.currentData; // currentData: chỉ dữ liệu của đúng tham số đang hỏi, không hiện kết quả cũ
 

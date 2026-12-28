@@ -232,7 +232,7 @@ interface BookErrorAlertProps {
 // Mỗi loại lỗi một cách gỡ: mất mạng thì thử lại (cùng mã nên không đặt trùng); giá hết hạn thì giữ giá lại
 function BookErrorAlert({ error, onRetry, onRefresh, refreshing }: BookErrorAlertProps) {
   const noResponse = error.status === 0;
-  const expired = error.status === 400 || error.status === 404;
+  const expired = error.status === 400 || error.status === 404 || error.status === 409;
   const message = noResponse
     ? "Không nhận được phản hồi từ hệ thống đặt phòng. Đơn có thể đã được tạo: bấm Thử lại, hệ thống sẽ không tạo đơn trùng."
     : expired

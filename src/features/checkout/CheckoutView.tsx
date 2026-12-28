@@ -77,19 +77,20 @@ export default function CheckoutView() {
   const failed = (prebookQuery.isError && !prebook ? prebookQuery : null) ?? (hotelQuery.isError && !hotel ? hotelQuery : null);
   if (failed) {
     const error = failed.error as AppError;
-    // 400: offerId sai hoặc đã hết hạn (LiteAPI mã 4002), không thử lại được, phải chọn lại phòng
-    if (error.status === 400 || error.status === 404) {
+    // 400: offerId sai hoặc đã hết hạn (mã 4002). 409: giá nhà cung cấp đã vượt giá đã khoá (mã 2001, gặp 28/12/2026).
+    // Cả hai không thử lại được, phải chọn lại phòng
+    if (error.status === 400 || error.status === 404 || error.status === 409) {
       return (
         <Message
-        title="Phòng này không còn giữ được giá"
-        icon="hourglass-bottom"
-        text="Giá có thể đã hết hạn hoặc phòng vừa hết. Chọn lại phòng để xem giá mới nhất."
-        action={
-          <Link href={hotelHref} className="btn btn-dark">
-            Chọn lại phòng
-          </Link>
-        }
-      />
+          title="Phòng này không còn giữ được giá"
+          icon="hourglass-bottom"
+          text="Giá có thể đã hết hạn hoặc phòng vừa hết. Chọn lại phòng để xem giá mới nhất."
+          action={
+            <Link href={hotelHref} className="btn btn-dark">
+              Chọn lại phòng
+            </Link>
+          }
+        />
       );
     }
     return (

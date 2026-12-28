@@ -4,11 +4,11 @@
 
 Bảng Trello: https://trello.com/b/7u0u1Q1m (đang riêng tư; trước khi nộp đổi sang Public hoặc mời giảng viên)
 
-**Đã xong 18 thẻ (nền tảng, khung site, đăng nhập, trang chủ, kết quả tìm kiếm + bản đồ, chi tiết khách sạn + yêu thích, đặt phòng). Còn 6 thẻ, gộp từ 22 thẻ cũ**: các phần dùng chung component, state hoặc endpoint được làm cùng một thẻ để khỏi phải quay lại sửa.
+**Đã xong 19 thẻ (nền tảng, khung site, đăng nhập, trang chủ, kết quả tìm kiếm + bản đồ, chi tiết khách sạn + yêu thích, đặt phòng, khu vực của tôi). Còn 5 thẻ, gộp từ 22 thẻ cũ**: các phần dùng chung component, state hoặc endpoint được làm cùng một thẻ để khỏi phải quay lại sửa.
 
 Quy trình mỗi thẻ: tạo nhánh `feature/...` từ `develop` → code → PR vào `develop` → kéo thẻ sang Review → merge → Done.
 
-### ✅ Đã làm (18)
+### ✅ Đã làm (19)
 
 | # | Thẻ | Kết quả |
 |---|---|---|
@@ -30,21 +30,26 @@ Quy trình mỗi thẻ: tạo nhánh `feature/...` từ `develop` → code → P
 | 16 | Kết quả tìm kiếm + Bản đồ | PR #8 · `liteApi.searchRates` (giá rẻ nhất mỗi khách sạn, ~160 khách sạn mỗi thành phố); bộ lọc giá, sao, điểm, tiện nghi, bữa sáng, huỷ miễn phí; 5 cách sắp xếp; phân trang 20; bản đồ Leaflet ghim kèm giá; mọi lựa chọn nằm trên URL |
 | 17 | Chi tiết khách sạn + Yêu thích | PR #9 · `/hotels/[id]`: thư viện ảnh toàn màn hình, tổng quan, tiện nghi (dịch sẵn), bảng phòng trống theo loại phòng (`roomMapping`, hạn huỷ đổi sang giờ Việt Nam), đánh giá LiteAPI + Mock, chính sách, bản đồ, thanh giá ở đáy trên mobile; Mock `/wishlist` (GET, POST, DELETE) + `GET /reviews`; nút tim cập nhật lạc quan; `/wishlist`; Đã xem gần đây ở trang chủ |
 | 18 | Checkout + đặt phòng | PR #10 · `/checkout`: giữ giá (`prebook`), thanh 4 bước, form người đặt + khách từng phòng (Zod, tự điền từ hồ sơ), hộp thoại khi giá/chính sách đổi, bước xác nhận có mốc huỷ giờ Việt Nam, đặt phòng `ACC_CREDIT_CARD` (sandbox) kèm `clientReference` chống đặt trùng (gặp 4005 thì tra lại đơn), `checkoutSlice`; Mock `/my-bookings` (GET, POST); `/trips/[bookingId]` trang đặt thành công + chi tiết đơn; type `Booking` viết lại theo dữ liệu thật |
+| 19 | Khu vực của tôi: Chuyến đi, Đánh giá, Tài khoản | PR #11 · `/trips`: tab Sắp tới / Đã hoàn thành / Đã huỷ trên URL (`?tab=`), đếm số đơn, chi tiết từng đơn lấy từ LiteAPI theo lô 4 đơn (lỗi một phần vẫn hiện phần còn lại); chi tiết đơn: huỷ đơn kèm phí dự kiến theo mốc huỷ (`PUT /bookings/{id}`), sửa tên người đặt + khách từng phòng (`PUT /bookings/{id}/amend`), viết / sửa / xoá đánh giá; `ConfirmDialog` dùng chung (khoá khi đang gửi); `/account`: hồ sơ (ngày sinh, quốc tịch), ảnh đại diện (cắt vuông, nén WEBP 256px), đổi mật khẩu (đăng xuất thiết bị khác); Mock `PUT /me`, `PUT /me/password`, `POST /me/avatar`, `GET /my-reviews`, `POST/PUT/DELETE /reviews`, `PATCH /my-bookings/{id}/cancelled` |
 
-### ⬜ Chưa làm (6), theo thứ tự nên làm
+### ⬜ Chưa làm (5), theo thứ tự nên làm
 
 | # | Thẻ | Gộp từ thẻ cũ | Vì sao gộp |
 |---|---|---|---|
-| 1 | Khu vực của tôi: Chuyến đi, Đánh giá, Tài khoản | Chuyến đi + chi tiết đơn · Đánh giá · Trang tài khoản | Cùng là trang cá nhân trong UserMenu; viết đánh giá từ đơn đã đặt |
-| 2 | Admin (1): layout, Người dùng, Điểm đến | Admin: layout · Admin: Người dùng · Admin: Điểm đến nổi bật | Cùng dạng bảng + Modal thêm/sửa trên Mock API |
-| 3 | Admin (2): Dashboard, Đơn đặt phòng, Đánh giá | Admin: Dashboard · Admin: Đơn đặt phòng · Admin: Đánh giá | Dashboard tính số liệu từ chính đơn và đánh giá |
-| 4 | Responsive + trạng thái + trợ năng | (giữ nguyên) | Rà soát toàn bộ sau khi đủ màn hình |
-| 5 | Deploy, README, video, nộp bài | Deploy Vercel + README · Video demo + nộp bài | Cùng là bước nộp; nên **deploy thử sớm** (khung site đã xong) |
-| 6 | Đưa wireframe SVG vào Figma | (giữ nguyên) | Làm tay, xen kẽ lúc nào cũng được |
+| 1 | Admin (1): layout, Người dùng, Điểm đến | Admin: layout · Admin: Người dùng · Admin: Điểm đến nổi bật | Cùng dạng bảng + Modal thêm/sửa trên Mock API |
+| 2 | Admin (2): Dashboard, Đơn đặt phòng, Đánh giá | Admin: Dashboard · Admin: Đơn đặt phòng · Admin: Đánh giá | Dashboard tính số liệu từ chính đơn và đánh giá |
+| 3 | Responsive + trạng thái + trợ năng | (giữ nguyên) | Rà soát toàn bộ sau khi đủ màn hình |
+| 4 | Deploy, README, video, nộp bài | Deploy Vercel + README · Video demo + nộp bài | Cùng là bước nộp; nên **deploy thử sớm** (khung site đã xong) |
+| 5 | Đưa wireframe SVG vào Figma | (giữ nguyên) | Làm tay, xen kẽ lúc nào cũng được |
 
 ### 📌 Việc lẻ còn treo
 
-- Thẻ Khu vực của tôi: nút "Xem chuyến đi" ở trang đặt thành công trỏ tới `/trips`, chưa có trang (404). Trang `/trips/[bookingId]` đã có, thẻ này thêm huỷ đơn, sửa thông tin khách, viết đánh giá.
+- Sửa thông tin khách (`amend`, đã thử 28/12): phải gửi trong `holder` và/hoặc `guests`, gửi phẳng thì không đổi gì; thiếu email trong `holder` thì email bị xoá trắng; **không đổi được số điện thoại người đặt** (số của khách thì được); sandbox không kiểm tra dữ liệu; response không bọc trong `data` và báo `PENDING`, nhưng `GET` thấy thay đổi ngay; đơn đã huỷ trả 400.
+- Huỷ đơn: giá hoàn tiền huỷ trước hạn → `CANCELLED`, phí 0; giá không hoàn tiền → `CANCELLED_WITH_CHARGES`, phí bằng cả giá. Huỷ lần hai vẫn 200, trả lại kết quả cũ.
+- Mock API có thêm 2 endpoint ngoài 24 endpoint trong báo cáo: `GET /my-reviews` và `PATCH /my-bookings/{id}/cancelled` (Mock không gọi được LiteAPI nên ghi lại lúc huỷ: không cho đánh giá đơn đã huỷ, gỡ đánh giá đã viết của đơn đó). Cập nhật bảng endpoint trong báo cáo khi rảnh.
+- Đánh giá: cho viết với mọi đơn chưa huỷ (mục 7.11 báo cáo), chưa bắt phải ở xong. Muốn chặt hơn thì thêm điều kiện ngày trả phòng ≤ hôm nay.
+- Quốc tịch trong hồ sơ giờ được gửi làm `guestNationality` khi tìm giá (trang kết quả, chi tiết khách sạn); khách chưa đăng nhập dùng `VN`.
+- `prebook` có lúc trả 409 (mã 2001, giá nhà cung cấp vượt giá đã khoá): checkout coi như ưu đãi hết hạn, mời chọn lại phòng.
 - Thẻ Admin (2): `GET /bookings` của LiteAPI bắt buộc có `guestId` hoặc `clientReference` (đã thử 28/12), không lấy được mọi đơn một lần. Danh sách đơn của admin nên đọc từ bảng `bookingLinks` của Mock API rồi gọi `GET /bookings/{id}` từng đơn.
 - Sandbox trộn dữ liệu giữa các phòng của đơn nhiều phòng (số khách, tên, ghi chú lệch phòng); vì vậy `bookingLinks` lưu thêm `occupancies`.
 - Trello: bảng đã cập nhật theo 11 thẻ gộp (26/12); 21 thẻ cũ nằm trong Archived items. Trước khi nộp đổi bảng sang Public hoặc mời giảng viên.

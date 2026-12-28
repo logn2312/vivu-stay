@@ -47,6 +47,13 @@ const authSlice = createSlice({
           state.status = "authenticated";
         },
       )
+      // Sửa hồ sơ, đổi ảnh: header và menu đọc user từ đây nên đổi theo ngay
+      .addMatcher(
+        isAnyOf(appApi.endpoints.updateProfile.matchFulfilled, appApi.endpoints.updateAvatar.matchFulfilled),
+        (state, { payload }) => {
+          state.user = payload;
+        },
+      )
       .addMatcher(appApi.endpoints.getMe.matchFulfilled, (state, { payload }) => {
         state.user = payload;
         state.status = "authenticated";
