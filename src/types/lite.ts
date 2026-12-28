@@ -146,6 +146,10 @@ export interface RatesRequest {
   currency: string;
   guestNationality: string;
   occupancies: Occupancy[];
+  maxRatesPerHotel?: number; // 1: chỉ lấy giá rẻ nhất mỗi khách sạn, response nhẹ hơn ~6 lần
+  refundableRatesOnly?: boolean; // chỉ giá huỷ được (RFN)
+  boardType?: BoardType; // chỉ giá có bữa ăn này
+  timeout?: number; // số giây tối đa LiteAPI chờ các nhà cung cấp
 }
 
 export type RefundableTag = "RFN" | "NRFN"; // hoàn tiền được / không hoàn
@@ -182,10 +186,33 @@ export interface RoomType {
   rates: Rate[];
 }
 
-// Chỉ có hotelId: tên và ảnh phải ghép từ /data/hotels
 export interface HotelRates {
   hotelId: string;
   roomTypes: RoomType[];
+}
+
+// Thông tin khách sạn kèm theo response tìm giá (đã thử 28/12/2026). Tên trường khác /data/hotels:
+// city_name, review_count; không có facilityIds
+export interface RatesHotel {
+  id: string;
+  name: string;
+  main_photo: string;
+  thumbnail: string;
+  address: string;
+  country_code: string;
+  city_name: string;
+  latitude: number;
+  longitude: number;
+  rating: number;
+  stars: number;
+  review_count: number;
+}
+
+// Không còn phòng: HTTP 200 nhưng có error { code: 2001, message: "no availability found" }
+export interface RatesResponse {
+  data?: HotelRates[];
+  hotels?: RatesHotel[];
+  error?: LiteError["error"];
 }
 
 // ===== Giữ giá: POST /rates/prebook =====

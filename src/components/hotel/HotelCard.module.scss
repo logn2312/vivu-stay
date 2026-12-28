@@ -66,3 +66,100 @@
   color: $body-secondary-color;
   font-size: 0.875rem;
 }
+
+.address {
+  margin: 0;
+  color: $body-secondary-color;
+  font-size: 0.85rem;
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+}
+
+// ===== Giá (trang kết quả tìm kiếm) =====
+.offer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: auto;
+  padding: 0 1rem 1rem;
+}
+
+.perks {
+  display: grid;
+  gap: 0.2rem;
+  margin: 0;
+  padding: 0;
+  font-size: 0.85rem;
+  list-style: none;
+}
+
+.free {
+  color: $success;
+  font-weight: 600;
+}
+
+.price {
+  display: grid;
+  margin-left: auto;
+  text-align: right;
+
+  strong {
+    font-size: 1.25rem;
+    font-weight: 800;
+    line-height: 1.2;
+  }
+}
+
+.stay {
+  color: $body-secondary-color;
+  font-size: 0.8rem;
+}
+
+.cta {
+  display: none;
+}
+
+// Bố cục ngang từ tablet: ảnh | thông tin | giá
+.list {
+  @media (min-width: 768px) {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr) auto;
+    height: auto;
+
+    .photo {
+      aspect-ratio: auto;
+      min-height: 200px;
+    }
+
+    .body {
+      align-content: start;
+      padding: 1rem 0.5rem 1rem 1.25rem;
+    }
+
+    .offer {
+      flex-direction: column;
+      flex-wrap: nowrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      min-width: 11rem;
+      margin-top: 0;
+      padding: 1rem 1.25rem 1rem 0.5rem;
+    }
+
+    .perks {
+      text-align: right;
+    }
+
+    .cta {
+      display: inline-block;
+    }
+  }
+
+  @media (min-width: 1200px) {
+    grid-template-columns: 280px minmax(0, 1fr) auto;
+  }
+}

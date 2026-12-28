@@ -19,3 +19,16 @@ export function scoreLabel(score: number) {
   if (score >= 6) return "Dễ chịu";
   return "Đánh giá";
 }
+
+const moneyFormat = new Intl.NumberFormat("vi-VN", { style: "currency", currency: "VND", maximumFractionDigits: 0 });
+
+// 7392689 → "7.392.689 ₫"
+export function formatPrice(amount: number) {
+  return moneyFormat.format(Math.round(amount));
+}
+
+// Ghim trên bản đồ cần ngắn: 7392689 → "7,4 tr", 856000 → "856 N"
+export function formatShortPrice(amount: number) {
+  if (amount >= 1_000_000) return `${scoreFormat.format(amount / 1_000_000)} tr`;
+  return `${numberFormat.format(Math.round(amount / 1000))} N`;
+}

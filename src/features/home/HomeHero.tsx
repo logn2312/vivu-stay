@@ -1,4 +1,4 @@
-import Image from "next/image";
+import SafeImage from "@/components/common/SafeImage";
 import SearchBar from "@/components/search/SearchBar";
 import styles from "./HomeHero.module.scss";
 
@@ -15,11 +15,11 @@ export default function HomeHero() {
           <p className="lead text-body-secondary mb-0">Khách sạn khắp Việt Nam, giá thật cho cả kỳ nghỉ, đặt trong vài bước.</p>
         </div>
         <div className={styles.photo}>
-          <Image
+          <SafeImage
             src="https://static.cupid.travel/hotels/550588218.jpg"
             alt="" // ảnh trang trí, nội dung chính đã nằm ở tiêu đề
             fill
-            priority
+            preload // ảnh lớn đầu trang (LCP): tải trước. Next 16 bỏ priority, thay bằng preload
             sizes="(min-width: 992px) 560px, 0px"
             className={styles.img}
           />

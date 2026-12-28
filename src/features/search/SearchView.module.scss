@@ -1,0 +1,116 @@
+@use "../../styles/variables" as *;
+@use "../../styles/mixins" as *;
+
+// Desktop (≥ 992px): bộ lọc cột trái; nhỏ hơn: bộ lọc mở bằng nút (Offcanvas)
+.layout {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+
+  @media (min-width: 992px) {
+    grid-template-columns: 17rem minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+.sidebar {
+  display: none;
+
+  @media (min-width: 992px) {
+    position: sticky;
+    top: 1rem;
+    display: block;
+    max-height: calc(100vh - 2rem);
+    overflow-y: auto;
+    @include card-surface;
+    padding: 1rem;
+  }
+}
+
+.results {
+  min-width: 0;
+}
+
+.head {
+  margin-bottom: 0.75rem;
+}
+
+.title {
+  margin-bottom: 0.25rem;
+  font-size: clamp(1.4rem, 3vw, 1.75rem);
+  font-weight: 800;
+}
+
+.summary {
+  margin: 0;
+  color: $body-secondary-color;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.filterButton {
+  @media (min-width: 992px) {
+    display: none;
+  }
+}
+
+.sort {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-left: auto;
+
+  select {
+    width: auto;
+  }
+}
+
+.list {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.notice {
+  margin-bottom: 0.75rem;
+  color: $body-secondary-color;
+}
+
+// ===== Bộ lọc =====
+.filters {
+  font-size: 0.95rem;
+}
+
+.group {
+  margin: 0;
+  padding: 0.9rem 0;
+  border-top: 1px solid $border-color;
+
+  legend {
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+    font-weight: 700;
+  }
+
+  :global(.form-check) {
+    min-height: 1.75rem;
+  }
+}
+
+.starOptions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+
+  :global(.btn) {
+    min-width: 3.25rem;
+  }
+}

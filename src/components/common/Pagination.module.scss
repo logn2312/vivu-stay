@@ -1,0 +1,44 @@
+@use "../../styles/variables" as *;
+
+.pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  margin-top: 1.5rem;
+}
+
+.item,
+.current {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px; // vùng bấm tối thiểu 44px trên điện thoại
+  height: 44px;
+  padding: 0 0.5rem;
+  border: 1px solid $border-color;
+  border-radius: 50rem;
+  background: #fff;
+  color: $body-color;
+  font-weight: 600;
+
+  &:disabled {
+    color: #a3adb9;
+  }
+}
+
+.item:not(:disabled):hover {
+  border-color: $body-color;
+}
+
+.current {
+  border-color: $dark;
+  background: $dark;
+  color: #fff;
+}
+
+.gap {
+  padding: 0 0.25rem;
+  color: $body-secondary-color;
+}
