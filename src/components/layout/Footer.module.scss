@@ -1,0 +1,13 @@
+@use "../../styles/variables" as *;
+
+.footer {
+  margin-top: auto;
+  padding-block: 2rem;
+  background: $dark;
+  color: #c9ced6; // trên nền #1c1c1e đạt 10:1
+  font-size: 0.875rem;
+
+  a {
+    color: #fff;
+  }
+}

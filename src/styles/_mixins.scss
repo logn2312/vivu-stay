@@ -1,3 +1,6 @@
+// Mixin dùng trong CSS Module: @use "../../styles/mixins" as *;
+@use "variables" as *;
+
 @mixin card-surface {
   background: #fff;
   border: 1px solid $border-color;

@@ -1,14 +1,14 @@
 # Trello — Vivu Stay
 
-## Tiến độ (cập nhật 25/12/2026)
+## Tiến độ (cập nhật 27/12/2026)
 
 Bảng Trello: https://trello.com/b/7u0u1Q1m (đang riêng tư; trước khi nộp đổi sang Public hoặc mời giảng viên)
 
-**Tổng: 35 thẻ — xong 12 · đang làm 1 · chưa làm 22.** Phần nền tảng (setup, gọi API, store, Mock API) gần xong; từ thẻ "Header, Footer" trở đi là làm giao diện.
+**Đã xong 14 thẻ (nền tảng + khung site, đăng nhập). Còn 10 thẻ, gộp từ 22 thẻ cũ**: các phần dùng chung component, state hoặc endpoint được làm cùng một thẻ để khỏi phải quay lại sửa.
 
 Quy trình mỗi thẻ: tạo nhánh `feature/...` từ `develop` → code → PR vào `develop` → kéo thẻ sang Review → merge → Done.
 
-### ✅ Đã làm (12)
+### ✅ Đã làm (14)
 
 | # | Thẻ | Kết quả |
 |---|---|---|
@@ -24,46 +24,30 @@ Quy trình mỗi thẻ: tạo nhánh `feature/...` từ `develop` → code → P
 | 10 | Khai báo types LiteAPI & Mock API | PR #2 · dữ liệu mẫu ở `docs/api-mau/` |
 | 11 | Proxy Route Handler LiteAPI | PR #3 · `/api/lite/[...path]`, cache `/data/*` |
 | 12 | Axios + RTK Query base | PR #4 · `liteApi.getCities`, chuẩn hoá lỗi, thử lại khi 429 |
+| 13 | Mock API core: db, adapter, router, seed | PR #5 · `appApi.getDestinations`, `GET /auth/me`; demo `user@vivustay.demo` / `User@123`, `admin@vivustay.demo` / `Admin@123` |
+| 14 | Khung site + Đăng nhập | PR #6 · Header, Footer, `/login`, `/register`, `authSlice`, `useRequireAuth`; Mock API thêm register, login, logout |
 
-### 🔄 Đang làm (1)
+### ⬜ Chưa làm (10), theo thứ tự nên làm
 
-| Thẻ | Trạng thái |
-|---|---|
-| Mock API core: db, adapter, router, seed | Code xong, đã thử trên trình duyệt; chờ commit + PR (nhánh `feature/mock-core`). Tài khoản demo: `user@vivustay.demo` / `User@123`, `admin@vivustay.demo` / `Admin@123` |
-
-### ⬜ Chưa làm (22), theo thứ tự nên làm
-
-| # | Thẻ | Nhãn | Ghi chú |
+| # | Thẻ | Gộp từ thẻ cũ | Vì sao gộp |
 |---|---|---|---|
-| 1 | Header, Footer, layout (site) | UI | Thay trang thử theme ở `app/page.tsx` |
-| 2 | Đăng nhập / Đăng ký | UI · Mock | Thêm `/auth/register`, `/auth/login`, `/auth/logout`; `authSlice`; xử lý 401; nút "Khôi phục dữ liệu mẫu" |
-| 3 | Bảo vệ route + UserMenu | UI | |
-| 4 | Thanh tìm kiếm | UI · API | Dùng `getCities` có sẵn |
-| 5 | Trang chủ | UI · API · Mock | Dùng `getDestinations` có sẵn |
-| 6 | Trang kết quả tìm kiếm | UI · API | Ghép giá (`/hotels/rates`) với tên, ảnh (`/data/hotels`) |
-| 7 | Bản đồ khách sạn | UI | Leaflet |
-| 8 | Chi tiết khách sạn | UI · API | `starRating`, đổi `cancelTime` từ GMT |
-| 9 | Checkout + đặt phòng | UI · API · Mock | Kiểm tra lại type `Booking` với dữ liệu thật |
-| 10 | Chuyến đi + chi tiết đơn | UI · API · Mock | |
-| 11 | Đánh giá | UI · Mock | |
-| 12 | Yêu thích + đã xem gần đây | UI · Mock | |
-| 13 | Trang tài khoản | UI · Mock | |
-| 14 | Admin: layout + Dashboard | UI | |
-| 15 | Admin: Người dùng | UI · Mock | |
-| 16 | Admin: Đơn đặt phòng | UI · API | |
-| 17 | Admin: Đánh giá | UI · Mock | |
-| 18 | Admin: Điểm đến nổi bật | UI · Mock | Thêm/sửa/xoá destinations; đổi ảnh tạm trong seed |
-| 19 | Responsive + trạng thái + trợ năng | UI | |
-| 20 | Deploy Vercel + README | Docs | Khai báo `LITEAPI_KEY` trong Environment Variables của Vercel |
-| 21 | Video demo + nộp bài | Docs | Kịch bản ở mục 19 báo cáo |
-| 22 | Đưa wireframe SVG vào Figma | Docs | Làm tay trong Figma, xen kẽ lúc nào cũng được |
+| 1 | Trang chủ + Thanh tìm kiếm | Thanh tìm kiếm · Trang chủ | Thanh tìm kiếm nằm ngay trong Hero trang chủ |
+| 2 | Kết quả tìm kiếm + Bản đồ | Trang kết quả tìm kiếm · Bản đồ khách sạn | Bản đồ là chế độ xem thứ hai của cùng kết quả |
+| 3 | Chi tiết khách sạn + Yêu thích | Chi tiết khách sạn · Yêu thích + đã xem gần đây | Nút yêu thích và "đã xem gần đây" ghi ở trang chi tiết |
+| 4 | Checkout + đặt phòng | (giữ nguyên) | Luồng riêng, nhiều bước |
+| 5 | Khu vực của tôi: Chuyến đi, Đánh giá, Tài khoản | Chuyến đi + chi tiết đơn · Đánh giá · Trang tài khoản | Cùng là trang cá nhân trong UserMenu; viết đánh giá từ đơn đã đặt |
+| 6 | Admin (1): layout, Người dùng, Điểm đến | Admin: layout · Admin: Người dùng · Admin: Điểm đến nổi bật | Cùng dạng bảng + Modal thêm/sửa trên Mock API |
+| 7 | Admin (2): Dashboard, Đơn đặt phòng, Đánh giá | Admin: Dashboard · Admin: Đơn đặt phòng · Admin: Đánh giá | Dashboard tính số liệu từ chính đơn và đánh giá |
+| 8 | Responsive + trạng thái + trợ năng | (giữ nguyên) | Rà soát toàn bộ sau khi đủ màn hình |
+| 9 | Deploy, README, video, nộp bài | Deploy Vercel + README · Video demo + nộp bài | Cùng là bước nộp; nên **deploy thử sớm** (khung site đã xong) |
+| 10 | Đưa wireframe SVG vào Figma | (giữ nguyên) | Làm tay, xen kẽ lúc nào cũng được |
 
 ### 📌 Việc lẻ còn treo
 
-- Trello: kéo các thẻ cho khớp bảng trên; trước khi nộp đổi bảng sang Public hoặc mời giảng viên.
+- Trello: bảng đã cập nhật theo 11 thẻ gộp (26/12); 21 thẻ cũ nằm trong Archived items. Trước khi nộp đổi bảng sang Public hoặc mời giảng viên.
+- Wireframe đăng nhập ghi mật khẩu demo `Demo@1234` / `Admin@1234`, còn seed và trang thật dùng `User@123` / `Admin@123`: sửa wireframe cho khớp khi rảnh.
 - iCloud đang tạo bản sao `… 2` trong project (thư mục `Documents` đồng bộ iCloud): nên chuyển project ra ngoài, ví dụ `~/Dev/vivu-stay`.
-- Báo cáo HTML trong artifact: cập nhật cột `displayName` của bảng DESTINATIONS cho khớp bản Markdown.
-- Thẻ Đăng nhập: kiểm tra font của toast.
+- ~~Báo cáo HTML trong artifact: cập nhật cột `displayName` của bảng DESTINATIONS cho khớp bản Markdown.~~ Xong 26/12, kèm trang mới "Giải thích code" trong artifact (file nguồn chỉ giữ ở máy, không commit).
 
 ## 1. Tạo bảng
 
@@ -107,35 +91,20 @@ Root layout: font, icon, Toaster
 
 ## 3. Thẻ cần làm → dán vào cột `Backlog`
 
-Dán cả khối, chọn **Create 26 cards**. Thứ tự từ trên xuống là thứ tự nên làm.
+Dán cả khối, chọn **Create 11 cards**. Thứ tự từ trên xuống là thứ tự nên làm. (Bản cũ 26 thẻ đã gộp còn 11; 4 thẻ nền tảng đã xong.)
 
 ```
-Đưa wireframe SVG vào Figma
-Khai báo types LiteAPI & Mock API
-Proxy Route Handler LiteAPI
-Axios + RTK Query base
-Mock API core: db, adapter, router, seed
-Header, Footer, layout (site)
-Đăng nhập / Đăng ký
-Bảo vệ route + UserMenu
-Thanh tìm kiếm
-Trang chủ
-Trang kết quả tìm kiếm
-Bản đồ khách sạn
-Chi tiết khách sạn
+Khung site + Đăng nhập
+Trang chủ + Thanh tìm kiếm
+Kết quả tìm kiếm + Bản đồ
+Chi tiết khách sạn + Yêu thích
 Checkout + đặt phòng
-Chuyến đi + chi tiết đơn
-Đánh giá
-Yêu thích + đã xem gần đây
-Trang tài khoản
-Admin: layout + Dashboard
-Admin: Người dùng
-Admin: Đơn đặt phòng
-Admin: Đánh giá
-Admin: Điểm đến nổi bật
+Khu vực của tôi: Chuyến đi, Đánh giá, Tài khoản
+Admin (1): layout, Người dùng, Điểm đến
+Admin (2): Dashboard, Đơn đặt phòng, Đánh giá
 Responsive + trạng thái + trợ năng
-Deploy Vercel + README
-Video demo + nộp bài
+Deploy, README, video, nộp bài
+Đưa wireframe SVG vào Figma
 ```
 
 ## 4. Nhãn và checklist cho từng thẻ
@@ -224,82 +193,65 @@ seed.json: tài khoản demo USER + ADMIN, điểm đến nổi bật
 resetDb(): khôi phục dữ liệu mẫu (nút đặt ở thẻ Đăng nhập)
 ```
 
-### Header, Footer, layout (site) — `UI`
+### Khung site + Đăng nhập — `UI` `Mock`
 ```
+app/(site)/layout.tsx: Header + Footer
 Header desktop + menu Offcanvas mobile
 Footer
-app/(site)/layout.tsx
-```
-
-### Đăng nhập / Đăng ký — `UI` `Mock`
-```
-schemas/auth.ts (Zod)
-components/common/FormField.tsx
-Mock: /auth/register, /auth/login, /auth/logout, /auth/me
-Mật khẩu băm SHA-256
-authSlice: lưu user, token
-LoginView, RegisterView, layout (auth)
-Hiện tài khoản demo ở trang đăng nhập
-Nút "Khôi phục dữ liệu mẫu" gọi resetDb()
-Kiểm tra: email trùng báo 409
-```
-
-### Bảo vệ route + UserMenu — `UI`
-```
+Trang chủ tạm thay trang thử theme ở app/page.tsx
+schemas/auth.ts (Zod) + components/common/FormField.tsx
+Mock: /auth/register, /auth/login, /auth/logout
+authSlice: user, trạng thái (token chỉ ở localStorage); tải lại trang thì khôi phục phiên bằng /auth/me
+Lỗi 401 từ Mock API: đăng xuất, chuyển /login
+app/(auth)/layout.tsx + LoginView, RegisterView
+Trang đăng nhập: tài khoản demo + nút "Khôi phục dữ liệu mẫu" (resetDb)
 hooks/useRequireAuth (nhớ trang cũ để quay lại)
-Chặn /admin với USER
-UserMenu: Chuyến đi, Yêu thích, Tài khoản, Quản trị, Đăng xuất
-Kiểm tra: tải lại trang vẫn đăng nhập
+UserMenu: Chuyến đi, Yêu thích, Tài khoản, Quản trị (ADMIN), Đăng xuất
+Kiểm tra: email trùng báo 409, tải lại trang vẫn đăng nhập, font của toast
 ```
 
-### Thanh tìm kiếm — `UI` `API`
+### Trang chủ + Thanh tìm kiếm — `UI` `API` `Mock`
 ```
 lib/text.ts: bỏ dấu tiếng Việt
-Bảng ánh xạ tên thành phố có dấu ↔ tên LiteAPI
-DestinationAutocomplete (debounce 300 ms)
+Ánh xạ tên có dấu ↔ tên LiteAPI (dùng displayName của điểm đến nổi bật)
+DestinationAutocomplete (debounce 300 ms, dùng getCities)
 DateRangeField (tối đa 30 đêm)
 GuestPicker (phòng, người lớn, trẻ em + tuổi)
-schemas/search.ts
+schemas/search.ts + searchSlice
 Bấm Tìm → /search với tham số trên URL
+Trang chủ: Hero + SearchBar
+Điểm đến nổi bật (getDestinations), bấm vào thì tìm theo thành phố đó
+liteApi: getHotels; HotelCard bản cơ bản; mục Khách sạn đánh giá cao
+components/common: Skeleton, SafeImage, StarRating, ScoreBadge
 ```
 
-### Trang chủ — `UI` `API` `Mock`
-```
-Hero + SearchBar
-Điểm đến nổi bật (Mock /destinations)
-Khách sạn đánh giá cao (LiteAPI /data/hotels)
-Đã xem gần đây
-Skeleton khi tải
-```
-
-### Trang kết quả tìm kiếm — `UI` `API`
+### Kết quả tìm kiếm + Bản đồ — `UI` `API`
 ```
 liteApi: searchRates (POST /hotels/rates)
+Ghép giá với tên, ảnh từ getHotels theo hotelId
 hooks/useSearchParamsState
-HotelCard: giá cho N đêm, nhãn huỷ miễn phí
-FilterPanel: giá, sao, điểm, tiện nghi, bữa ăn, huỷ miễn phí
+HotelCard: thêm giá cho N đêm, nhãn huỷ miễn phí
+FilterPanel: giá, sao, điểm, tiện nghi, bữa ăn, huỷ miễn phí (Offcanvas trên mobile)
 SortSelect
-Pagination
-Trạng thái trống + lỗi + thử lại
-Bộ lọc Offcanvas trên mobile
-```
-
-### Bản đồ khách sạn — `UI`
-```
-HotelMap (Leaflet, tải bằng next/dynamic ssr:false)
-Ghim kèm giá
+components/common/Pagination (dùng lại ở Admin)
+EmptyState; trạng thái lỗi + nút thử lại
+HotelMap (Leaflet, tải bằng next/dynamic ssr:false), ghim kèm giá
 Nút chuyển Danh sách / Bản đồ
 ```
 
-### Chi tiết khách sạn — `UI` `API`
+### Chi tiết khách sạn + Yêu thích — `UI` `API` `Mock`
 ```
-liteApi: getHotel, getReviews
+liteApi: getHotel, getReviews, giá phòng theo hotelId
 HotelGallery (xem ảnh toàn màn hình)
 HotelOverview, FacilityList
-RoomRateTable: phòng, bữa ăn, chính sách huỷ, giá
-ReviewSection: LiteAPI + Mock
-Bản đồ vị trí
+RoomRateTable: phòng, bữa ăn, chính sách huỷ (đổi cancelTime GMT sang giờ VN), giá
+ReviewSection: đánh giá LiteAPI + Mock (GET /reviews)
+Bản đồ vị trí (dùng lại HotelMap)
 Thanh giá cố định ở đáy trên mobile
+Mock: /wishlist (GET, POST, DELETE)
+WishlistButton (hiệu ứng nảy) trên HotelCard và trang chi tiết
+WishlistView (/wishlist)
+Lưu đã xem gần đây + mục "Đã xem gần đây" ở trang chủ
 ```
 
 ### Checkout + đặt phòng — `UI` `API` `Mock`
@@ -311,73 +263,44 @@ Form người đặt + khách từng phòng (Zod)
 Hộp thoại khi giá / chính sách thay đổi
 Thanh toán ACC_CREDIT_CARD + clientReference
 Khoá nút khi đang gửi
-Lưu Mock /my-bookings
+Mock: POST /my-bookings (lưu liên kết đơn ↔ tài khoản)
 Trang đặt thành công
+Kiểm tra lại type Booking với dữ liệu thật
 ```
 
-### Chuyến đi + chi tiết đơn — `UI` `API` `Mock`
+### Khu vực của tôi: Chuyến đi, Đánh giá, Tài khoản — `UI` `API` `Mock`
 ```
-Tab Sắp tới / Đã hoàn thành / Đã huỷ
+Mock: GET /my-bookings
+Chuyến đi: tab Sắp tới / Đã hoàn thành / Đã huỷ
 liteApi: getBooking, cancelBooking, amendBooking
+components/common/ConfirmDialog (dùng lại ở Admin)
 Hộp thoại huỷ kèm phí dự kiến
 Form sửa thông tin khách
+Mock: /reviews (POST, PUT, DELETE), chỉ người đã đặt mới đánh giá
+Form đánh giá: điểm 1–10, tiêu đề, hài lòng, chưa hài lòng
+Mock: PUT /me, PUT /me/password, POST /me/avatar
+Trang tài khoản: sửa hồ sơ, đổi avatar (xem trước, nén ảnh), đổi mật khẩu (kiểm tra mật khẩu cũ)
 ```
 
-### Đánh giá — `UI` `Mock`
-```
-Mock: /reviews (GET, POST, PUT, DELETE)
-Chỉ người đã đặt mới đánh giá
-Form: điểm 1–10, tiêu đề, hài lòng, chưa hài lòng
-```
-
-### Yêu thích + đã xem gần đây — `UI` `Mock`
-```
-Mock: /wishlist
-WishlistButton (hiệu ứng nảy)
-WishlistView
-Lưu đã xem gần đây
-```
-
-### Trang tài khoản — `UI` `Mock`
-```
-Sửa hồ sơ (PUT /me)
-Đổi avatar: xem trước, nén ảnh
-Đổi mật khẩu (kiểm tra mật khẩu cũ)
-```
-
-### Admin: layout + Dashboard — `UI`
+### Admin (1): layout, Người dùng, Điểm đến — `UI` `Mock`
 ```
 admin/layout.tsx + AdminSidebar
-Chặn người không phải ADMIN
-AdminToolbar, ConfirmDialog dùng chung
-Thẻ số liệu + biểu đồ đơn theo ngày
+Chặn người không phải ADMIN (USER về trang chủ kèm thông báo)
+AdminToolbar dùng chung: tìm kiếm, lọc, nút thêm
+Mock: /users (GET phân trang, POST, PUT, PATCH status, DELETE)
+Người dùng: tìm, phân trang, thêm / sửa trong Modal, khoá / mở khoá, đổi vai trò, xoá
+Mock: /destinations (POST, PUT, DELETE)
+Điểm đến: thêm / sửa / xoá, sắp xếp thứ tự, chọn thành phố từ danh sách LiteAPI
+Thay ảnh tạm trong seed
 ```
 
-### Admin: Người dùng — `UI` `Mock`
-```
-Tìm, phân trang
-Thêm / sửa trong Modal
-Khoá / mở khoá, đổi vai trò, xoá
-```
-
-### Admin: Đơn đặt phòng — `UI` `API`
+### Admin (2): Dashboard, Đơn đặt phòng, Đánh giá — `UI` `API` `Mock`
 ```
 liteApi: listBookings
-Lọc trạng thái, ngày
-Xem chi tiết, huỷ đơn
-```
-
-### Admin: Đánh giá — `UI` `Mock`
-```
-Danh sách, tìm kiếm
-Ẩn / hiện, xoá
-```
-
-### Admin: Điểm đến nổi bật — `UI` `Mock`
-```
-Thêm / sửa / xoá
-Sắp xếp thứ tự
-Chọn thành phố từ danh sách LiteAPI
+Đơn đặt phòng: lọc trạng thái, ngày; xem chi tiết, huỷ đơn
+Mock: GET /reviews/admin, PATCH /reviews/:id/visibility
+Đánh giá: danh sách, tìm kiếm, ẩn / hiện, xoá
+Dashboard: thẻ số liệu + biểu đồ đơn theo ngày
 ```
 
 ### Responsive + trạng thái + trợ năng — `UI`
@@ -391,18 +314,12 @@ not-found.tsx, error.tsx, metadata từng trang
 npm run lint, npm run build không lỗi
 ```
 
-### Deploy Vercel + README — `Docs`
+### Deploy, README, video, nộp bài — `Docs`
 ```
-Import repo vào Vercel
-Thêm biến LITEAPI_KEY
+Import repo vào Vercel, thêm biến LITEAPI_KEY (nên làm thử ngay sau thẻ Khung site)
 README: giới thiệu, công nghệ, cách chạy, tài khoản demo, link
 Cập nhật báo cáo theo thực tế
-```
-
-### Video demo + nộp bài — `Docs`
-```
-Quay video theo kịch bản trong báo cáo
-Đăng YouTube
+Quay video theo kịch bản ở mục 19 báo cáo, đăng YouTube
 Gửi link GitHub, web, video, Figma, Trello, báo cáo
 ```
 

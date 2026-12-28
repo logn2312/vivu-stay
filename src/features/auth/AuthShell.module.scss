@@ -1,0 +1,36 @@
+@use "../../styles/variables" as *;
+@use "../../styles/mixins" as *;
+
+.aside {
+  position: relative;
+  height: 100%;
+  min-height: 560px;
+  overflow: hidden;
+  border-radius: 24px;
+  background: #dce3eb;
+}
+
+.photo {
+  object-fit: cover;
+}
+
+.caption {
+  position: absolute;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  left: 1.5rem;
+  padding: 1.25rem 1.5rem;
+  border-radius: $border-radius-lg;
+  background: #fff;
+}
+
+.card {
+  @include card-surface;
+  height: 100%;
+  padding: 2rem 1.25rem;
+  border-radius: 24px;
+
+  @media (min-width: 576px) {
+    padding: 3rem 3.5rem;
+  }
+}

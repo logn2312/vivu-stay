@@ -1,0 +1,32 @@
+@use "../../styles/variables" as *;
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: $body-color;
+  text-decoration: none;
+
+  &:hover {
+    color: $body-color;
+  }
+}
+
+.accent {
+  color: $link-color;
+}
+
+.light {
+  color: #fff;
+
+  &:hover {
+    color: #fff;
+  }
+
+  .accent {
+    color: #a9c6e8;
+  }
+}

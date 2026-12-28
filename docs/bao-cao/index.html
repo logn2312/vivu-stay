@@ -417,7 +417,7 @@ footer p{margin:0}
     <div><b>bookingLinks</b><p>bookingId (mã LiteAPI), userId, hotelId, hotelName, checkin, checkout, createdAt</p></div>
     <div><b>reviews</b><p>id, userId, hotelId, bookingId, score 1–10, headline, pros, cons, hidden, createdAt</p></div>
     <div><b>wishlists</b><p>userId, hotelId, createdAt</p></div>
-    <div><b>destinations</b><p>id, cityName, countryCode, image, description, order</p></div>
+    <div><b>destinations</b><p>id, cityName, displayName, countryCode, image, description, order</p></div>
   </div>
   <p class="small" style="margin-top:12px"><code>hotelId</code> và <code>bookingId</code> là mã của LiteAPI, điểm nối giữa hai nguồn dữ liệu. Mật khẩu băm SHA-256 (Web Crypto) trước khi lưu; token phiên là chuỗi ngẫu nhiên <code>crypto.randomUUID()</code> có hạn dùng; mỗi endpoint kiểm tra token và vai trò.</p>
 </div></section>
