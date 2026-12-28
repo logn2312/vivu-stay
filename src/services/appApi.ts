@@ -1,7 +1,8 @@
 import { createAction } from "@reduxjs/toolkit";
 import { createApi } from "@reduxjs/toolkit/query/react";
 import type { LoginInput, RegisterBody } from "@/schemas/auth";
-import type { ApiResponse, Destination, LoginResponse, PublicReview, User, WishlistItem } from "@/types/app";
+import type { BookingLinkBody } from "@/schemas/booking";
+import type { ApiResponse, BookingLink, Destination, LoginResponse, PublicReview, User, WishlistItem } from "@/types/app";
 import { axiosBaseQuery } from "./baseQuery";
 import { appHttp } from "./http";
 import { clearToken, getToken, setToken } from "./token";
@@ -42,13 +43,13 @@ export const appApi = createApi({
       query: (body) => ({ url: "/auth/login", method: "POST", data: body }),
       transformResponse: (res: ApiResponse<LoginResponse>) => res.content,
       onQueryStarted: saveToken,
-      invalidatesTags: ["Wishlist"], // phiên trước hết hạn rồi đăng nhập tài khoản khác: không giữ danh sách cũ
+      invalidatesTags: ["Wishlist", "BookingLink"], // phiên trước hết hạn rồi đăng nhập tài khoản khác: không giữ danh sách cũ
     }),
     register: build.mutation<LoginResponse, RegisterBody>({
       query: (body) => ({ url: "/auth/register", method: "POST", data: body }),
       transformResponse: (res: ApiResponse<LoginResponse>) => res.content,
       onQueryStarted: saveToken,
-      invalidatesTags: ["Wishlist"], // phiên trước hết hạn rồi đăng nhập tài khoản khác: không giữ danh sách cũ
+      invalidatesTags: ["Wishlist", "BookingLink"], // phiên trước hết hạn rồi đăng nhập tài khoản khác: không giữ danh sách cũ
     }),
     logout: build.mutation<null, void>({
       query: () => ({ url: "/auth/logout", method: "POST" }),
@@ -106,6 +107,18 @@ export const appApi = createApi({
       invalidatesTags: ["Wishlist"],
     }),
 
+    // ===== Đơn của tôi: liên kết đơn LiteAPI ↔ tài khoản =====
+    getMyBookings: build.query<BookingLink[], void>({
+      query: () => ({ url: "/my-bookings" }),
+      transformResponse: (res: ApiResponse<BookingLink[]>) => res.content,
+      providesTags: ["BookingLink"],
+    }),
+    saveMyBooking: build.mutation<BookingLink, BookingLinkBody>({
+      query: (body) => ({ url: "/my-bookings", method: "POST", data: body }),
+      transformResponse: (res: ApiResponse<BookingLink>) => res.content,
+      invalidatesTags: ["BookingLink"],
+    }),
+
     // ===== Đánh giá =====
     getHotelReviews: build.query<PublicReview[], string>({
       query: (hotelId) => ({ url: "/reviews", params: { hotelId } }),
@@ -125,4 +138,6 @@ export const {
   useAddToWishlistMutation,
   useRemoveFromWishlistMutation,
   useGetHotelReviewsQuery,
+  useGetMyBookingsQuery,
+  useSaveMyBookingMutation,
 } = appApi;

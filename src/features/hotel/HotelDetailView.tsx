@@ -22,6 +22,8 @@ import { fromSearchParams, guestsLabel, STAY_KEYS, stayLabel, toSearchParams } f
 import { searchSchema, type SearchDraft } from "@/schemas/search";
 import { useGetDestinationsQuery } from "@/services/appApi";
 import { useGetHotelQuery, useGetHotelRatesQuery } from "@/services/liteApi";
+import { offerSelected } from "@/store/checkoutSlice";
+import { useAppDispatch } from "@/store/hooks";
 import type { AppError } from "@/types/app";
 import HotelGallery from "./HotelGallery";
 import HotelLocation from "./HotelLocation";
@@ -41,6 +43,7 @@ export default function HotelDetailView() {
   const { id } = useParams<{ id: string }>();
   const hotelId = decodeURIComponent(id);
   const router = useRouter();
+  const dispatch = useAppDispatch();
   const [params, update] = useSearchParamsState();
   const { data: destinations } = useGetDestinationsQuery();
 
@@ -104,9 +107,18 @@ export default function HotelDetailView() {
     update(Object.fromEntries(STAY_KEYS.map((key) => [key, p.get(key)])), { history: "push" });
   }
 
-  function book(group: RoomGroup, option: RoomOption) {
-    // Thẻ "Checkout + đặt phòng" sẽ giữ giá (prebook) bằng offerId này. Trang checkout yêu cầu đăng nhập,
-    // chưa đăng nhập thì useRequireAuth đưa sang /login rồi quay lại đúng URL này (giữ nguyên phòng đã chọn)
+  function book(_group: RoomGroup, option: RoomOption) {
+    // Nhớ lựa chọn để trang đặt phòng so với giá giữ được (prebook) và báo nếu giá đã đổi
+    dispatch(
+      offerSelected({
+        offerId: option.offerId,
+        hotelId,
+        price: option.price,
+        boardType: option.boardType,
+        refundable: option.cancel.refundable,
+      }),
+    );
+    // offerId vẫn nằm trên URL: tải lại trang, hay chưa đăng nhập phải qua /login rồi quay lại, vẫn giữ đúng phòng đã chọn
     const p = new URLSearchParams(stayQuery);
     p.set("hotelId", hotelId);
     p.set("offerId", option.offerId);

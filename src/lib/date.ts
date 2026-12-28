@@ -58,3 +58,11 @@ export function formatMonthYear(iso: string) {
   const d = dayjs(iso);
   return d.isValid() ? `Tháng ${d.format("M/YYYY")}` : "";
 }
+
+// "2027-01-20" → "T4, 20/01/2027" (dayjs: 0 là Chủ nhật)
+const WEEKDAYS = ["CN", "T2", "T3", "T4", "T5", "T6", "T7"];
+
+export function formatDateWithWeekday(date: string) {
+  const d = dayjs(date);
+  return d.isValid() ? `${WEEKDAYS[d.day()]}, ${d.format("DD/MM/YYYY")}` : date;
+}

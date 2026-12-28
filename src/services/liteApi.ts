@@ -1,6 +1,8 @@
 import { createApi } from "@reduxjs/toolkit/query/react";
 import type {
   BoardType,
+  Booking,
+  BookRequest,
   City,
   Hotel,
   HotelDetail,
@@ -9,6 +11,7 @@ import type {
   LiteResponse,
   LiteReview,
   Occupancy,
+  Prebook,
   RatesResponse,
   ReviewListResponse,
 } from "@/types/lite";
@@ -111,6 +114,7 @@ const DAY = 60 * 60 * 24;
 export const liteApi = createApi({
   reducerPath: "liteApi",
   baseQuery: axiosBaseQuery(liteHttp),
+  tagTypes: ["Booking"],
   endpoints: (build) => ({
     getCities: build.query<City[], void>({
       query: () => ({ url: "/data/cities", params: { countryCode: "VN" } }),
@@ -167,6 +171,33 @@ export const liteApi = createApi({
       transformResponse: (res: ReviewListResponse) => ({ reviews: res.data ?? [], total: res.total ?? 0 }),
       keepUnusedDataFor: 60 * 60,
     }),
+
+    // ===== Đặt phòng (host book.liteapi.travel, proxy chọn host theo đường dẫn) =====
+    // Giữ giá: xác nhận giá cuối cùng của offerId vừa chọn. Là POST nhưng chỉ "đọc" giá, không tạo gì,
+    // nên viết thành query: RTK Query gộp hai lần gọi cùng offerId (React StrictMode chạy effect hai lần)
+    prebook: build.query<Prebook, string>({
+      query: (offerId) => ({ url: "/rates/prebook", method: "POST", data: { offerId, usePaymentSdk: false } }),
+      transformResponse: (res: LiteResponse<Prebook>) => res.data,
+      keepUnusedDataFor: 5 * 60, // giá giữ được trong thời gian ngắn; quay lại sau lâu hơn thì giữ giá lại
+    }),
+    // Đặt phòng: mutation vì tạo dữ liệu mới. Mất khoảng 4 giây ở sandbox
+    book: build.mutation<Booking, BookRequest>({
+      query: (body) => ({ url: "/rates/book", method: "POST", data: body }),
+      transformResponse: (res: LiteResponse<Booking>) => res.data,
+    }),
+    // Tra đơn theo clientReference: dùng khi đặt lại bị báo trùng (4005), tức lần trước đã thành công
+    // nhưng phản hồi không về tới trình duyệt (mất mạng, quá thời gian chờ)
+    findBookingByReference: build.query<Booking | null, string>({
+      query: (clientReference) => ({ url: "/bookings", params: { clientReference } }),
+      transformResponse: (res: LiteResponse<Booking[]>) => res.data?.[0] ?? null,
+      keepUnusedDataFor: 0,
+    }),
+    getBooking: build.query<Booking, string>({
+      query: (bookingId) => ({ url: `/bookings/${encodeURIComponent(bookingId)}` }),
+      transformResponse: (res: LiteResponse<Booking>) => res.data,
+      providesTags: (_result, _error, bookingId) => [{ type: "Booking", id: bookingId }],
+      keepUnusedDataFor: 60,
+    }),
   }),
 });
 
@@ -177,4 +208,8 @@ export const {
   useGetHotelQuery,
   useGetHotelRatesQuery,
   useGetReviewsQuery,
+  usePrebookQuery,
+  useBookMutation,
+  useLazyFindBookingByReferenceQuery,
+  useGetBookingQuery,
 } = liteApi;

@@ -258,43 +258,102 @@ export interface RatesResponse {
   error?: LiteError["error"];
 }
 
-// ===== Giữ giá: POST /rates/prebook =====
+// ===== Giữ giá: POST /rates/prebook (đã thử với sandbox 28/12/2026) =====
+// Mỗi phòng của đơn là một rate, theo thứ tự occupancyNumber 1, 2…
+export interface PrebookRate extends Rate {
+  occupancyNumber: number;
+  adultCount: number;
+  childCount: number;
+  childrenAges: number[];
+  remarks: string; // ghi chú của khách sạn, HTML tiếng Anh
+}
+
+export type PaymentMethod = "ACC_CREDIT_CARD" | "NUITEE_PAY" | "WALLET" | "TRANSACTION_ID";
+
 export interface Prebook {
   prebookId: string;
   offerId: string;
   hotelId: string;
-  price: number;
+  price: number; // tổng cả kỳ nghỉ, mọi phòng
   currency: string;
   checkin: string;
   checkout: string;
+  // Thay đổi so với lúc tìm giá. Sandbox luôn trả 0 / false nên chưa thử được trường hợp có thay đổi
   priceDifferencePercent: number;
   cancellationChanged: boolean;
   boardChanged: boolean;
-  roomTypes: { rates: Rate[] }[];
+  paymentTypes: PaymentMethod[];
+  termsAndConditions?: string;
+  roomTypes: { rates: PrebookRate[] }[];
 }
 
-// ===== Đơn đặt phòng: chưa có mẫu, viết theo mục 8.1, kiểm tra lại ở thẻ Checkout =====
-export type BookingStatus = "CONFIRMED" | "CANCELLED" | "CANCELLED_WITH_CHARGES";
-
+// ===== Đặt phòng: POST /rates/book =====
 export interface BookingHolder {
   firstName: string;
   lastName: string;
   email: string;
-  phone?: string;
+  phone: string; // dạng quốc tế "+84901234567"
+}
+
+export interface BookingGuest extends BookingHolder {
+  occupancyNumber: number; // khách của phòng số mấy
+  remarks: string; // yêu cầu đặc biệt
+}
+
+export interface BookRequest {
+  prebookId: string;
+  // Mã do mình tạo, gửi lại lần hai thì LiteAPI trả 400 mã 4005 thay vì tạo đơn thứ hai.
+  // Đã thử: cùng prebookId nhưng clientReference khác thì VẪN tạo thêm đơn
+  clientReference: string;
+  holder: BookingHolder;
+  guests: BookingGuest[];
+  payment: { method: "ACC_CREDIT_CARD" }; // sandbox: giả lập, không trừ tiền
+}
+
+export type BookingStatus = "CONFIRMED" | "CANCELLED" | "CANCELLED_WITH_CHARGES";
+
+// Viết theo response thật của POST /rates/book và GET /bookings/{id} (28/12/2026), chỉ giữ trường app dùng.
+// Sandbox trộn dữ liệu giữa các phòng của đơn nhiều phòng (adults, firstName, remarks lệch phòng):
+// chỉ occupancy_number, guests[], childrenAges và hotel.rooms[].mappedRoomName là khớp
+export interface BookedRoom {
+  occupancy_number: number;
+  roomType: { name: string }; // sandbox ghi "Test rate 1"; tên thật nằm ở hotel.rooms[].mappedRoomName
+  boardType: string;
+  boardName: string;
+  adults: number;
+  children: number;
+  childrenAges: number[] | null;
+  amount: number;
+  currency: string;
+  guests: BookingGuest[];
+  rate?: { retailRate: { taxesAndFees?: TaxOrFee[] | null } };
 }
 
 export interface Booking {
   bookingId: string;
+  clientReference: string;
   status: BookingStatus;
+  hotelConfirmationCode: string;
   checkin: string;
   checkout: string;
+  hotel: {
+    hotelId: string;
+    name: string;
+    address?: string; // có ở GET /bookings/{id}, không có ở response đặt phòng
+    city?: string;
+    starRating?: number;
+    thumbnail?: string;
+    checkinCheckoutTimes?: CheckinCheckoutTimes;
+    rooms?: { occupancyNumber: number; mappedRoomId: number; mappedRoomName: string }[] | null;
+  };
+  bookedRooms: BookedRoom[];
+  holder: BookingHolder;
   price: number;
   currency: string;
-  hotel: { hotelId: string; name: string };
-  bookedRooms: { roomType: { name: string }; adults: number; children: number }[];
-  holder: BookingHolder;
-  cancellationPolicies: CancellationPolicies;
-  createdAt: string;
+  cancellationPolicies: { cancelPolicyInfos: CancelPolicyInfo[] | null; refundableTag: RefundableTag };
+  lastFreeCancellationDate: string | null; // "2027-01-15T23:59:59Z"
+  createdAt: string; // "2026-12-28T07:08:14", không ghi múi giờ
+  sandbox?: number; // 1: đơn thử nghiệm
 }
 
 export interface CancelResult {
