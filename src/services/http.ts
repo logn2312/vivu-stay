@@ -14,7 +14,7 @@ const LITE_MESSAGES: Record<number, string> = {
 
 type RetryConfig = InternalAxiosRequestConfig & { retryCount?: number };
 
-function isAppError(value: unknown): value is AppError {
+export function isAppError(value: unknown): value is AppError {
   return typeof value === "object" && value !== null && "status" in value && "message" in value && !isAxiosError(value);
 }
 

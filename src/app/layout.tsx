@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Be_Vietnam_Pro } from "next/font/google";
 import { Toaster } from "sonner";
+import AuthBootstrap from "@/features/auth/AuthBootstrap";
 import StoreProvider from "@/store/StoreProvider";
 import "bootstrap-icons/font/bootstrap-icons.css";
 import "@/styles/globals.scss";
@@ -28,9 +29,14 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="vi" className={beVietnam.variable}>
-      <body>
-        <StoreProvider>{children}</StoreProvider>
+    // data-scroll-behavior: Bootstrap bật cuộn mượt, Next cần biết để tắt nó khi chuyển trang
+    <html lang="vi" className={beVietnam.variable} data-scroll-behavior="smooth">
+      {/* flex dọc + min-vh-100: trang ít nội dung thì footer vẫn nằm sát đáy */}
+      <body className="d-flex flex-column min-vh-100">
+        <StoreProvider>
+          <AuthBootstrap />
+          {children}
+        </StoreProvider>
         <Toaster
           position="bottom-right"
           richColors

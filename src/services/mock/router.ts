@@ -10,6 +10,7 @@ export interface MockRequest {
   query: Record<string, string>; // phần ?page=1
   body: unknown;
   user: UserRow | null; // người đang đăng nhập, null nếu chưa
+  token: string | null; // token gửi kèm, dùng khi đăng xuất
 }
 
 export interface Route {
@@ -63,7 +64,7 @@ export function createRouter(routes: Route[]) {
     }
 
     try {
-      return await route.handler({ params, query: req.query, body: req.body, user });
+      return await route.handler({ params, query: req.query, body: req.body, user, token: req.token });
     } catch {
       return fail(500, "Máy chủ giả lập gặp lỗi");
     }
