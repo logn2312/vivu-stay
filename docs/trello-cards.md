@@ -4,11 +4,11 @@
 
 Bảng Trello: https://trello.com/b/7u0u1Q1m (đang riêng tư; trước khi nộp đổi sang Public hoặc mời giảng viên)
 
-**Đã xong 15 thẻ (nền tảng, khung site, đăng nhập, trang chủ + thanh tìm kiếm). Còn 9 thẻ, gộp từ 22 thẻ cũ**: các phần dùng chung component, state hoặc endpoint được làm cùng một thẻ để khỏi phải quay lại sửa.
+**Đã xong 16 thẻ (nền tảng, khung site, đăng nhập, trang chủ, kết quả tìm kiếm + bản đồ). Còn 8 thẻ, gộp từ 22 thẻ cũ**: các phần dùng chung component, state hoặc endpoint được làm cùng một thẻ để khỏi phải quay lại sửa.
 
 Quy trình mỗi thẻ: tạo nhánh `feature/...` từ `develop` → code → PR vào `develop` → kéo thẻ sang Review → merge → Done.
 
-### ✅ Đã làm (15)
+### ✅ Đã làm (16)
 
 | # | Thẻ | Kết quả |
 |---|---|---|
@@ -27,20 +27,20 @@ Quy trình mỗi thẻ: tạo nhánh `feature/...` từ `develop` → code → P
 | 13 | Mock API core: db, adapter, router, seed | PR #5 · `appApi.getDestinations`, `GET /auth/me`; demo `user@vivustay.demo` / `User@123`, `admin@vivustay.demo` / `Admin@123` |
 | 14 | Khung site + Đăng nhập | PR #6 · Header, Footer, `/login`, `/register`, `authSlice`, `useRequireAuth`; Mock API thêm register, login, logout |
 | 15 | Trang chủ + Thanh tìm kiếm | PR #7 · `SearchBar` (gợi ý điểm đến không dấu, chọn ngày tối đa 30 đêm, chọn phòng + tuổi trẻ em), tìm kiếm trên URL `/search?...`, Điểm đến nổi bật kèm số khách sạn, Khách sạn được đánh giá cao; `/search` tạm chỉ tóm tắt |
+| 16 | Kết quả tìm kiếm + Bản đồ | PR #8 · `liteApi.searchRates` (giá rẻ nhất mỗi khách sạn, ~160 khách sạn mỗi thành phố); bộ lọc giá, sao, điểm, tiện nghi, bữa sáng, huỷ miễn phí; 5 cách sắp xếp; phân trang 20; bản đồ Leaflet ghim kèm giá; mọi lựa chọn nằm trên URL |
 
-### ⬜ Chưa làm (9), theo thứ tự nên làm
+### ⬜ Chưa làm (8), theo thứ tự nên làm
 
 | # | Thẻ | Gộp từ thẻ cũ | Vì sao gộp |
 |---|---|---|---|
-| 1 | Kết quả tìm kiếm + Bản đồ | Trang kết quả tìm kiếm · Bản đồ khách sạn | Bản đồ là chế độ xem thứ hai của cùng kết quả; thay trang `/search` tạm |
-| 2 | Chi tiết khách sạn + Yêu thích | Chi tiết khách sạn · Yêu thích + đã xem gần đây | Nút yêu thích và "đã xem gần đây" ghi ở trang chi tiết |
-| 3 | Checkout + đặt phòng | (giữ nguyên) | Luồng riêng, nhiều bước |
-| 4 | Khu vực của tôi: Chuyến đi, Đánh giá, Tài khoản | Chuyến đi + chi tiết đơn · Đánh giá · Trang tài khoản | Cùng là trang cá nhân trong UserMenu; viết đánh giá từ đơn đã đặt |
-| 5 | Admin (1): layout, Người dùng, Điểm đến | Admin: layout · Admin: Người dùng · Admin: Điểm đến nổi bật | Cùng dạng bảng + Modal thêm/sửa trên Mock API |
-| 6 | Admin (2): Dashboard, Đơn đặt phòng, Đánh giá | Admin: Dashboard · Admin: Đơn đặt phòng · Admin: Đánh giá | Dashboard tính số liệu từ chính đơn và đánh giá |
-| 7 | Responsive + trạng thái + trợ năng | (giữ nguyên) | Rà soát toàn bộ sau khi đủ màn hình |
-| 8 | Deploy, README, video, nộp bài | Deploy Vercel + README · Video demo + nộp bài | Cùng là bước nộp; nên **deploy thử sớm** (khung site đã xong) |
-| 9 | Đưa wireframe SVG vào Figma | (giữ nguyên) | Làm tay, xen kẽ lúc nào cũng được |
+| 1 | Chi tiết khách sạn + Yêu thích | Chi tiết khách sạn · Yêu thích + đã xem gần đây | Nút yêu thích và "đã xem gần đây" ghi ở trang chi tiết |
+| 2 | Checkout + đặt phòng | (giữ nguyên) | Luồng riêng, nhiều bước |
+| 3 | Khu vực của tôi: Chuyến đi, Đánh giá, Tài khoản | Chuyến đi + chi tiết đơn · Đánh giá · Trang tài khoản | Cùng là trang cá nhân trong UserMenu; viết đánh giá từ đơn đã đặt |
+| 4 | Admin (1): layout, Người dùng, Điểm đến | Admin: layout · Admin: Người dùng · Admin: Điểm đến nổi bật | Cùng dạng bảng + Modal thêm/sửa trên Mock API |
+| 5 | Admin (2): Dashboard, Đơn đặt phòng, Đánh giá | Admin: Dashboard · Admin: Đơn đặt phòng · Admin: Đánh giá | Dashboard tính số liệu từ chính đơn và đánh giá |
+| 6 | Responsive + trạng thái + trợ năng | (giữ nguyên) | Rà soát toàn bộ sau khi đủ màn hình |
+| 7 | Deploy, README, video, nộp bài | Deploy Vercel + README · Video demo + nộp bài | Cùng là bước nộp; nên **deploy thử sớm** (khung site đã xong) |
+| 8 | Đưa wireframe SVG vào Figma | (giữ nguyên) | Làm tay, xen kẽ lúc nào cũng được |
 
 ### 📌 Việc lẻ còn treo
 
