@@ -4,11 +4,11 @@
 
 Bảng Trello: https://trello.com/b/7u0u1Q1m (đang riêng tư; trước khi nộp đổi sang Public hoặc mời giảng viên)
 
-**Đã xong 16 thẻ (nền tảng, khung site, đăng nhập, trang chủ, kết quả tìm kiếm + bản đồ). Còn 8 thẻ, gộp từ 22 thẻ cũ**: các phần dùng chung component, state hoặc endpoint được làm cùng một thẻ để khỏi phải quay lại sửa.
+**Đã xong 17 thẻ (nền tảng, khung site, đăng nhập, trang chủ, kết quả tìm kiếm + bản đồ, chi tiết khách sạn + yêu thích). Còn 7 thẻ, gộp từ 22 thẻ cũ**: các phần dùng chung component, state hoặc endpoint được làm cùng một thẻ để khỏi phải quay lại sửa.
 
 Quy trình mỗi thẻ: tạo nhánh `feature/...` từ `develop` → code → PR vào `develop` → kéo thẻ sang Review → merge → Done.
 
-### ✅ Đã làm (16)
+### ✅ Đã làm (17)
 
 | # | Thẻ | Kết quả |
 |---|---|---|
@@ -28,22 +28,23 @@ Quy trình mỗi thẻ: tạo nhánh `feature/...` từ `develop` → code → P
 | 14 | Khung site + Đăng nhập | PR #6 · Header, Footer, `/login`, `/register`, `authSlice`, `useRequireAuth`; Mock API thêm register, login, logout |
 | 15 | Trang chủ + Thanh tìm kiếm | PR #7 · `SearchBar` (gợi ý điểm đến không dấu, chọn ngày tối đa 30 đêm, chọn phòng + tuổi trẻ em), tìm kiếm trên URL `/search?...`, Điểm đến nổi bật kèm số khách sạn, Khách sạn được đánh giá cao; `/search` tạm chỉ tóm tắt |
 | 16 | Kết quả tìm kiếm + Bản đồ | PR #8 · `liteApi.searchRates` (giá rẻ nhất mỗi khách sạn, ~160 khách sạn mỗi thành phố); bộ lọc giá, sao, điểm, tiện nghi, bữa sáng, huỷ miễn phí; 5 cách sắp xếp; phân trang 20; bản đồ Leaflet ghim kèm giá; mọi lựa chọn nằm trên URL |
+| 17 | Chi tiết khách sạn + Yêu thích | PR #9 · `/hotels/[id]`: thư viện ảnh toàn màn hình, tổng quan, tiện nghi (dịch sẵn), bảng phòng trống theo loại phòng (`roomMapping`, hạn huỷ đổi sang giờ Việt Nam), đánh giá LiteAPI + Mock, chính sách, bản đồ, thanh giá ở đáy trên mobile; Mock `/wishlist` (GET, POST, DELETE) + `GET /reviews`; nút tim cập nhật lạc quan; `/wishlist`; Đã xem gần đây ở trang chủ |
 
-### ⬜ Chưa làm (8), theo thứ tự nên làm
+### ⬜ Chưa làm (7), theo thứ tự nên làm
 
 | # | Thẻ | Gộp từ thẻ cũ | Vì sao gộp |
 |---|---|---|---|
-| 1 | Chi tiết khách sạn + Yêu thích | Chi tiết khách sạn · Yêu thích + đã xem gần đây | Nút yêu thích và "đã xem gần đây" ghi ở trang chi tiết |
-| 2 | Checkout + đặt phòng | (giữ nguyên) | Luồng riêng, nhiều bước |
-| 3 | Khu vực của tôi: Chuyến đi, Đánh giá, Tài khoản | Chuyến đi + chi tiết đơn · Đánh giá · Trang tài khoản | Cùng là trang cá nhân trong UserMenu; viết đánh giá từ đơn đã đặt |
-| 4 | Admin (1): layout, Người dùng, Điểm đến | Admin: layout · Admin: Người dùng · Admin: Điểm đến nổi bật | Cùng dạng bảng + Modal thêm/sửa trên Mock API |
-| 5 | Admin (2): Dashboard, Đơn đặt phòng, Đánh giá | Admin: Dashboard · Admin: Đơn đặt phòng · Admin: Đánh giá | Dashboard tính số liệu từ chính đơn và đánh giá |
-| 6 | Responsive + trạng thái + trợ năng | (giữ nguyên) | Rà soát toàn bộ sau khi đủ màn hình |
-| 7 | Deploy, README, video, nộp bài | Deploy Vercel + README · Video demo + nộp bài | Cùng là bước nộp; nên **deploy thử sớm** (khung site đã xong) |
-| 8 | Đưa wireframe SVG vào Figma | (giữ nguyên) | Làm tay, xen kẽ lúc nào cũng được |
+| 1 | Checkout + đặt phòng | (giữ nguyên) | Luồng riêng, nhiều bước |
+| 2 | Khu vực của tôi: Chuyến đi, Đánh giá, Tài khoản | Chuyến đi + chi tiết đơn · Đánh giá · Trang tài khoản | Cùng là trang cá nhân trong UserMenu; viết đánh giá từ đơn đã đặt |
+| 3 | Admin (1): layout, Người dùng, Điểm đến | Admin: layout · Admin: Người dùng · Admin: Điểm đến nổi bật | Cùng dạng bảng + Modal thêm/sửa trên Mock API |
+| 4 | Admin (2): Dashboard, Đơn đặt phòng, Đánh giá | Admin: Dashboard · Admin: Đơn đặt phòng · Admin: Đánh giá | Dashboard tính số liệu từ chính đơn và đánh giá |
+| 5 | Responsive + trạng thái + trợ năng | (giữ nguyên) | Rà soát toàn bộ sau khi đủ màn hình |
+| 6 | Deploy, README, video, nộp bài | Deploy Vercel + README · Video demo + nộp bài | Cùng là bước nộp; nên **deploy thử sớm** (khung site đã xong) |
+| 7 | Đưa wireframe SVG vào Figma | (giữ nguyên) | Làm tay, xen kẽ lúc nào cũng được |
 
 ### 📌 Việc lẻ còn treo
 
+- Thẻ Checkout: nút "Đặt ngay" ở trang khách sạn đã chuyển sang `/checkout?hotelId=…&offerId=…&checkin=…&checkout=…&rooms=…&adults=…` (offerId dài khoảng 1.100 ký tự, cân nhắc giữ ở `checkoutSlice` thay vì để trên URL). Trang `/checkout` chưa có nên hiện 404.
 - Trello: bảng đã cập nhật theo 11 thẻ gộp (26/12); 21 thẻ cũ nằm trong Archived items. Trước khi nộp đổi bảng sang Public hoặc mời giảng viên.
 - Wireframe đăng nhập ghi mật khẩu demo `Demo@1234` / `Admin@1234`, còn seed và trang thật dùng `User@123` / `Admin@123`: sửa wireframe cho khớp khi rảnh.
 - iCloud đang tạo bản sao `… 2` trong project (thư mục `Documents` đồng bộ iCloud): nên chuyển project ra ngoài, ví dụ `~/Dev/vivu-stay`.
