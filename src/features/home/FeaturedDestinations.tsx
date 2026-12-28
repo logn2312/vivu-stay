@@ -1,13 +1,13 @@
 "use client";
 
 import Link from "next/link";
+import ErrorState from "@/components/common/ErrorState";
 import SafeImage from "@/components/common/SafeImage";
 import Skeleton from "@/components/common/Skeleton";
 import { formatNumber } from "@/lib/format";
 import { useGetDestinationsQuery } from "@/services/appApi";
 import { useGetHotelsQuery } from "@/services/liteApi";
 import type { Destination } from "@/types/app";
-import { SectionError } from "./SectionState";
 import styles from "./Home.module.scss";
 
 function HotelCount({ cityName }: { cityName: string }) {
@@ -49,7 +49,7 @@ export default function FeaturedDestinations() {
       <p className={styles.sectionLead}>Thành phố do quản trị viên chọn</p>
 
       {isError ? (
-        <SectionError message="Chưa tải được điểm đến." onRetry={refetch} />
+        <ErrorState message="Chưa tải được điểm đến." onRetry={refetch} />
       ) : isLoading || !data ? (
         <ul className={styles.destinations} aria-busy="true" aria-label="Đang tải điểm đến">
           {Array.from({ length: 4 }, (_, i) => (

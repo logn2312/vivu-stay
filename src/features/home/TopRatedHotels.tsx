@@ -1,9 +1,9 @@
 "use client";
 
+import ErrorState from "@/components/common/ErrorState";
 import HotelCard, { HotelCardSkeleton } from "@/components/hotel/HotelCard";
 import { useGetDestinationsQuery } from "@/services/appApi";
 import { useGetHotelsQuery } from "@/services/liteApi";
-import { SectionError } from "./SectionState";
 import styles from "./Home.module.scss";
 
 const SHOW = 4;
@@ -22,7 +22,7 @@ export default function TopRatedHotels() {
       <p className={styles.sectionLead}>Theo điểm của khách đã lưu trú</p>
 
       {isError ? (
-        <SectionError message="Chưa tải được danh sách khách sạn." onRetry={refetch} />
+        <ErrorState message="Chưa tải được danh sách khách sạn." onRetry={refetch} />
       ) : (
         <ul className={styles.hotels} aria-busy={isLoading} aria-label={isLoading ? "Đang tải khách sạn" : undefined}>
           {isLoading || !data

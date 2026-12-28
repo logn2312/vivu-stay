@@ -1,0 +1,67 @@
+@use "../../styles/variables" as *;
+
+.wrap {
+  min-height: 420px;
+  overflow: hidden;
+  border: 1px solid $border-color;
+  border-radius: $card-border-radius;
+}
+
+.map {
+  width: 100%;
+  height: 100%;
+  font-family: inherit;
+}
+
+// Nhãn giá: viên thuốc trắng, chân nằm đúng toạ độ (translate về giữa, nhô lên trên)
+.pin {
+  span {
+    position: absolute;
+    display: inline-block;
+    padding: 0.2rem 0.55rem;
+    border: 1px solid $dark;
+    border-radius: 50rem;
+    background: #fff;
+    color: $body-color;
+    font-size: 0.8rem;
+    font-weight: 700;
+    white-space: nowrap;
+    box-shadow: 0 2px 6px rgba(28, 28, 30, 0.2);
+    transform: translate(-50%, -120%);
+  }
+
+  &:hover span,
+  &:focus-visible span {
+    z-index: 1;
+    background: $dark;
+    color: #fff;
+  }
+
+  &:focus-visible {
+    outline: none;
+
+    span {
+      outline: 3px solid $link-color;
+      outline-offset: 2px;
+    }
+  }
+}
+
+.popup {
+  display: grid;
+  gap: 0.25rem;
+  width: 220px;
+
+  img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    margin-bottom: 0.25rem;
+    border-radius: 8px;
+    object-fit: cover;
+  }
+
+  :global(.btn) {
+    color: #fff;
+  }
+}

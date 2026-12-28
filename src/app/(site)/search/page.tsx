@@ -1,16 +1,17 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import SearchPreview from "@/features/search/SearchPreview";
+import SearchView, { SearchViewSkeleton } from "@/features/search/SearchView";
 
-export const metadata: Metadata = { title: "Kết quả tìm kiếm" };
+export const metadata: Metadata = {
+  title: "Kết quả tìm kiếm",
+  description: "Khách sạn còn phòng, giá cho cả kỳ nghỉ, lọc theo giá, hạng sao, điểm, tiện nghi và xem trên bản đồ.",
+};
 
-// Trang tạm: thẻ "Kết quả tìm kiếm + Bản đồ" sẽ thay SearchPreview bằng danh sách khách sạn có giá
+// SearchView chỉ render trên trình duyệt (cần URL và ngày hôm nay); HTML dựng sẵn là khung giữ chỗ
 export default function SearchPage() {
   return (
-    <div className="container py-4">
-      <Suspense>
-        <SearchPreview />
-      </Suspense>
-    </div>
+    <Suspense fallback={<SearchViewSkeleton />}>
+      <SearchView />
+    </Suspense>
   );
 }

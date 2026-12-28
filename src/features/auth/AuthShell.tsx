@@ -1,4 +1,4 @@
-import Image from "next/image";
+import SafeImage from "@/components/common/SafeImage";
 import styles from "./AuthShell.module.scss";
 
 interface AuthShellProps {
@@ -16,7 +16,7 @@ export default function AuthShell({ title, switchText, asideTitle, asideText, im
     <div className="row g-4 align-items-stretch">
       <div className="col-lg-6 d-none d-lg-block">
         <div className={styles.aside}>
-          <Image src={image} alt="" fill sizes="(min-width: 1200px) 560px, 50vw" className={styles.photo} priority />
+          <SafeImage src={image} alt="" fill sizes="(min-width: 1200px) 560px, 50vw" className={styles.photo} preload />
           <div className={styles.caption}>
             <h2 className="h4 fw-bold mb-1">{asideTitle}</h2>
             <p className="mb-0 text-body-secondary">{asideText}</p>
